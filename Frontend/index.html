@@ -1,13 +1,200 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/src/assets/Me1.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vansh Codes</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101bcb">
+  <meta name="description" content="Vansh Arora is a full-stack developer and AI engineer in Ludhiana, India. Explore DevOS, KhudKoJano, and his award-winning disaster response portal.">
+  <meta property="og:title" content="Vansh Arora — Full-Stack Developer & AI Engineer">
+  <meta property="og:description" content="Client work, developer tools and real-time applications by Vansh Arora.">
+  <title>Vansh Arora — Full-Stack Developer &amp; AI Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="./site/mark.svg">
+  <link rel="stylesheet" href="./site/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
+  <script defer src="./site/settings.js"></script>
+  <script defer src="./site/mesh.js"></script>
+  <script defer src="./site/portrait.js"></script>
+  <script defer src="./site/orbit.js"></script>
+  <script defer src="./site/projects.js"></script>
+  <script defer src="./site/portfolio.js"></script>
+  <script defer src="./site/journey.js"></script>
+  <link rel="stylesheet" href="./site/exhibits.css">
+  <link rel="stylesheet" href="./site/journey.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="va" viewBox="0 0 90 48">
+        <path fill="currentColor" stroke="none" d="M0 3h14l11 26L36 3h14L31 45H19zM34 45 53 3h12l19 42H70L59 19 48 45z"/>
+        <circle cx="59" cy="39" r="6" fill="var(--orange)" stroke="none"/>
+      </symbol>
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18M4 13l8 8 8-8"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.5A9.2 9.2 0 0 1 9.5 3.2 9.1 9.1 0 1 0 20.8 14.5Z"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+      <symbol id="stars" viewBox="0 0 24 24"><path d="M9.6 3c1.3 6.5 2.7 8.2 8.5 9.4-5.8 1.1-7.2 3-8.5 9.4C8.3 15.4 7 13.5 1 12.4 7 11.2 8.3 9.5 9.6 3Z" fill="currentColor" stroke="none"/><path d="M18.8 1.5V8m-3.2-3.2H22m-3 12.4v4m-2-2h4"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M9 21.5v-3.2c0-.9.2-1.6.7-2.1-3.4-.4-6.4-1.6-6.4-7 0-1.5.5-2.8 1.6-3.9-.2-.5-.7-2.1.1-4 0 0 1.3-.4 4.1 1.5a15 15 0 0 1 5.8 0C17.7.9 19 1.3 19 1.3c.8 1.9.3 3.5.1 4 1.1 1.1 1.6 2.4 1.6 3.9 0 5.4-3 6.6-6.4 7 .5.5.7 1.3.7 2.2v3.1M9 19c-4.2 1.3-4-2-6-2.5"/></symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 6.8V7m4 10v-7m0 3a3 3 0 0 1 6 0v4"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+      <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
+      <symbol id="game" viewBox="0 0 24 24"><path d="M7 5h10q3 0 4 5l1 6q0 5-4 2l-3-3H9l-3 3q-4 3-4-2l1-6q1-5 4-5Z"/><path d="M6 10h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+    </defs>
+  </svg>
+  <header class="ribbon">
+    <a class="identity" href="#home"><svg viewBox="0 0 24 24"><path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" stroke="currentColor" stroke-width="4"/></svg>Vansh Arora</a>
+    <span id="comment">Somewhere between a bug and a breakthrough.</span>
+    <button id="motion" aria-label="Animations" aria-pressed="true"><i></i><span>Motion on</span></button>
+    <button type="button" class="meter" aria-label="Open scene map" data-open="map"><div id="progress"></div><span>Map <span aria-hidden="true">↗</span></span><b id="percent">0%</b></button>
+  </header>
+  <nav aria-label="Portfolio">
+    <b id="selection"></b>
+    <a href="#home" aria-current="location">Home</a><a href="#about">Origin</a><a href="#work">Projects</a><a href="#archive">Index</a><a href="#tools">Toolbox</a><a href="#contact">Contact</a>
+  </nav>
+  <div id="route" aria-hidden="true"></div>
+  <main id="world">
+    <section class="scene" id="home" aria-label="Vansh Arora">
+      <div class="stage">
+        <div class="glow"></div>
+        <canvas id="portrait" tabindex="0" role="button" aria-label="Turn Vansh’s 3D avatar. Drag, tap, or use the arrow keys."></canvas>
+        <div class="grain"></div>
+        <h1><span class="sr">Vansh Arora</span>
+          <svg id="signature" viewBox="0 0 744 336" fill="currentColor" aria-hidden="true">
+            <g class="ink-stroke">
+              <!-- Hand-lettered V with a looping entry stroke -->
+              <path d="M64 137C13 160 36 65 68 76 103 88 87 222 117 262 129 278 148 281 161 262 195 212 237 124 268 62 279 40 285 15 268 14 250 12 235 44 251 59 266 76 296 70 307 58 318 47 310 42 296 50 276 61 254 47 262 34 276 17 266 47 251 75 227 118 191 174 157 215 146 120 147 47 85 44 35 42-2 91 12 137 20 165 51 175 75 149 85 137 76 129 64 137Z"/>
+              <path fill-rule="evenodd" d="M334 150C320 116 251 135 219 186 184 245 229 278 279 230L309 198C297 267 356 251 390 191 398 176 389 170 379 182 344 222 335 210 353 161 358 145 341 139 334 150ZM313 166C293 200 252 235 249 215 245 197 302 139 313 166Z"/>
+              <path d="M361 205C375 180 381 143 396 143 415 144 420 158 400 196 435 146 473 122 478 158 482 180 451 226 487 207L522 175 530 183C498 247 418 271 433 203L443 172C422 179 400 234 384 243 367 252 357 235 361 205Z"/>
+              <path fill-rule="evenodd" d="M480 218C502 203 520 165 531 145 544 118 575 132 561 150L548 162C555 179 574 193 561 218 580 209 596 194 607 183L614 189C589 237 525 262 494 236ZM503 215Q538 242 535 175Z"/>
+              <path fill-rule="evenodd" d="M580 213C582 130 650 5 687 36 718 65 648 151 616 173L603 212C648 142 680 134 674 175 666 221 683 232 718 198 732 185 742 192 728 211 687 272 614 246 636 188 619 197 598 254 584 249 573 247 574 234 580 213ZM624 148C653 121 689 60 677 53 661 46 630 127 624 148Z"/>
+            </g>
+            <path class="slash" d="M193 301Q376 240 637 270 652 273 638 276 419 266 234 318L211 318 226 310Q161 326 193 301"/>
+          </svg>
+        </h1>
+        <button class="study paper" data-open="pass" aria-label="Open my developer pass"><b>B.Tech CSE ’27</b><span>Ludhiana, India</span><i>Flip ID ↗</i></button>
+        <div class="gesture">
+          <span>psst… <em>turn my head!</em></span>
+          <svg viewBox="0 0 176 87" aria-hidden="true"><path d="M163 8C113 75 59 33 89 24 125 14 100 97 9 62m29-9L7 62l21 19"/></svg>
+        </div>
+        <div class="role"><div class="open"><i></i>Available for work</div><p>Full-stack developer<br><span>&amp;</span> AI engineer<span>.</span></p></div>
+        <div class="links">
+          <a class="resume" href="./public/Vansh_Arora_Resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon"><use href="#ne"/></svg></a>
+          <a class="ask" href="#work">See my work <svg class="icon"><use href="#ne"/></svg></a>
+        </div>
+        <a href="#about" class="go">Scroll to explore<svg viewBox="0 0 28 32"><path d="M13 2q-2 13 2 26m-10-8 10 9 8-11"/></svg></a>
+        <svg class="doodle" viewBox="0 0 74 72" aria-hidden="true"><path d="M14 52 1 21m26 17L37 4m3 42 29-12"/></svg>
+      </div>
+    </section>
+    <section class="scene" id="about" aria-label="Origin">
+      <div class="desk">
+        <div class="light"></div>
+        <div class="stickers" aria-hidden="true">
+          <i class="react-sticker"><svg viewBox="-56 -56 112 112" fill="none" stroke="currentColor" stroke-width="5"><ellipse rx="49" ry="18"/><ellipse rx="49" ry="18" transform="rotate(60)"/><ellipse rx="49" ry="18" transform="rotate(120)"/><circle r="7" fill="currentColor"/></svg></i>
+          <i class="ts-sticker">TS</i>
+          <i class="git-sticker"><svg viewBox="0 0 80 80" stroke="currentColor" stroke-width="6" fill="none"><path d="M24 9v58m0-16c5-12 32-4 32-29"/><circle cx="24" cy="14" r="7" fill="#ff6736"/><circle cx="24" cy="65" r="7" fill="#ff6736"/><circle cx="56" cy="19" r="7" fill="#ff6736"/></svg></i>
+          <i class="js-sticker">JS</i>
+        </div>
+        <article class="notebook">
+          <div class="page left-page">
+            <span class="issue">01 / Origin</span>
+            <h2>I lost my place.<br>So I built a way <br>to <em>save it.</em></h2>
+            <p>Every time I came back to a project, I’d open Git, read old commits and try to remember what I was thinking.</p>
+            <p>That’s how DevOS started. Now I can reopen a project and see what changed, what’s pending and where to begin.</p>
+            <div class="scribble">A problem worth fixing. <span>↘</span></div>
+            <div id="orbit" class="polaroid"></div>
+            <div class="pin">CSE<br>’27</div>
+          </div>
+          <div class="page right-page">
+            <span class="issue">02 / Field notes</span>
+            <h3>Hi, I’m Vansh.</h3>
+            <p>I study computer science at PCTE in Ludhiana. I build web apps, integrate AI and write the APIs behind them.</p>
+            <div class="yellow-note"><b>2 hackathon wins</b><p>Disaster Management Portal<br>Desh Bhagat University · 2025</p><p>Civic Report System<br>PCTE · 2024</p></div>
+            <p class="scribble">Off screen? Probably playing chess.</p>
+            <a class="book-link" href="#work">See what I built ↗</a>
+          </div>
+          <div class="binding"></div>
+          <div class="cover"><span>VA / 01</span><b>Build<br>notes.</b><i>Vansh Arora</i><span class="binding-band"></span></div>
+        </article>
+        <button class="turn" aria-label="Continue through the notebook">Open notes →</button>
+      </div>
+    </section>
+    <div id="exhibits"></div>
+    <section class="scene" id="archive" aria-labelledby="index-title">
+      <div class="library">
+        <div class="catalogue">
+          <span class="index-label mono">The complete collection / 09</span>
+          <h2 id="index-title">Project <em>index.</em></h2>
+          <div class="filters" aria-label="Filter projects">
+            <button aria-pressed="true">All</button><button>AI</button><button>Client</button><button>Hackathon</button>
+          </div>
+          <div class="index-art" aria-hidden="true"><div class="print"></div><div class="print"></div><div class="print"></div><div class="print sample"></div><div class="bulldog"></div></div>
+        </div>
+        <div class="entries"></div>
+      </div>
+    </section>
+    <section id="tools" class="scene">
+      <svg class="cable" viewBox="0 0 500 300" aria-hidden="true"><defs><path id="wire" d="M250 300C285 121 36 252 109 172S370 277 402 149 149 139 232-48"/></defs><use href="#wire" stroke="#595950" stroke-width="17"/><use href="#wire" stroke="#d4cfc1" stroke-width="13"/><use href="#wire" stroke="#fffdf4" stroke-width="5"/></svg>
+      <div class="bench">
+        <div class="tool-heading"><div class="issue">05 / Toolbox</div><h2>Keys I <em>use.</em></h2><p>Press a key to see where I’ve used it.</p></div>
+        <div class="console">
+          <div class="readout" aria-live="polite"><b></b><span></span></div>
+          <div class="keyboard" aria-label="Technologies"></div>
+        </div>
+      </div>
+    </section>
+    <footer id="contact" class="scene">
+      <div class="postmark" aria-hidden="true"><svg viewBox="0 0 500 175"><path d="M2 154Q147 196 252 117C335 55 202 48 218 115S377 114 396 36" fill="none" stroke="#ffda32" stroke-width="3" stroke-dasharray="8 9"/><g transform="translate(370 13) rotate(-10)"><path d="M0 11 111 0 42 59 29 30Z" fill="#ffda32"/><path d="M29 30 111 0 37 38 17 54Z" fill="#e6950f"/><path d="M17 54 42 59 37 38Z" fill="#eabd21"/></g></svg></div>
+      <div class="goodbye">
+        <div><div class="open"><i></i>Available for work</div><h2>Let’s build<br><em>something.</em></h2></div>
+        <div class="contact-list">
+          <button class="ticket" data-open="message">Send a message <span>↗</span></button>
+          <div class="address"><a href="mailto:vansharora2310@gmail.com">vansharora2310@gmail.com</a><button class="copy" aria-label="Copy email"><svg class="icon"><use href="#copy"/></svg></button></div>
+          <p role="status" id="copy-state"></p>
+          <div class="social"><a href="https://github.com/VanshArora01" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/vansharora01/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="./public/Vansh_Arora_Resume.pdf" download>Résumé ↓</a></div>
+        </div>
+      </div>
+      <div class="signoff"><span>© Vansh Arora · <time id="clock"></time> IST</span><a href="#home">Replay ↻</a></div>
+    </footer>
+  </main>
+  <div class="cursor"></div>
+  <dialog id="map" aria-labelledby="map-title">
+    <div class="dialog-head"><h2 id="map-title">Pick a scene</h2><button class="dismiss" aria-label="Close map"><svg class="icon"><use href="#close"/></svg></button></div>
+    <div class="map-grid"></div><p>Scroll, swipe sideways, or use ← and → to move.</p>
+  </dialog>
+  <dialog id="pass" aria-label="Developer pass">
+    <button class="round dismiss" aria-label="Close pass"><svg class="icon"><use href="#close"/></svg></button>
+    <div class="pass-holder">
+      <button class="credential" aria-pressed="false" aria-label="Flip pass">
+        <span class="front pass-face">
+          <span class="pass-type">DEVELOPER PASS <small>VA / 27</small></span>
+          <span id="badge-art" aria-hidden="true"></span>
+          <b>Vansh Arora</b><span class="pass-role">FULL STACK &amp; APPLIED AI</span>
+          <span class="barcode"></span>
+        </span>
+        <span class="back pass-face">
+          <b>Based in<br>Ludhiana.</b>
+          <span>B.Tech Computer Science<br>PCTE Group of Institutes<br>Class of 2027</span>
+          <span>I build developer tools, connect models to web apps and automate repetitive work for clients.</span>
+          <span>English · Hindi · Punjabi</span>
+          <small>VANSH ARORA / INDIA</small>
+        </span>
+      </button>
+    </div>
+    <p>Drag the pass. Tap to flip.</p>
+  </dialog>
+  <dialog id="project" aria-labelledby="project-name"><button class="round dismiss" aria-label="Close project"><svg class="icon"><use href="#close"/></svg></button><div class="project-body"></div></dialog>
+  <dialog id="message" aria-labelledby="message-title">
+    <div class="dialog-head"><h2 id="message-title">Get in touch</h2><button class="round dismiss" aria-label="Close contact form"><svg class="icon"><use href="#close"/></svg></button></div>
+    <form id="email">
+      <label>Name<input name="name" autocomplete="name" required maxlength="90" pattern=".*\S.*" placeholder="Your name"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com"></label>
+      <label>Message<textarea name="message" required maxlength="3000" rows="5" placeholder="Tell me about the role or project"></textarea></label>
+      <button class="pill orange">Send message <svg class="icon"><use href="#ne"/></svg></button>
+      <div class="form-state" role="status"></div>
+    </form>
+  </dialog>
+</body>
 </html>

@@ -1,106 +1,32 @@
-# 🌐 Vansh Aurora — Full Stack & AI Portfolio
+# Vansh Arora — Full-Stack Developer & AI Engineer
 
-Welcome to the definitive archive of **Vansh Aurora**, a Full Stack Developer and AI Engineer obsessed with performance, rich aesthetics, and agentic AI systems.
+The portfolio opens with an interactive 3D portrait and follows a scroll-controlled notebook, a nine-stop project gallery, an interactive keyboard and a contact section. The floating navigation also opens two arcade games.
 
-![V.A.I Interface](https://img.shields.io/badge/V.A.I-Active-00FF87?style=for-the-badge) 
-![Stack](https://img.shields.io/badge/Stack-React_|_Node_|_FastAPI-blue?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Hiring_Open-orange?style=for-the-badge)
+## Run locally
 
-## 🚀 The Cognitive Interface (V.A.I)
-This portfolio features **V.A.I (Vansh AI Interface)**, a custom-built AI assistant powered by **Groq + LLaMA-3.3-70b**. V.A.I is not just a chatbot; it is a cognitive anchor that:
-- Synthesizes project details in real-time.
-- Executes contact collection through agentic function calling.
-- Operates via a secure Backend Proxy to protect API credentials.
+With Node.js 22 or newer, run these commands in PowerShell from this folder.
 
----
-
-## 🏗️ Architecture Overview
-
-The project is split into two primary neural nodes:
-
-### 1. 📂 [/Frontend](./Frontend)
-A high-performance React application utilizing **Vite**, **Framer Motion**, and **Three.js** for a premium "hacker-type" aesthetic.
-- **Rich Aesthetics**: Glassmorphism, scanlines, and glow effects.
-- **Interactive Gaming Deck**: Includes custom versions of *Neural Hack* and *Neural Snake*.
-- **3D Integration**: Features a 3D avatar that reflects the assistant's state.
-
-### 2. 📂 [/Backend](./Backend)
-A production-ready Express.js server acting as a secure proxy layer.
-- **Security**: Protects the Groq API key from frontend exposure.
-- **CORS Management**: Strict origin filtering to prevent unauthorized access.
-- **Clean API**: Isolated routes for AI completions and health monitoring.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 19, Vite, Tailwind CSS (v4), Framer Motion, Three.js, Lucide Icons.
-- **Backend**: Node.js, Express.js, CORS, Dotenv.
-- **AI Engine**: Groq SDK, LLaMA-3.3-70b-versatile.
-- **Deployment**: Render (Backend), Vercel/Render (Frontend).
-- **Communication**: Web3Forms (Contacts), SMTP2GO (Automation).
-
----
-
-## ⚙️ Environment Variables
-
-To run this locally or in production, you'll need the following variables:
-
-### Backend (`/Backend/.env`)
-| Key | Description | Example |
-|-----|-------------|---------|
-| `PORT` | Listening port | `5000` |
-| `GROQ_API_KEY` | Your Groq API Key | `gsk_...` |
-| `FRONTEND_URL` | Allowed CORS origin | `https://your-domain.com` |
-
-### Frontend (`/Frontend/.env`)
-| Key | Description | Example |
-|-----|-------------|---------|
-| `VITE_BACKEND_URL` | API endpoint for the proxy | `https://api.your-domain.com` |
-
----
-
-## 📦 Deployment & Commands
-
-### ⚡ Development
-Run both in parallel:
-```bash
-# Frontend
-cd Frontend && npm run dev
-
-# Backend
-cd Backend && npm run dev
+```powershell
+Set-Location Frontend
+npm.cmd run dev
 ```
 
-### 🚢 Production Deployment
+Open [the portfolio](http://localhost:5173/). The current frontend uses browser APIs and the Node.js standard library. It runs without installing frontend dependencies. Click **Play motion** if your system starts in reduced-motion mode.
 
-#### Frontend
-1. Build the assets: `npm run build`
-2. Deploy the `dist/` folder to **Vercel** or **Render**.
-3. Set the `VITE_BACKEND_URL` in the deployment platform settings.
+For build commands, content locations, controls and the previous React version, see the [frontend guide](./Frontend/README.md).
 
-#### Backend
-1. Set up a Web Service on **Render**.
-2. Environment: `Node`
-3. Build Command: `npm install`
-4. Start Command: `npm start`
-5. Map the `GROQ_API_KEY` in the Environment variables section.
+## Services
 
----
+The frontend uses the existing hosted chat service by default. Common portfolio questions also work offline. To run the Express proxy locally, use a separate terminal.
 
-## 🏆 Achievements Highlighted In-Site
-- **1st Place** @ Desh Bhagat University Hackathon 2025.
-- **Winner** @ PCTE Group Internal Hackathon.
-- Built **DevOS** and **KhudKoJano** AI platforms.
+```powershell
+Set-Location Backend
+npm.cmd ci
+npm.cmd run dev
+```
 
----
+Create `Backend/.env` from `Backend/.env.example` if it does not exist. Keep the Groq API key there. The service uses port 5000 by default. The current endpoint is `POST /api/groq-chat` and the model is configured in `Backend/index.js`. Set `FRONTEND_URL` to the deployed frontend origin when it changes.
 
-## 👨‍💻 Author
-**Vansh Aurora**  
-Email: [vansharora2310@gmail.com](mailto:vansharora2310@gmail.com)  
-LinkedIn: [linkedin.com/in/vansharora01](https://www.linkedin.com/in/vansharora01)  
-GitHub: [@VanshArora01](https://github.com/VanshArora01)
+To connect the local frontend to the local proxy, set `$env:VITE_BACKEND_URL = "http://localhost:5000"` in the frontend terminal before starting the frontend server. Use `http://localhost:5173` as the browser origin.
 
----
-
-> "You never start from zero again." — **DevOS**
+The direct contact form uses Web3Forms. Verify delivery and the live chat connection under your production domain before announcing a launch.

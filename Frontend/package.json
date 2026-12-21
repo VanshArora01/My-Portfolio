@@ -4,10 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "dev": "node site.mjs dev",
+    "build": "node site.mjs build",
+    "preview": "node site.mjs preview",
+    "test": "node --test site.test.mjs",
+    "lint": "node site.mjs check",
+    "classic:dev": "vite --open /classic.html",
+    "classic:lint": "eslint src"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
