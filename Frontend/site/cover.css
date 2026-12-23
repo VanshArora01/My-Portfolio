@@ -1,51 +1,24 @@
-/* CLEARED FOR TAKEOFF — God Mode Precision Shutter & Kinetic Takeoff:
-   0.00-0.28s  Ignition spark & dual precision reticle lock
-   0.28-1.05s  VA monogram spring assembly + specular sheen + identity wipe
-   1.05-1.65s  Origami fold into portfolio paper plane & trajectory arc
-   1.65-2.32s  Center-out 6-blade architectural shutter release into live hero */
-html[data-intro=play],html[data-intro=play] body{background:#091724}
+/* CLEARED FOR TAKEOFF — Slow & Smooth Shutter-Drawer + 100% Count + Paper Airplane Takeoff:
+   0.00-2.10s  Smooth 0% -> 100% load counter & progress track
+   1.55-2.45s  Paper airplane unfolds & glides off along trajectory arc
+   2.45-3.65s  Center-split 6-blade shutter-drawer parts slowly to unveil live homepage */
+html[data-intro=play],html[data-intro=play] body{background:#081623}
 .intro[hidden]{display:none}
 html[data-intro=play] .intro,
 html[data-intro=play] .intro[hidden]{
   display:block;position:fixed;z-index:160;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;overflow:hidden;
   color:#fff;border:0;padding:0;background:transparent;cursor:pointer;touch-action:none;
   --ease-silk:cubic-bezier(.22,1,.36,1);
-  --ease-spring:cubic-bezier(.16,1,.3,1);
-  --ease-fold:cubic-bezier(.42,0,.22,1);
   --ease-flight:cubic-bezier(.32,0,.18,1);
-  --ease-shutter:cubic-bezier(.77,0,.175,1)
+  --ease-drawer:cubic-bezier(.65,0,.35,1)
 }
 html[data-motion=off] .intro,
 html[data-motion=off] .intro[hidden]{display:none}
 
-/* Coordinate hero entrance seamlessly behind the parting shutter blades */
-html[data-intro=play]:not([data-intro-phase=reveal]) #home h1,
-html[data-intro=play]:not([data-intro-phase=reveal]) #home .float-group,
-html[data-intro=play]:not([data-intro-phase=reveal]) #home .win-card,
-html[data-intro=play]:not([data-intro-phase=reveal]) #home .founder-card,
-html[data-intro=play]:not([data-intro-phase=reveal]) #home .hero-links,
-html[data-intro=play]:not([data-intro-phase=reveal]) #home .next-cloud,
-html[data-intro=play]:not([data-intro-phase=reveal]) .ribbon,
-html[data-intro=play]:not([data-intro-phase=reveal]) nav{
-  opacity:0
-}
-html[data-intro-phase=reveal] #home .float-group{animation:wm-hero-avatar .62s .06s var(--ease-silk) both}
-html[data-intro-phase=reveal] #home h1{animation:wm-hero-title .56s .10s var(--ease-silk) both}
-html[data-intro-phase=reveal] .ribbon{animation:wm-hero-bar .48s .14s var(--ease-silk) both}
-html[data-intro-phase=reveal] nav{animation:wm-hero-bar .48s .18s var(--ease-silk) both}
-html[data-intro-phase=reveal] #home .win-card{animation:wm-hero-rise .52s .22s var(--ease-silk) both}
-html[data-intro-phase=reveal] #home .founder-card{animation:wm-hero-rise .52s .26s var(--ease-silk) both}
-html[data-intro-phase=reveal] #home .hero-links{animation:wm-hero-rise .50s .30s var(--ease-silk) both}
-html[data-intro-phase=reveal] #home .next-cloud{animation:wm-hero-rise .46s .34s var(--ease-silk) both}
-@keyframes wm-hero-avatar{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes wm-hero-title{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@keyframes wm-hero-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes wm-hero-bar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-
 .ribbon:before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(#155786 0%,#155786eb 65%,transparent);opacity:var(--handoff,0);z-index:-1;pointer-events:none}
 @media(max-aspect-ratio:1/1){nav{isolation:isolate}nav:before{content:"";position:absolute;inset:-15px -5vw -24px;background:linear-gradient(transparent,#164e70 40%);opacity:var(--handoff,0);z-index:-1;pointer-events:none}}
 
-/* Precision 6-blade architectural shutter veil */
+/* Precision 6-blade center-split shutter drawer */
 .wm-veil{position:absolute;inset:0;pointer-events:none;contain:strict}
 .wm-sky-layer{position:absolute;inset:0;opacity:0;pointer-events:none}
 .wm-rim-svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0}
@@ -58,261 +31,139 @@ html[data-intro-phase=reveal] #home .next-cloud{animation:wm-hero-rise .46s .34s
   position:relative;height:100%;will-change:transform;backface-visibility:hidden;
   background:
     radial-gradient(ellipse 140% 60% at 50% 44%,rgba(35,125,187,.22),transparent 72%),
-    linear-gradient(180deg,#07131f 0%,#0c253c 50%,#123656 100%);
-  box-shadow:inset -1px 0 0 rgba(255,255,255,.055);
-  transition:transform .58s var(--ease-shutter)
+    linear-gradient(180deg,#06111c 0%,#0b2339 50%,#113554 100%);
+  box-shadow:inset -1px 0 0 rgba(255,255,255,.06),0 0 28px rgba(4,12,20,.45);
+  transition:transform 1.05s var(--ease-silk)
 }
-.shutter-blade:last-child{box-shadow:none}
+.shutter-blade:last-child{box-shadow:0 0 28px rgba(4,12,20,.45)}
 .shutter-blade::after{
-  content:"";position:absolute;left:0;right:0;height:2px;opacity:0;
-  background:linear-gradient(90deg,transparent,rgba(226,255,89,.88),transparent);
-  transition:opacity .14s ease
+  content:"";position:absolute;top:0;bottom:0;width:2px;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(226,255,89,.85) 35%,rgba(120,239,207,.85) 65%,transparent);
+  transition:opacity .28s ease
 }
-.shutter-blade:nth-child(odd)::after{bottom:0}
-.shutter-blade:nth-child(even)::after{top:0}
+.shutter-blade[data-blade="1"]::after,
+.shutter-blade[data-blade="2"]::after,
+.shutter-blade[data-blade="3"]::after{right:0}
+.shutter-blade[data-blade="4"]::after,
+.shutter-blade[data-blade="5"]::after,
+.shutter-blade[data-blade="6"]::after{left:0}
 
-/* Center-out staggered shutter release */
+/* Slow, smooth center-out staggered drawer parting */
 .intro.is-exit .shutter-blade::after{opacity:1}
-.intro.is-exit .shutter-blade[data-blade="3"]{transform:translate3d(0,-104%,0);transition-delay:0ms}
-.intro.is-exit .shutter-blade[data-blade="4"]{transform:translate3d(0,104%,0);transition-delay:0ms}
-.intro.is-exit .shutter-blade[data-blade="2"]{transform:translate3d(0,104%,0);transition-delay:48ms}
-.intro.is-exit .shutter-blade[data-blade="5"]{transform:translate3d(0,-104%,0);transition-delay:48ms}
-.intro.is-exit .shutter-blade[data-blade="1"]{transform:translate3d(0,-104%,0);transition-delay:96ms}
-.intro.is-exit .shutter-blade[data-blade="6"]{transform:translate3d(0,104%,0);transition-delay:96ms}
+.intro.is-exit .shutter-blade[data-blade="3"]{transform:translate3d(-304%,0,0);transition-delay:0ms}
+.intro.is-exit .shutter-blade[data-blade="4"]{transform:translate3d(304%,0,0);transition-delay:0ms}
+.intro.is-exit .shutter-blade[data-blade="2"]{transform:translate3d(-204%,0,0);transition-delay:90ms}
+.intro.is-exit .shutter-blade[data-blade="5"]{transform:translate3d(204%,0,0);transition-delay:90ms}
+.intro.is-exit .shutter-blade[data-blade="1"]{transform:translate3d(-104%,0,0);transition-delay:180ms}
+.intro.is-exit .shutter-blade[data-blade="6"]{transform:translate3d(104%,0,0);transition-delay:180ms}
 
 /* Snappy skip & gentle reduced-motion exits */
-.intro.is-skip.is-exit .shutter-blade{transition-duration:.24s;transition-delay:0ms !important}
+.intro.is-skip.is-exit .shutter-blade{transition-duration:.38s;transition-delay:0ms !important}
 .intro.is-reduced.is-exit .shutter-blade,
 .intro.is-fallback.is-exit .shutter-blade{
-  transform:none !important;opacity:0;transition:opacity .26s var(--ease-silk)
+  transform:none !important;opacity:0;transition:opacity .32s var(--ease-silk)
 }
 
-/* Horizontal shutter-release seam flash */
+/* Vertical center shutter-seam glow on release */
 .shutter-seam{
-  position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;
-  background:linear-gradient(90deg,transparent 0%,rgba(226,255,89,.95) 25%,#ffffff 50%,rgba(120,239,207,.95) 75%,transparent 100%);
-  transform:scaleX(0);opacity:0;pointer-events:none;will-change:transform,opacity
+  position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+  background:linear-gradient(180deg,transparent 0%,rgba(226,255,89,.95) 28%,#ffffff 50%,rgba(120,239,207,.95) 72%,transparent 100%);
+  transform:scaleY(0);opacity:0;pointer-events:none;will-change:transform,opacity
 }
 .intro.is-exit:not(.is-reduced):not(.is-fallback) .shutter-seam{
-  animation:shutter-seam-flash .34s ease-out forwards
+  animation:shutter-seam-flash .55s ease-out forwards
 }
 @keyframes shutter-seam-flash{
-  0%{transform:scaleX(0);opacity:0}
-  30%{transform:scaleX(1);opacity:1}
-  100%{transform:scaleX(1.06);opacity:0}
+  0%{transform:scaleY(0);opacity:0}
+  30%{transform:scaleY(1);opacity:1}
+  100%{transform:scaleY(1.04);opacity:0}
 }
 
-/* Cockpit telemetry HUD corners */
-.shutter-hud{
-  position:absolute;inset:0;pointer-events:none;z-index:4;
-  transition:opacity .22s ease
-}
-.intro.is-exit .shutter-hud{opacity:0}
-.hud-corner{
-  position:absolute;display:inline-flex;align-items:center;gap:7px;
-  font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(255,255,255,.52);opacity:0;
-  animation:hud-in .35s .12s var(--ease-silk) forwards
-}
-.hud-tl{top:clamp(18px,3.2vw,34px);left:clamp(18px,3.6vw,40px)}
-.hud-tr{top:clamp(18px,3.2vw,34px);right:clamp(18px,3.6vw,40px)}
-.hud-bl{bottom:clamp(20px,3.2vw,34px);left:clamp(18px,3.6vw,40px)}
-.hud-br{bottom:clamp(20px,3.2vw,34px);right:clamp(18px,3.6vw,40px);color:rgba(226,255,89,.86);font-variant-numeric:tabular-nums}
-.hud-dot{
-  width:6px;height:6px;border-radius:50%;background:var(--lime);
-  box-shadow:0 0 10px rgba(226,255,89,.85);
-  animation:hud-pulse 1.4s ease-in-out infinite
-}
-@keyframes hud-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@keyframes hud-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
-
-/* Takeoff trajectory arc */
+/* Paper-plane takeoff trajectory arc */
 .ct-flight-svg{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3
 }
 .ct-trajectory{
-  fill:none;stroke:rgba(226,255,89,.78);stroke-width:1.6;stroke-linecap:round;
+  fill:none;stroke:rgba(226,255,89,.76);stroke-width:1.6;stroke-linecap:round;
   stroke-dasharray:100;stroke-dashoffset:100;opacity:0;
-  animation:ct-arc-draw .46s 1.38s var(--ease-flight) forwards, ct-arc-fade .28s 1.72s ease forwards
+  animation:ct-arc-draw .72s 1.72s var(--ease-flight) forwards, ct-arc-fade .42s 2.24s ease forwards
 }
 @keyframes ct-arc-draw{
   0%{stroke-dashoffset:100;opacity:0}
-  20%{opacity:.88}
+  20%{opacity:.86}
   100%{stroke-dashoffset:0;opacity:.72}
 }
 @keyframes ct-arc-fade{to{opacity:0}}
 
-/* Optical center stage */
+/* Center stage */
 .wm-stage{
   position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding-bottom:3svh;pointer-events:none;perspective:900px;
-  transition:opacity .26s var(--ease-silk)
+  padding-bottom:2svh;pointer-events:none;
+  transition:opacity .36s var(--ease-silk)
 }
 .intro.is-skip.is-exit .wm-stage,
 .intro.is-reduced.is-exit .wm-stage,
 .intro.is-fallback.is-exit .wm-stage{opacity:0}
 
-/* Compact editorial monogram container */
+/* Smooth 0–100% drawer counter */
+.drawer-counter{
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  transition:opacity .38s var(--ease-silk),transform .42s var(--ease-silk)
+}
+.intro.is-exit .drawer-counter,
+.intro.is-takeoff .drawer-counter{
+  opacity:0;transform:translateY(-8px) scale(.96)
+}
+.drawer-num-row{
+  display:flex;align-items:baseline;gap:3px;line-height:1;font-variant-numeric:tabular-nums
+}
+.drawer-pct{
+  font:800 clamp(52px,8.5vw,92px)/.92 Bricolage,var(--sans);
+  letter-spacing:-.05em;color:#ffffff
+}
+.drawer-pct-sym{
+  font:700 clamp(20px,2.8vw,32px)/1 Bricolage,var(--sans);
+  color:var(--lime)
+}
+.drawer-track{
+  width:clamp(140px,18vw,210px);height:2px;border-radius:99px;
+  background:rgba(255,255,255,.16);overflow:hidden
+}
+.drawer-fill{
+  display:block;width:100%;height:100%;
+  background:linear-gradient(90deg,var(--pool),var(--lime));
+  transform-origin:left;transform:scaleX(.02);will-change:transform
+}
+.intro.is-waiting .drawer-counter{animation:wm-breathe 2.4s ease-in-out infinite}
+@keyframes wm-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.025)}
+}
+
+/* Signature paper-plane takeoff */
 .wm-mark-wrap{
-  position:relative;width:clamp(124px,11vw,156px);aspect-ratio:220/120;
-  transform-style:preserve-3d;will-change:transform,opacity
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:clamp(112px,10vw,144px);aspect-ratio:220/120;
+  pointer-events:none
 }
-
-/* Phase 1 (0.00-0.28s): Ignition spark & dual precision reticle rings */
-.ct-origin,.ct-ring{
-  position:absolute;left:50%;top:50%;border-radius:50%;translate:-50% -50%;pointer-events:none
-}
-.ct-origin{
-  width:8px;height:8px;background:#e2ff59;box-shadow:0 0 18px rgba(226,255,89,.9);opacity:0;
-  animation:ct-point .42s 0s var(--ease-silk) both
-}
-.ct-ring{
-  width:28px;height:28px;border:1px solid rgba(226,255,89,.72);opacity:0;
-  animation:ct-ring-expand .44s .04s var(--ease-silk) both
-}
-.ct-ring-outer{
-  width:46px;height:46px;border:1px solid rgba(120,239,207,.38);
-  animation:ct-ring-expand-outer .52s .08s var(--ease-silk) both
-}
-@keyframes ct-point{
-  0%{opacity:0;transform:scale(0)}
-  28%{opacity:1;transform:scale(1.25)}
-  72%{opacity:1;transform:scale(1)}
-  100%{opacity:0;transform:scale(.4)}
-}
-@keyframes ct-ring-expand{
-  0%{opacity:0;transform:scale(.2)}
-  35%{opacity:.8}
-  100%{opacity:0;transform:scale(1.9)}
-}
-@keyframes ct-ring-expand-outer{
-  0%{opacity:0;transform:scale(.25)}
-  40%{opacity:.55}
-  100%{opacity:0;transform:scale(2.2)}
-}
-
-/* Phase 2-4: Exact shared-geometry VA monogram + specular sheen */
-.ct-mark,.ct-plane-svg{
+.ct-plane-svg{
   position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block
 }
-.ct-mark{overflow:hidden}
-.ct-glyph-v,.ct-glyph-a,.ct-glyph-bar{
-  transform-box:fill-box;transform-origin:center;will-change:transform,opacity
-}
-.ct-glyph-v{
-  opacity:0;
-  animation:
-    ct-v-in .50s .24s var(--ease-spring) forwards,
-    ct-v-fold .42s 1.05s var(--ease-fold) forwards
-}
-.ct-glyph-a{
-  opacity:0;
-  animation:
-    ct-a-in .50s .30s var(--ease-spring) forwards,
-    ct-a-fold .42s 1.05s var(--ease-fold) forwards
-}
-.ct-glyph-bar{
-  transform-origin:left center;opacity:0;
-  animation:
-    ct-bar-in .32s .52s var(--ease-spring) forwards,
-    ct-bar-fold .38s 1.05s var(--ease-fold) forwards
-}
-.ct-sheen{
-  opacity:0;
-  animation:ct-sheen-sweep .54s .66s var(--ease-silk) forwards
-}
-@keyframes ct-sheen-sweep{
-  0%{opacity:0;transform:translateX(0) skewX(-22deg)}
-  25%{opacity:.65}
-  100%{opacity:0;transform:translateX(320px) skewX(-22deg)}
-}
-@keyframes ct-v-in{
-  0%{opacity:0;transform:translate(-14px,-10px) rotate(-8deg) scale(.82)}
-  100%{opacity:1;transform:none}
-}
-@keyframes ct-a-in{
-  0%{opacity:0;transform:translate(14px,10px) rotate(8deg) scale(.82)}
-  100%{opacity:1;transform:none}
-}
-@keyframes ct-bar-in{
-  0%{opacity:0;transform:scaleX(0)}
-  100%{opacity:1;transform:scaleX(1)}
-}
-@keyframes ct-v-fold{
-  0%{opacity:1;transform:none}
-  55%{opacity:.9;transform:translate(18px,-4px) rotate(-18deg) scaleX(.55) scaleY(.72)}
-  100%{opacity:0;transform:translate(26px,-8px) rotate(-32deg) scale(.22)}
-}
-@keyframes ct-a-fold{
-  0%{opacity:1;transform:none}
-  55%{opacity:.9;transform:translate(-18px,-6px) rotate(14deg) scaleX(.55) scaleY(.72)}
-  100%{opacity:0;transform:translate(-26px,-10px) rotate(24deg) scale(.22)}
-}
-@keyframes ct-bar-fold{
-  0%{opacity:1;transform:none}
-  60%{opacity:.8;transform:translate(-12px,-6px) rotate(-12deg) scaleX(.6)}
-  100%{opacity:0;transform:translate(-18px,-10px) scale(.2)}
-}
-
-/* Phase 3-4: Paper plane emerges from the fold & takes off */
 .ct-plane-group{
   transform-origin:center;opacity:0;will-change:transform,opacity;
   animation:
-    ct-plane-unfold .42s 1.14s var(--ease-silk) forwards,
-    ct-plane-takeoff .52s 1.44s var(--ease-flight) forwards
+    ct-plane-enter .56s 1.48s var(--ease-silk) forwards,
+    ct-plane-takeoff .86s 1.88s var(--ease-flight) forwards
 }
-@keyframes ct-plane-unfold{
-  0%{opacity:0;transform:translate(0,4px) rotate(12deg) scale(.48,.24)}
-  45%{opacity:1;transform:translate(0,0) rotate(-4deg) scale(.94,.88)}
+@keyframes ct-plane-enter{
+  0%{opacity:0;transform:translate(28px,24px) rotate(8deg) scale(.62)}
+  60%{opacity:1;transform:translate(0,0) rotate(-10deg) scale(1.02)}
   100%{opacity:1;transform:translate(0,0) rotate(-14deg) scale(1)}
 }
 @keyframes ct-plane-takeoff{
   0%{opacity:1;transform:translate(0,0) rotate(-14deg) scale(1)}
-  35%{opacity:1;transform:translate(-44px,-18px) rotate(-24deg) scale(.94)}
-  100%{opacity:0;transform:translate(-195px,-125px) rotate(-34deg) scale(.62)}
-}
-
-/* Editorial identity & role reveal */
-.wm-labels{
-  margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:7px;
-  line-height:1;transition:opacity .22s ease
-}
-.intro.is-exit .wm-labels{opacity:0}
-.wm-name{
-  font:700 11px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;
-  color:rgba(255,255,255,.95);opacity:0;clip-path:inset(0 100% 0 0);
-  animation:
-    ct-name-in .42s .62s var(--ease-silk) forwards,
-    ct-name-out .22s 1.14s ease forwards
-}
-.wm-sub{
-  font:600 9px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;
-  color:rgba(120,239,207,.86);opacity:0;transform:translateY(5px);
-  animation:
-    ct-sub-in .34s .74s var(--ease-silk) forwards,
-    ct-name-out .20s 1.12s ease forwards
-}
-@keyframes ct-name-in{
-  0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(4px)}
-  100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}
-}
-@keyframes ct-sub-in{to{opacity:1;transform:none}}
-@keyframes ct-name-out{to{opacity:0;transform:translateY(-4px)}}
-
-/* Real-readiness hairline indicator — shown ONLY in WAITING_FOR_ASSETS */
-.wm-ready{
-  position:relative;margin-top:14px;width:54px;height:2px;border-radius:99px;
-  background:rgba(255,255,255,.18);overflow:hidden;opacity:0;transition:opacity .22s ease
-}
-.wm-ready-fill{
-  display:block;width:100%;height:100%;background:var(--lime);
-  transform-origin:left;transform:scaleX(.08);transition:transform .28s var(--ease-silk)
-}
-.intro.is-waiting .wm-ready{opacity:1}
-.intro.is-waiting .wm-mark-wrap{animation:wm-breathe 2.2s ease-in-out infinite}
-@keyframes wm-breathe{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.035)}
+  35%{opacity:1;transform:translate(-52px,-22px) rotate(-24deg) scale(.94)}
+  100%{opacity:0;transform:translate(-220px,-140px) rotate(-34deg) scale(.58)}
 }
 
 /* Discreet accessible skip control */
@@ -321,38 +172,26 @@ html[data-intro-phase=reveal] #home .next-cloud{animation:wm-hero-rise .46s .34s
   pointer-events:auto;
   color:rgba(255,255,255,.9);font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
   padding:8px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.26);
-  background:rgba(9,23,36,.52);backdrop-filter:blur(8px);
-  transition:color .2s,background .2s,border-color .2s,opacity .2s
+  background:rgba(8,22,35,.55);backdrop-filter:blur(8px);
+  transition:color .2s,background .2s,border-color .2s,opacity .25s
 }
 .intro-skip:hover,.intro-skip:focus-visible{color:var(--ink);background:var(--lime);border-color:var(--lime);outline:none}
 .intro.is-exit .intro-skip{opacity:0;pointer-events:none}
 
 /* Fast repeat-visit & accessible reduced-motion modes */
-.intro.is-repeat .ct-origin,.intro.is-repeat .ct-ring,.intro.is-repeat .ct-sheen,.intro.is-repeat .wm-sub{display:none}
-.intro.is-repeat .ct-glyph-v{opacity:1;animation:ct-v-fold .34s .24s var(--ease-fold) forwards}
-.intro.is-repeat .ct-glyph-a{opacity:1;animation:ct-a-fold .34s .24s var(--ease-fold) forwards}
-.intro.is-repeat .ct-glyph-bar{opacity:1;animation:ct-bar-fold .30s .24s var(--ease-fold) forwards}
-.intro.is-repeat .wm-name{opacity:1;clip-path:none;animation:ct-name-out .20s .28s ease forwards}
 .intro.is-repeat .ct-plane-group{
   animation:
-    ct-plane-unfold .32s .34s var(--ease-silk) forwards,
-    ct-plane-takeoff .40s .60s var(--ease-flight) forwards
+    ct-plane-enter .40s .72s var(--ease-silk) forwards,
+    ct-plane-takeoff .66s 1.02s var(--ease-flight) forwards
 }
 .intro.is-repeat .ct-trajectory{
-  animation:ct-arc-draw .34s .56s var(--ease-flight) forwards, ct-arc-fade .24s .82s ease forwards
+  animation:ct-arc-draw .54s .92s var(--ease-flight) forwards, ct-arc-fade .32s 1.32s ease forwards
 }
-.intro.is-reduced .ct-origin,.intro.is-reduced .ct-ring,.intro.is-reduced .ct-flight-svg,.intro.is-reduced .ct-plane-svg,.intro.is-reduced .ct-sheen{display:none}
-.intro.is-reduced .ct-glyph-v,.intro.is-reduced .ct-glyph-a,.intro.is-reduced .ct-glyph-bar,.intro.is-reduced .wm-name,.intro.is-reduced .wm-sub{
-  opacity:1;transform:none;clip-path:none;animation:none
-}
+.intro.is-reduced .ct-flight-svg,.intro.is-reduced .ct-plane-svg{display:none}
 
 /* Mobile & portrait refinement */
 @media(max-aspect-ratio:1/1){
-  .wm-mark-wrap{width:clamp(92px,25vw,112px)}
-  .wm-labels{margin-top:14px}
-  .wm-name{font-size:10px;letter-spacing:.28em}
-  .wm-sub{font-size:8px;letter-spacing:.22em}
-  .hud-bl,.hud-br{display:none}
+  .wm-mark-wrap{width:clamp(88px,24vw,110px)}
   .intro-skip{bottom:max(24px,env(safe-area-inset-bottom,18px));padding:9px 18px}
   @keyframes ct-plane-takeoff{
     0%{opacity:1;transform:translate(0,0) rotate(-14deg) scale(1)}
@@ -363,9 +202,8 @@ html[data-intro-phase=reveal] #home .next-cloud{animation:wm-hero-rise .46s .34s
 /* Compact landscape phones */
 @media(orientation:landscape) and (max-height:520px){
   .wm-stage{padding-bottom:6svh}
-  .wm-mark-wrap{width:clamp(88px,16vw,112px)}
-  .wm-labels{margin-top:10px}
-  .hud-bl,.hud-br{display:none}
+  .wm-mark-wrap{width:clamp(84px,16vw,108px)}
+  .drawer-pct{font-size:clamp(40px,10svh,58px)}
   .intro-skip{bottom:max(12px,env(safe-area-inset-bottom,10px));padding:6px 14px;font-size:10px}
 }
 

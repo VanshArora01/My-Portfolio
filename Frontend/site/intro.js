@@ -1,38 +1,37 @@
-// CLEARED FOR TAKEOFF — God Mode Precision Shutter & Kinetic Takeoff for Vansh Arora.
+// CLEARED FOR TAKEOFF — Slow & Smooth Shutter-Drawer + 100% Count + Paper Airplane Takeoff.
 //
 // Explicit state machine:
 //   BOOT -> INTRO -> WAITING_FOR_ASSETS -> TRANSITION_TO_HERO -> INTERACTIVE
 //   Alternate exits: SKIPPED -> INTERACTIVE | FALLBACK -> INTERACTIVE
 //
 // Timeline (first visit):
-//   act-1-thought   (0.00 - 0.26s)  Ignition spark & dual reticle lock
-//   act-2-signature (0.26 - 0.88s)  VA monogram spring assembly + sheen + identity wipe
-//   act-2-stillness (0.88 - 1.05s)  Intentional lock-in stillness
-//   act-3-blueprint (1.05 - 1.65s)  Origami fold & curved paper-plane takeoff
-//   act-4-enter     (1.65 - 2.33s)  Center-out 6-blade shutter release into live hero
+//   0.00 - 1.65s  Smooth 0% -> 100% counter & progress track (waiting on assets if needed)
+//   1.48 - 2.45s  Paper airplane enters & takes off along trajectory arc
+//   2.45 - 3.68s  Center-split 6-blade shutter-drawer parts slowly into live homepage
 ;(() => {
   const CONFIG = {
     full: {
-      act2AtMs: 260,
-      stillnessAtMs: 880,
-      act3AtMs: 1050,
-      portalAtMs: 1650,
-      portalDurationMs: 680,
-      exitCleanupPadMs: 40
+      countDurationMs: 1650,
+      takeoffAtMs: 1650,
+      portalAtMs: 2450,
+      portalDurationMs: 1230,
+      exitCleanupPadMs: 60
     },
     repeat: {
-      holdMs: 780,
-      portalDurationMs: 680,
-      exitCleanupPadMs: 40
+      countDurationMs: 800,
+      takeoffAtMs: 800,
+      holdMs: 1450,
+      portalDurationMs: 1230,
+      exitCleanupPadMs: 60
     },
     reduced: {
-      holdMs: 520,
-      fadeDurationMs: 260
+      holdMs: 600,
+      fadeDurationMs: 320
     },
-    skipFadeMs: 260,
+    skipFadeMs: 400,
     stageClickGraceMs: 120,
-    assetTimeoutMs: 6500,
-    hardCeilingMs: 9000,
+    assetTimeoutMs: 7000,
+    hardCeilingMs: 10000,
     sessionKey: 'va-world-intro-seen',
     motionKey: 'va-journey-motion',
     criticalImages: ['./site/vansh.png', './site/cumulus.png'],
@@ -42,8 +41,7 @@
   window.VAIntroConfig = Object.freeze({
     fullDurationMs: CONFIG.full.portalAtMs + CONFIG.full.portalDurationMs,
     repeatDurationMs: CONFIG.repeat.holdMs + CONFIG.repeat.portalDurationMs,
-    reducedDurationMs: CONFIG.reduced.holdMs + CONFIG.reduced.fadeDurationMs,
-    acts: ['act-1-thought', 'act-2-signature', 'act-2-stillness', 'act-3-blueprint', 'act-4-enter']
+    reducedDurationMs: CONFIG.reduced.holdMs + CONFIG.reduced.fadeDurationMs
   })
 
   const root = document.documentElement
@@ -63,7 +61,6 @@
 
   let runId = 0
   let state = 'BOOT'
-  let act = ''
   let timers = []
   let rafId = 0
   let active = false
@@ -82,11 +79,6 @@
     state = next
     root.dataset.introState = next
   }
-  const setAct = next => {
-    act = next
-    if (next) root.dataset.introAct = next
-    else delete root.dataset.introAct
-  }
   const clearTimers = () => {
     for (const id of timers) clearTimeout(id)
     timers = []
@@ -104,32 +96,33 @@
   }
 
   function updateReadinessUI(timelineRatio) {
+    const ratio = typeof timelineRatio === 'number'
+      ? Math.min(timelineRatio, assetsReady ? 1 : Math.min(0.96, Math.max(0.12, loadProgress)))
+      : loadProgress
+
     const fill = lastProgressEl || document.querySelector('.wm-ready-fill')
     if (fill) {
       lastProgressEl = fill
-      fill.style.transform = `scaleX(${Math.max(0.08, Math.min(1, loadProgress)).toFixed(3)})`
+      fill.style.transform = `scaleX(${Math.max(0.02, Math.min(1, ratio)).toFixed(3)})`
     }
     const pctEl = lastPctEl || document.getElementById('shutter-pct')
     if (pctEl) {
       lastPctEl = pctEl
-      const ratio = typeof timelineRatio === 'number'
-        ? Math.min(timelineRatio, assetsReady ? 1 : Math.max(0.18, loadProgress))
-        : loadProgress
       const pct = Math.max(0, Math.min(100, Math.round(ratio * 100)))
-      pctEl.textContent = `${String(pct).padStart(2, '0')}%`
+      pctEl.textContent = String(pct)
     }
   }
 
-  function startTelemetryCounter(token, durationMs) {
+  function startCounter(token, durationMs) {
     if (typeof performance === 'undefined' || typeof requestAnimationFrame !== 'function') return
     const start = performance.now()
     const step = now => {
       if (token !== runId || !active) return
       const p = Math.min(1, (now - start) / durationMs)
-      // Ease-out curve for crisp HUD readout
-      const eased = 1 - Math.pow(1 - p, 2.2)
+      // Smooth ease-in-out cubic curve for unhurried 0 -> 100% count
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
       updateReadinessUI(eased)
-      if (p < 1) {
+      if (p < 1 || !assetsReady) {
         rafId = requestAnimationFrame(step)
       } else {
         rafId = 0
@@ -175,16 +168,13 @@
       assetsFailed = failed > 0 || outcome === 'timeout'
       if (outcome === 'ok' && failed === 0) {
         loadProgress = 1
-        updateReadinessUI()
+        updateReadinessUI(1)
       }
       if (waiting && active) {
         const opener = document.querySelector('.intro')
         if (opener) {
-          if (assetsFailed && failed === CONFIG.criticalImages.length) {
-            enterHero(opener, currentMode === 'reduced', true)
-          } else {
-            enterHero(opener, currentMode === 'reduced', false)
-          }
+          opener.classList.add('is-takeoff')
+          enterHero(opener, currentMode === 'reduced', assetsFailed && failed === CONFIG.criticalImages.length)
         }
       }
       return outcome
@@ -246,14 +236,12 @@
     const opener = document.querySelector('.intro')
     if (opener) {
       opener.hidden = true
-      opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-exit', 'is-skip', 'is-fallback')
+      opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-takeoff', 'is-exit', 'is-skip', 'is-fallback')
       opener.onclick = null
       const skipBtn = opener.querySelector('.intro-skip')
       if (skipBtn) skipBtn.onclick = null
     }
     delete root.dataset.intro
-    delete root.dataset.introPhase
-    setAct('')
     setState(finalState)
     markSeen()
   }
@@ -265,8 +253,6 @@
     clearTimers()
     waiting = false
     setState('SKIPPED')
-    root.dataset.introPhase = 'reveal'
-    setAct('act-4-enter')
     const opener = document.querySelector('.intro')
     if (opener) {
       opener.classList.remove('is-waiting')
@@ -285,8 +271,6 @@
     if (useFallback) opener.classList.add('is-fallback')
     opener.classList.add('is-exit')
     setState(useFallback ? 'FALLBACK' : 'TRANSITION_TO_HERO')
-    setAct('act-4-enter')
-    root.dataset.introPhase = 'reveal'
 
     if (isReduced || useFallback) {
       later(token, () => finish(useFallback ? 'FALLBACK' : 'INTERACTIVE'), CONFIG.reduced.fadeDurationMs)
@@ -306,7 +290,6 @@
     if (!opener) {
       setState('FALLBACK')
       delete root.dataset.intro
-      delete root.dataset.introPhase
       return
     }
 
@@ -315,7 +298,7 @@
     lastPctEl = opener.querySelector('#shutter-pct')
     updateReadinessUI(mode === 'reduced' ? 1 : 0)
 
-    opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-exit', 'is-skip', 'is-fallback')
+    opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-takeoff', 'is-exit', 'is-skip', 'is-fallback')
     opener.hidden = false
     void opener.offsetWidth
 
@@ -323,9 +306,7 @@
     waiting = false
     stageClickReady = false
     root.dataset.intro = 'play'
-    delete root.dataset.introPhase
     setState('INTRO')
-    setAct('act-1-thought')
 
     window.addEventListener('keydown', onKey)
     window.addEventListener('wheel', onWheel, { passive: true })
@@ -351,15 +332,16 @@
 
     if (mode === 'reduced') {
       opener.classList.add('is-reduced')
-      setAct('act-2-stillness')
       later(token, () => enterHero(opener, true, false), CONFIG.reduced.holdMs)
       return
     }
 
     if (mode === 'repeat') {
       opener.classList.add('is-repeat')
-      setAct('act-2-stillness')
-      startTelemetryCounter(token, CONFIG.repeat.holdMs - 60)
+      startCounter(token, CONFIG.repeat.countDurationMs)
+      later(token, () => {
+        if (active && !waiting) opener.classList.add('is-takeoff')
+      }, CONFIG.repeat.takeoffAtMs)
       later(token, () => {
         if (assetsReady) enterHero(opener, false, false)
         else {
@@ -372,11 +354,10 @@
       return
     }
 
-    // Full 4-act choreographed sequence
-    startTelemetryCounter(token, CONFIG.full.portalAtMs - 100)
-    later(token, () => { if (active && !waiting) setAct('act-2-signature') }, CONFIG.full.act2AtMs)
-    later(token, () => { if (active && !waiting) setAct('act-2-stillness') }, CONFIG.full.stillnessAtMs)
-    later(token, () => { if (active && !waiting) setAct('act-3-blueprint') }, CONFIG.full.act3AtMs)
+    startCounter(token, CONFIG.full.countDurationMs)
+    later(token, () => {
+      if (active && !waiting) opener.classList.add('is-takeoff')
+    }, CONFIG.full.takeoffAtMs)
     later(token, () => {
       if (!active || state === 'SKIPPED') return
       if (assetsReady) {
@@ -401,7 +382,7 @@
   }
 
   Object.defineProperty(window, 'VAIntroState', {
-    get: () => ({ state, act, mode: currentMode, assetsReady, assetsFailed, loadProgress: Number(loadProgress.toFixed(2)) })
+    get: () => ({ state, mode: currentMode, assetsReady, assetsFailed, loadProgress: Number(loadProgress.toFixed(2)) })
   })
 
   if (isDeepLink() || motionOff()) {

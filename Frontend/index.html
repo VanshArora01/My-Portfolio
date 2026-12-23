@@ -48,7 +48,7 @@
     </defs>
   </svg>
   <div class="intro" aria-label="Opening animation" hidden>
-    <!-- Precision 6-blade architectural shutter & sky backdrop -->
+    <!-- Precision 6-blade center-split shutter drawer -->
     <div class="wm-veil" aria-hidden="true">
       <div class="wm-sky-layer"></div>
       <div class="shutter-grid">
@@ -65,52 +65,27 @@
       </svg>
     </div>
 
-    <!-- Minimal cockpit telemetry HUD -->
-    <div class="shutter-hud" aria-hidden="true">
-      <span class="hud-corner hud-tl"><i class="hud-dot"></i>VA // 26</span>
-      <span class="hud-corner hud-tr">CODE NEXUS</span>
-      <span class="hud-corner hud-bl">CLEAR FOR TAKEOFF</span>
-      <span class="hud-corner hud-br" id="shutter-pct">00%</span>
-    </div>
-
-    <!-- Single restrained takeoff trajectory arc -->
+    <!-- Paper-plane takeoff trajectory arc -->
     <svg class="ct-flight-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="ct-trajectory" d="M 600 350 C 560 356 495 344 438 308 C 365 262 308 188 228 118" pathLength="100"/>
+      <path class="ct-trajectory" d="M 600 370 C 555 376 490 356 432 314 C 358 262 298 182 212 104" pathLength="100"/>
     </svg>
 
-    <!-- Optical center stage: Ignition -> VA Monogram -> Paper Fold -> Takeoff -> Shutter Release -->
+    <!-- Center stage: Smooth 0–100% counter + paper airplane takeoff -->
     <div class="wm-stage" aria-hidden="true">
+      <div class="drawer-counter">
+        <div class="drawer-num-row">
+          <span class="drawer-pct" id="shutter-pct">0</span><span class="drawer-pct-sym">%</span>
+        </div>
+        <div class="drawer-track">
+          <i class="drawer-fill wm-ready-fill"></i>
+        </div>
+      </div>
+
+      <!-- Signature paper-plane takeoff -->
       <div class="wm-mark-wrap">
-        <!-- Phase 1: Ignition spark & dual precision reticle rings -->
-        <span class="ct-ring ct-ring-outer"></span>
-        <span class="ct-ring"></span>
-        <span class="ct-origin"></span>
-
-        <!-- Phase 2-4: Exact shared-geometry VA monogram -->
-        <svg class="ct-mark" viewBox="0 0 220 120">
-          <defs>
-            <linearGradient id="ct-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#e2ff59" stop-opacity="0.9"/>
-              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g class="ct-glyph-v">
-            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#ffffff"/>
-          </g>
-          <g class="ct-glyph-a">
-            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#ffffff"/>
-          </g>
-          <g class="ct-glyph-bar">
-            <path d="M123.5 68H148.5L152.5 76H119.5Z" fill="#e2ff59"/>
-          </g>
-          <rect class="ct-sheen" x="-80" y="20" width="55" height="84" fill="url(#ct-sheen-grad)" transform="skewX(-22)"/>
-        </svg>
-
-        <!-- Phase 4-5: Exact portfolio paper-plane geometry emerging from the fold -->
         <svg class="ct-plane-svg" viewBox="-60 -35 120 70" overflow="visible">
           <g class="ct-plane-group">
-            <g transform="translate(-29 -30) scale(0.72)">
+            <g transform="translate(-29 -30) scale(0.76)">
               <path d="M0 11 111 0 42 59 29 30Z" fill="#ffffff" stroke="#faffff" stroke-width="1.2" stroke-linejoin="round"/>
               <path d="M0 11 111 0 29 30Z" fill="#d8f7ff"/>
               <path d="M29 30 111 0 37 38 17 54Z" fill="#2a658e"/>
@@ -120,15 +95,6 @@
           </g>
         </svg>
       </div>
-
-      <!-- Editorial identity & role reveal -->
-      <div class="wm-labels">
-        <span class="wm-name">VANSH ARORA</span>
-        <span class="wm-sub">FULL-STACK · FOUNDER</span>
-      </div>
-
-      <!-- Minimal real-readiness hairline (visible only if holding in WAITING_FOR_ASSETS) -->
-      <div class="wm-ready" aria-hidden="true"><i class="wm-ready-fill"></i></div>
     </div>
 
     <button class="intro-skip" type="button" aria-label="Skip opening animation">Skip</button>
