@@ -49,34 +49,129 @@
       <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
     </defs>
   </svg>
-  <button class="intro" aria-label="Skip intro" hidden>
-    <span class="record-sky" aria-hidden="true">
-      <span class="turntable">
-        <span class="sound left-beats"></span><span class="sound right-beats"></span>
-        <span class="vinyl">
-          <svg viewBox="0 0 240 240">
-            <defs><path id="song-name" d="M120 120m-91 0a91 91 0 1 1 182 0a91 91 0 1 1 -182 0"/></defs>
-            <text><textPath href="#song-name" textLength="570">VANSH ARORA ✦ LUDHIANA ✦ VANSH ARORA ✦ LUDHIANA ✦ </textPath></text>
-            <circle cx="120" cy="120" r="54" fill="#e2ff59"/>
-            <circle cx="120" cy="120" r="49" stroke="#1d2022" stroke-width="1" fill="none"/>
-            <use href="#va" x="94" y="83" width="52" height="28"/>
-            <circle cx="120" cy="120" r="5" fill="#0f354e" stroke="#fff"/>
-            <text x="120" y="142" text-anchor="middle">SIDE A</text>
+  <div class="intro" aria-label="Opening animation" hidden>
+    <!-- Sky veil matching the live hero sky exactly; opens through the A-counter portal in Act IV -->
+    <div class="wm-veil" aria-hidden="true">
+      <svg class="wm-mask-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wm-sky-grad" x1="0.16" y1="0" x2="0.84" y2="1">
+            <stop offset="0%" stop-color="#396e9e"/>
+            <stop offset="43%" stop-color="#237dbb"/>
+            <stop offset="82%" stop-color="#77aed9"/>
+            <stop offset="100%" stop-color="#b9edbd"/>
+          </linearGradient>
+          <radialGradient id="wm-sky-shadow" cx="0.93" cy="0.02" r="0.72">
+            <stop offset="0%" stop-color="#035888" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#035888" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="wm-sky-haze" cx="0.04" cy="0.68" r="0.72">
+            <stop offset="0%" stop-color="#bad5e7" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#bad5e7" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="wm-portal-mask">
+            <rect width="100" height="100" fill="#fff"/>
+            <path id="wm-portal-shape" d="M 0 -3.2 L 2.8 2.4 L -2.8 2.4 Z" transform="translate(50 48) scale(0)" fill="#000"/>
+          </mask>
+        </defs>
+        <g mask="url(#wm-portal-mask)">
+          <rect width="100" height="100" fill="url(#wm-sky-grad)"/>
+          <rect width="100" height="100" fill="url(#wm-sky-shadow)"/>
+          <rect width="100" height="100" fill="url(#wm-sky-haze)"/>
+        </g>
+        <!-- Crisp architectural hairline framing the expanding portal window -->
+        <path id="wm-portal-rim" d="M 0 -3.2 L 2.8 2.4 L -2.8 2.4 Z" transform="translate(50 48) scale(0)" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </div>
+
+    <!-- Act III atmospheric backdrop: real hero cloud silhouettes & curved journey arc -->
+    <div class="wm-atmosphere" aria-hidden="true">
+      <img class="wm-cloud wm-cloud-l" src="./site/cumulus.png" alt="">
+      <img class="wm-cloud wm-cloud-r" src="./site/cumulus.png" alt="">
+      <svg class="wm-flight-echo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+        <path class="wm-arc-path" d="M -40 390 C 260 410 420 120 660 220 S 980 280 1240 130" pathLength="100"/>
+      </svg>
+      <!-- Subtle 8x8 chessboard horizon drafting plane (nod to About's chess story) -->
+      <div class="wm-plane-wrap">
+        <div class="wm-plane"></div>
+      </div>
+    </div>
+
+    <!-- Optical center stage: Acts I -> II -> III -->
+    <div class="wm-stage" aria-hidden="true">
+      <div class="wm-mark-wrap">
+        <!-- Layered depth plates emerging during Act III (From Blueprint to Reality) -->
+        <div class="wm-depth-group">
+          <svg class="wm-layer wm-layer-back" viewBox="0 0 220 120">
+            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#e2ff59" fill-opacity="0.30"/>
+            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#e2ff59" fill-opacity="0.30"/>
           </svg>
-        </span>
-        <svg class="tone-arm" viewBox="0 0 110 205">
-          <defs><linearGradient id="chrome"><stop stop-color="#637e99"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#89a7c4"/></linearGradient></defs>
-          <circle cx="80" cy="30" r="26" fill="#162d3f" stroke="url(#chrome)" stroke-width="4"/>
-          <path d="M80 30V125L35 166" stroke="#15232f" stroke-width="12" fill="none"/>
-          <path d="M80 30V125L35 166" stroke="url(#chrome)" stroke-width="8" fill="none"/>
-          <circle cx="80" cy="30" r="12" fill="url(#chrome)"/>
-          <g transform="rotate(48 32 169)"><rect x="21" y="146" width="22" height="47" rx="5" fill="#172531"/><rect x="24" y="161" width="16" height="25" rx="3" fill="#e2ff59"/></g>
+          <svg class="wm-layer wm-layer-mid" viewBox="0 0 220 120">
+            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#78efcf" fill-opacity="0.46"/>
+            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#78efcf" fill-opacity="0.46"/>
+          </svg>
+        </div>
+
+        <!-- Primary drafting canvas & custom shared-geometry VA monogram -->
+        <svg class="wm-mark" viewBox="0 0 220 120">
+          <defs>
+            <clipPath id="wm-va-clip">
+              <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z"/>
+              <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Act I & II: Faint architectural construction guides (dissolve when identity settles) -->
+          <g class="wm-guides" fill="none" stroke="#ffffff">
+            <!-- Horizontal drafting axis extending from optical center -->
+            <line class="wm-axis wm-axis-l" x1="110" y1="61" x2="18" y2="61" pathLength="100"/>
+            <line class="wm-axis wm-axis-r" x1="110" y1="61" x2="202" y2="61" pathLength="100"/>
+            <!-- Cap height & baseline rails -->
+            <line class="wm-rail wm-rail-top" x1="28" y1="26" x2="192" y2="26" pathLength="100"/>
+            <line class="wm-rail wm-rail-bot" x1="28" y1="96" x2="192" y2="96" pathLength="100"/>
+            <!-- Shared 1:2 slope tangent rays -->
+            <line class="wm-slope wm-slope-a" x1="81" y1="108" x2="132" y2="6" pathLength="100"/>
+            <line class="wm-slope wm-slope-b" x1="93" y1="108" x2="144" y2="6" pathLength="100"/>
+            <!-- Corner registration ticks -->
+            <path class="wm-tick" d="M36 18h-8v8M184 18h8v8M36 104h-8v-8M184 104h8v-8"/>
+          </g>
+
+          <!-- Act I: Luminous first-thought origin point at exact optical center (110, 61) -->
+          <circle class="wm-origin-halo" cx="110" cy="61" r="12" fill="#e2ff59" fill-opacity="0.28"/>
+          <circle class="wm-origin" cx="110" cy="61" r="3.2" fill="#e2ff59"/>
+
+          <!-- Act II: Hand-crafted single-line vector trace constructing V & A -->
+          <path class="wm-draw wm-draw-v" d="M49 26 L84 96 L119 26" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" pathLength="100"/>
+          <path class="wm-draw wm-draw-bridge" d="M119 26 L136 26" fill="none" stroke="#e2ff59" stroke-width="1.35" stroke-linecap="round" pathLength="100"/>
+          <path class="wm-draw wm-draw-a" d="M136 26 L101 96 M136 26 L171 96" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" pathLength="100"/>
+
+          <!-- Crisp solid architectural VA monogram (exact 1:2 shared slope) -->
+          <g class="wm-solid">
+            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#ffffff"/>
+            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#ffffff"/>
+          </g>
+
+          <!-- Upper-left sunlight sheen sweeping cleanly across the completed monogram in Act III -->
+          <g clip-path="url(#wm-va-clip)">
+            <rect class="wm-sheen" x="-52" y="10" width="42" height="104" fill="#e2ff59" fill-opacity="0.38"/>
+          </g>
+
+          <!-- Signature lime aperture bar locking A's counter -->
+          <path class="wm-bar" d="M123.5 68H148.5L152.5 76H119.5Z" fill="#e2ff59"/>
         </svg>
-      </span>
-      <span class="intro-skip">Skip intro ↗</span>
-    </span>
-    <span class="intro-title" aria-hidden="true"><span>Vansh</span> <em>Arora<svg viewBox="0 0 310 30"><path d="M1 26Q130 -3 295 7Q309 9 301 13Q149 5 1 29Z" fill="currentColor"/></svg></em></span>
-  </button>
+      </div>
+
+      <!-- Restrained editorial identity labels (max 1 primary + 1 supporting) -->
+      <div class="wm-labels">
+        <span class="wm-name">VANSH ARORA</span>
+        <span class="wm-tag">VA — 26</span>
+      </div>
+
+      <!-- Minimal real-readiness hairline (visible only if holding in WAITING_FOR_ASSETS) -->
+      <div class="wm-ready" aria-hidden="true"><i class="wm-ready-fill"></i></div>
+    </div>
+
+    <button class="intro-skip" type="button" aria-label="Skip opening animation">Skip</button>
+  </div>
   <header class="ribbon">
     <a class="identity" href="#home" aria-label="Vansh Arora"><svg viewBox="0 0 90 48"><use href="#va"/></svg>Vansh Arora</a>
     <span id="comment" class="sr"></span>

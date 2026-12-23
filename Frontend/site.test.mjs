@@ -76,5 +76,38 @@ test('Server supports the restored links and keeps backend files private',async 
     assert.equal((await get('/'+path)).headers.get('location'),'/#'+target)
   }
   assert.equal((await get('/site/portrait.js')).status,200)
+  assert.equal((await get('/site/va-monogram.svg')).status,200)
   assert.equal((await get('/Backend/index.js')).status,404)
+})
+test('Opening experience assets, monogram geometry, and state machine contract hold',()=>{
+  const svg=read('site/va-monogram.svg')
+  assert.match(svg,/id="va-glyph-v"/)
+  assert.match(svg,/id="va-glyph-a"/)
+  assert.match(svg,/id="va-glyph-bar"/)
+  assert.match(html,/class="intro"/)
+  assert.match(html,/class="intro-skip"/)
+  assert.match(html,/id="wm-portal-shape"/)
+  const intro=read('site/intro.js')
+  for(const state of ['BOOT','INTRO','WAITING_FOR_ASSETS','TRANSITION_TO_HERO','INTERACTIVE','SKIPPED','FALLBACK']){
+    assert.ok(intro.includes(state),'missing state '+state)
+  }
+  assert.ok(intro.includes('window.playVAIntro'))
+  assert.ok(intro.includes('prefers-reduced-motion'))
+  // Deep link bypass: must immediately enter INTERACTIVE without playing overlay
+  const ds={}
+  runInNewContext(intro,{
+    document:{documentElement:{dataset:ds},querySelector:()=>null,fonts:null},
+    window:{addEventListener(){},removeEventListener(){},scrollTo(){}},
+    location:{hash:'#work'},
+    localStorage:{getItem:()=>null},
+    sessionStorage:{getItem:()=>null,setItem(){}},
+    matchMedia:()=>({matches:false}),
+    performance:{now:()=>0},
+    requestAnimationFrame:()=>0,
+    cancelAnimationFrame(){},
+    setTimeout,clearTimeout,Image:function(){},
+    innerWidth:1440,innerHeight:900
+  })
+  assert.equal(ds.introState,'INTERACTIVE')
+  assert.equal(ds.intro,undefined)
 })

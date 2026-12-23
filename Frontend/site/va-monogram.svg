@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" width="220" height="120" fill="none" role="img" aria-label="VA Monogram">
+  <title>Vansh Arora — Shared-Geometry Monogram</title>
+  <!-- Exact 1:2 architectural slope (dx:dy = 0.5) shared across V and A.
+       Horizontal stroke width: 11u. Parallel diagonal air-gap: 6u.
+       Optical center: (110, 61). Cap height: y=26. Baseline: y=96. -->
+  <g id="va-monogram-geometry">
+    <!-- Left letterform: V -->
+    <path id="va-glyph-v" fill="#ffffff" d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z"/>
+    <!-- Right letterform: A (shares exact parallel diagonal spine with V) -->
+    <path id="va-glyph-a" fill="#ffffff" d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z"/>
+    <!-- Signature chamfered crossbar inside A's counter (echoes portfolio lime identity) -->
+    <path id="va-glyph-bar" fill="#e2ff59" d="M123.5 68H148.5L152.5 76H119.5Z"/>
+  </g>
+</svg>

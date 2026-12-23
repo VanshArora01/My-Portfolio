@@ -1,87 +1,286 @@
-/* A spinning single and the artist's name line up with the hero on release. */
+/* A WORLD IN THE MAKING — 4-act opening experience with shared-geometry VA monogram,
+   3D blueprint-to-chessboard horizon unfold, and triangular A-counter portal reveal. */
+html[data-intro=play],html[data-intro=play] body{background:#237dbb}
 .intro[hidden]{display:none}
+html[data-intro=play] .intro,
 html[data-intro=play] .intro[hidden]{
-  display:block;position:fixed;z-index:160;inset:0;width:100%;height:100%;overflow:hidden;
-  color:white;--duration:2.65s;--release:cubic-bezier(.65,0,.18,1);
-  animation:finish-record var(--duration) linear both
+  display:block;position:fixed;z-index:160;inset:0;width:100%;height:100vh;height:100svh;height:100dvh;overflow:hidden;
+  color:#fff;border:0;padding:0;background:transparent;cursor:pointer;touch-action:none;
+  --ease-pen:cubic-bezier(.62,0,.28,1);
+  --ease-silk:cubic-bezier(.22,1,.36,1);
+  --ease-fold:cubic-bezier(.38,.02,.18,1);
+  --ease-arch:cubic-bezier(.16,.84,.24,1)
 }
+html[data-motion=off] .intro,
 html[data-motion=off] .intro[hidden]{display:none}
-html[data-intro=play] #home h1{visibility:hidden}
+
+/* Coordinate hero entrance seamlessly with the portal reveal — zero flash or layout shift */
+html[data-intro=play]:not([data-intro-phase=reveal]) #home h1,
+html[data-intro=play]:not([data-intro-phase=reveal]) #home .float-group,
+html[data-intro=play]:not([data-intro-phase=reveal]) #home .win-card,
+html[data-intro=play]:not([data-intro-phase=reveal]) #home .founder-card,
+html[data-intro=play]:not([data-intro-phase=reveal]) #home .hero-links,
+html[data-intro=play]:not([data-intro-phase=reveal]) #home .next-cloud,
+html[data-intro=play]:not([data-intro-phase=reveal]) .ribbon,
+html[data-intro=play]:not([data-intro-phase=reveal]) nav{
+  opacity:0
+}
+html[data-intro-phase=reveal] #home .float-group{animation:wm-hero-avatar .74s .02s var(--ease-silk) both}
+html[data-intro-phase=reveal] #home h1{animation:wm-hero-title .68s .07s var(--ease-silk) both}
+html[data-intro-phase=reveal] .ribbon{animation:wm-hero-bar .56s .13s var(--ease-silk) both}
+html[data-intro-phase=reveal] nav{animation:wm-hero-bar .56s .18s var(--ease-silk) both}
+html[data-intro-phase=reveal] #home .win-card{animation:wm-hero-rise .64s .23s var(--ease-silk) both}
+html[data-intro-phase=reveal] #home .founder-card{animation:wm-hero-rise .64s .28s var(--ease-silk) both}
+html[data-intro-phase=reveal] #home .hero-links{animation:wm-hero-rise .60s .33s var(--ease-silk) both}
+html[data-intro-phase=reveal] #home .next-cloud{animation:wm-hero-rise .52s .38s var(--ease-silk) both}
+@keyframes wm-hero-avatar{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes wm-hero-title{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wm-hero-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wm-hero-bar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
 .ribbon:before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(#155786 0%,#155786eb 65%,transparent);opacity:var(--handoff,0);z-index:-1;pointer-events:none}
 @media(max-aspect-ratio:1/1){nav{isolation:isolate}nav:before{content:"";position:absolute;inset:-15px -5vw -24px;background:linear-gradient(transparent,#164e70 40%);opacity:var(--handoff,0);z-index:-1;pointer-events:none}}
-@keyframes finish-record{0%,100%{opacity:1}}
-.record-sky{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 38%,#5fb0d8 0%,#246f9f 46%,#123f67 98%);
-  animation:sky-release var(--duration) var(--release) both
+
+/* Exact hero sky veil with A-counter triangular portal mask */
+.wm-veil{position:absolute;inset:0;pointer-events:none;transition:opacity .32s ease}
+.wm-mask-svg{width:100%;height:100%;display:block}
+.intro.is-reduced.is-exit .wm-veil,
+.intro.is-fallback.is-exit .wm-veil,
+.intro.is-skip.is-exit .wm-veil{opacity:0}
+
+/* Act III atmosphere: reused hero cumulus clouds + journey arc + 8x8 chessboard horizon */
+.wm-atmosphere{position:absolute;inset:0;pointer-events:none;overflow:hidden;transition:opacity .48s var(--ease-silk)}
+.intro.is-exit .wm-atmosphere{opacity:0}
+.wm-cloud{
+  position:absolute;width:min(46vw,68svh);height:auto;pointer-events:none;user-select:none;
+  mask-image:radial-gradient(ellipse 50% 50%,#000 62%,transparent 100%);
+  opacity:0;will-change:transform,opacity
 }
-.record-sky:before,.record-sky:after{
-  position:absolute;content:"";bottom:-7vw;width:62vw;aspect-ratio:2;left:-19vw;
-  background:url(./cumulus.png) center/contain no-repeat;mask-image:radial-gradient(ellipse closest-side,black 60%,transparent);opacity:.8;
-  animation:opening-clouds var(--duration) ease-out both
+.wm-cloud-l{left:-14%;bottom:-4%;animation:wm-cloud-in-l .95s 1.64s var(--ease-silk) forwards}
+.wm-cloud-r{right:-14%;bottom:0%;animation:wm-cloud-in-r .95s 1.68s var(--ease-silk) forwards}
+@keyframes wm-cloud-in-l{from{opacity:0;transform:translate3d(-4%,14%,0) scale(.94)}to{opacity:.36;transform:translate3d(2%,0,0) scale(1)}}
+@keyframes wm-cloud-in-r{from{opacity:0;transform:translate3d(4%,14%,0) scale(.94)}to{opacity:.30;transform:translate3d(-2%,0,0) scale(1)}}
+
+.wm-flight-echo{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:wm-echo-fade .9s 1.66s var(--ease-silk) forwards}
+.wm-arc-path{
+  fill:none;stroke:rgba(255,255,255,.32);stroke-width:1.4;stroke-dasharray:100;stroke-dashoffset:100;
+  animation:wm-trace 1.02s 1.68s var(--ease-pen) forwards
 }
-.record-sky:after{left:auto;right:-20vw;scale:-1 1;bottom:-11vw}
-@keyframes opening-clouds{from{translate:-8vw 4vw}to{translate:3vw 0}}
-@keyframes sky-release{0%,72%{opacity:1}97%,100%{opacity:0}}
-.turntable{
-  position:absolute;top:39%;left:50%;width:min(42svh,53vw);aspect-ratio:1;translate:-50% -50%;
-  isolation:isolate;animation:record-lift var(--duration) var(--release) both
+@keyframes wm-echo-fade{to{opacity:1}}
+
+/* Perspective 8x8 architectural chessboard plane unfolding into the horizon */
+.wm-plane-wrap{
+  position:absolute;left:50%;bottom:-10svh;width:min(115vw,1080px);height:48svh;
+  translate:-50% 0;perspective:760px;pointer-events:none;
+  mask-image:radial-gradient(ellipse 52% 72% at 50% 62%,#000 18%,transparent 76%)
 }
-@keyframes record-lift{
-  0%{transform:translateY(14%) scale(.55);opacity:0}
-  21%,65%{transform:none;opacity:1}
-  93%,100%{transform:translateY(-153%) scale(.74);opacity:0}
+.wm-plane{
+  position:absolute;inset:0;transform-origin:50% 85%;
+  opacity:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px),
+    repeating-conic-gradient(rgba(226,255,89,.08) 0% 25%,transparent 0% 50%);
+  background-size:12.5% 12.5%,12.5% 12.5%,25% 25%;
+  transform:rotateX(82deg) translateY(22%) scale(.88);
+  animation:wm-plane-unfold .88s 1.60s var(--ease-fold) forwards;
+  will-change:transform,opacity
 }
-.vinyl,.vinyl:before,.vinyl:after,.turntable:before,.turntable:after{position:absolute;inset:0;border-radius:50%;content:""}
-.vinyl{
-  background:repeating-radial-gradient(circle,#02091438 0 1px,#bce4ff12 1.5px 2px,transparent 2px 3.4px),
-    conic-gradient(from 24deg,#101622,#060c13 8%,#586976 16%,#18212d 21%,#050913 32%,#131828 46%,#080c16 54%,#687987 65%,#212737 68%,#040912 78%,#101622);
-  box-shadow:0 0 0 3px #101628,0 6px 0 3px #101622,0 20px 46px #1023358a;
+@keyframes wm-plane-unfold{
+  0%{opacity:0;transform:rotateX(84deg) translateY(26%) scale(.84)}
+  45%{opacity:.78}
+  100%{opacity:.58;transform:rotateX(62deg) translateY(2%) scale(1)}
 }
-.vinyl:before{inset:6%;border:1px solid #dae8f840;outline:1px solid #ffffff20;outline-offset:.6vmin}
-.vinyl:after{inset:24%;border:1px solid #ffffff2e;outline:3px solid #111828;outline-offset:3px}
-.vinyl svg{width:100%;height:100%;color:#192437;--ice:#192437;animation:spin-record 2.55s cubic-bezier(.3,.18,.18,1) both}
-.vinyl text{font:700 8px var(--sans);letter-spacing:2.8px;fill:#fff}
-.vinyl text:last-child{fill:#192437;letter-spacing:1.4px}
-@keyframes spin-record{from{rotate:-495deg}to{rotate:18deg}}
-.turntable:before,.turntable:after{border:1px solid #ecfbff78;z-index:-1;animation:record-rings 1.35s ease-out infinite}
-.turntable:after{animation-delay:.4s}
-@keyframes record-rings{from{scale:1;opacity:.95}to{scale:1.58;opacity:0}}
-.tone-arm{
-  position:absolute;width:33%;height:auto;right:-18%;top:0;
-  transform-origin:73% 15%;animation:drop-needle var(--duration) var(--release) both;
-  filter:drop-shadow(2px 6px 3px #0811207d)
+
+/* Optical center stage */
+.wm-stage{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-bottom:6svh;pointer-events:none;perspective:1100px;
+  transition:opacity .28s ease
 }
-@keyframes drop-needle{0%,10%{rotate:-28deg}29%{rotate:15deg}60%{rotate:23deg}78%,100%{rotate:-30deg}}
-.sound{position:absolute;display:flex;gap:2.1%;height:39%;width:65%;top:31%;align-items:center;right:110%;z-index:-2}
-.right-beats{left:110%;right:auto;scale:-1 1}
-.sound i{flex:1;height:var(--level);background:#eeffb5;border-radius:30px;animation:equalize .46s ease-in-out alternate infinite;animation-delay:var(--lag)}
-@keyframes equalize{from{scale:1 .16;opacity:.5}to{scale:1 1;opacity:1}}
-.intro-title{
-  position:absolute;display:flex;align-items:baseline;gap:.09em;top:12%;left:50%;translate:-50% 0;
-  font:800 min(11.7vw,18.5svh)/.95 Bricolage,var(--sans);letter-spacing:-.057em;
-  color:var(--lime);white-space:nowrap;animation:cue-name var(--duration) var(--release) both
+.intro.is-skip.is-exit .wm-stage,
+.intro.is-reduced.is-exit .wm-stage,
+.intro.is-fallback.is-exit .wm-stage{opacity:0}
+.intro.is-exit .wm-mark-wrap{animation:none}
+.wm-depth-group{position:absolute;inset:0;transform-style:preserve-3d;transition:opacity .24s ease}
+.intro.is-exit .wm-depth-group{opacity:0}
+
+/* Bespoke shared-geometry VA monogram — crisp editorial proportion */
+.wm-mark-wrap{
+  position:relative;width:clamp(186px,17.5vw,236px);aspect-ratio:220/120;
+  transform-style:preserve-3d;will-change:transform,opacity;
+  animation:wm-mark-fold .78s 1.62s var(--ease-fold) forwards
 }
-.intro-title em{position:relative;font:400 1.08em/.84 Yellowtail,cursive;letter-spacing:-.035em;rotate:-6deg;color:white;animation:sign-record .6s .46s var(--ease) both}
-.intro-title svg{position:absolute;left:7%;width:99%;top:98%;height:auto;transform-origin:left;animation:underline-record .52s .88s var(--ease) both}
-@keyframes cue-name{
-  0%,7%{transform:translateY(58svh) scale(.48);opacity:0}
-  29%,67%{transform:translateY(51svh) scale(.66);opacity:1}
-  96%,100%{transform:none;opacity:1}
+@keyframes wm-mark-fold{
+  0%{transform:rotateX(0deg) rotateY(0deg) translateZ(0)}
+  58%{transform:rotateX(15deg) rotateY(-12deg) translateZ(24px) scale(1.045)}
+  100%{transform:rotateX(8deg) rotateY(-5deg) translateZ(16px) scale(1.02)}
 }
-@keyframes sign-record{from{clip-path:inset(-30% 110% -50% -20%)}to{clip-path:inset(-30% -20% -50% -20%)}}
-@keyframes underline-record{from{scale:0 1}}
-.intro-skip{position:absolute;bottom:4%;left:50%;translate:-50% 0;background:#103f66;color:white;font:600 13px/1 var(--sans);padding:12px 20px;border-radius:50px;z-index:1}
+
+.wm-layer{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+  opacity:0;will-change:transform,opacity
+}
+.wm-layer-mid{animation:wm-layer-mid .78s 1.62s var(--ease-fold) forwards}
+.wm-layer-back{animation:wm-layer-back .78s 1.62s var(--ease-fold) forwards}
+@keyframes wm-layer-mid{
+  0%{opacity:0;transform:translate3d(0,0,-6px)}
+  60%{opacity:.85;transform:translate3d(-3.5px,4px,-12px)}
+  100%{opacity:.62;transform:translate3d(-2px,2.5px,-8px)}
+}
+@keyframes wm-layer-back{
+  0%{opacity:0;transform:translate3d(0,0,-10px)}
+  60%{opacity:.72;transform:translate3d(-7px,8px,-22px)}
+  100%{opacity:.48;transform:translate3d(-4px,5px,-14px)}
+}
+
+.wm-mark{position:relative;width:100%;height:100%;overflow:visible;display:block}
+
+/* Act I — First thought luminous origin point at (110, 61) */
+.wm-origin,.wm-origin-halo{transform-box:fill-box;transform-origin:center}
+.wm-origin{animation:wm-origin-in .48s var(--ease-arch) both}
+.wm-origin-halo{animation:wm-halo-in .56s var(--ease-silk) both}
+@keyframes wm-origin-in{
+  0%{opacity:0;transform:scale(0)}
+  32%{opacity:1;transform:scale(1.18)}
+  68%{opacity:1;transform:scale(.92)}
+  100%{opacity:0;transform:scale(.4)}
+}
+@keyframes wm-halo-in{
+  0%{opacity:0;transform:scale(.2)}
+  42%{opacity:1;transform:scale(1.1)}
+  100%{opacity:0;transform:scale(2.1)}
+}
+
+/* Act I & II — Drafting guides appear delicately, then disappear when mark resolves */
+.wm-guides{animation:wm-guides-life 1.08s ease both}
+@keyframes wm-guides-life{
+  0%{opacity:0}
+  16%{opacity:.64}
+  74%{opacity:.46}
+  100%{opacity:0}
+}
+.wm-axis{stroke-width:1;stroke-dasharray:100;stroke-dashoffset:100}
+.wm-axis-l{animation:wm-trace .34s .08s var(--ease-pen) forwards}
+.wm-axis-r{animation:wm-trace .34s .08s var(--ease-pen) forwards}
+.wm-rail{stroke-width:.65;stroke-dasharray:100;stroke-dashoffset:100;opacity:.76}
+.wm-rail-top{animation:wm-trace .40s .18s var(--ease-pen) forwards}
+.wm-rail-bot{animation:wm-trace .40s .22s var(--ease-pen) forwards}
+.wm-slope{stroke-width:.65;stroke-dasharray:100;stroke-dashoffset:100;opacity:.62}
+.wm-slope-a{animation:wm-trace .36s .32s var(--ease-pen) forwards}
+.wm-slope-b{animation:wm-trace .36s .36s var(--ease-pen) forwards}
+.wm-tick{stroke-width:1;opacity:0;animation:wm-fade-in .26s .24s ease forwards}
+
+/* Act II — Continuous single-line stroke constructing the custom VA monogram */
+.wm-draw{stroke-dasharray:100;stroke-dashoffset:100}
+.wm-draw-v{animation:wm-trace .36s .36s var(--ease-pen) forwards,wm-fade-out .20s .94s ease forwards}
+.wm-draw-bridge{animation:wm-trace .14s .64s var(--ease-pen) forwards,wm-fade-out .16s .84s ease forwards}
+.wm-draw-a{animation:wm-trace .34s .66s var(--ease-pen) forwards,wm-fade-out .20s .94s ease forwards}
+
+.wm-solid{opacity:0;animation:wm-fade-in .28s .84s var(--ease-silk) forwards}
+.wm-bar{
+  transform-box:fill-box;transform-origin:left center;opacity:0;
+  animation:wm-bar-in .28s .90s var(--ease-silk) both
+}
+@keyframes wm-bar-in{
+  from{opacity:0;transform:scaleX(0)}
+  to{opacity:1;transform:scaleX(1)}
+}
+
+/* Act III — Restrained upper-left sunlit sheen matching vansh.png lighting */
+.wm-sheen{
+  transform:translateX(0) skewX(-24deg);opacity:0;
+  animation:wm-sheen-sweep .72s 1.72s var(--ease-silk) both
+}
+@keyframes wm-sheen-sweep{
+  0%{transform:translateX(0) skewX(-24deg);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateX(275px) skewX(-24deg);opacity:0}
+}
+
+@keyframes wm-trace{to{stroke-dashoffset:0}}
+@keyframes wm-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes wm-fade-out{to{opacity:0}}
+
+/* Act IIb stillness — restrained editorial labels (primary + subtle VA — 26 tag) */
+.wm-labels{
+  margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:9px;
+  line-height:1;transition:opacity .24s ease
+}
+.intro.is-exit .wm-labels{opacity:0}
+.wm-name{
+  font:600 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;
+  color:rgba(255,255,255,.94);
+  opacity:0;transform:translateY(10px);
+  animation:wm-label-up .42s .98s var(--ease-silk) forwards
+}
+.wm-tag{
+  font:600 10px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(226,255,89,.95);text-shadow:0 1px 4px rgba(15,52,82,.24);
+  opacity:0;transform:translateY(6px);
+  animation:wm-label-up .38s 1.06s var(--ease-silk) forwards
+}
+@keyframes wm-label-up{to{opacity:1;transform:none}}
+
+/* Real-readiness hairline indicator — shown ONLY in WAITING_FOR_ASSETS */
+.wm-ready{
+  position:relative;margin-top:18px;width:54px;height:1.5px;border-radius:99px;
+  background:rgba(255,255,255,.22);overflow:hidden;opacity:0;transition:opacity .25s ease
+}
+.wm-ready-fill{
+  display:block;width:100%;height:100%;background:var(--lime);
+  transform-origin:left;transform:scaleX(.08);transition:transform .28s var(--ease-silk)
+}
+.intro.is-waiting .wm-ready{opacity:1}
+.intro.is-waiting .wm-mark-wrap{animation:wm-breathe 2.2s ease-in-out infinite}
+@keyframes wm-breathe{
+  0%,100%{transform:rotateX(8deg) rotateY(-5deg) translateZ(16px) scale(1.02)}
+  50%{transform:rotateX(10deg) rotateY(-3deg) translateZ(20px) scale(1.04)}
+}
+
+/* Discreet accessible skip control — always immediately interactive */
+.intro-skip{
+  position:absolute;bottom:max(22px,env(safe-area-inset-bottom,16px));left:50%;translate:-50% 0;z-index:10;
+  pointer-events:auto;
+  color:rgba(255,255,255,.92);font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  padding:9px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.32);
+  background:rgba(15,62,96,.30);
+  transition:color .2s,background .2s,border-color .2s,opacity .2s
+}
+.intro-skip:hover,.intro-skip:focus-visible{color:var(--ink);background:var(--lime);border-color:var(--lime);outline:none}
+.intro.is-exit .intro-skip{opacity:0;pointer-events:none}
+
+/* Fast repeat-visit & accessible reduced-motion modes */
+.intro.is-repeat .wm-origin,.intro.is-repeat .wm-origin-halo,.intro.is-repeat .wm-guides,
+.intro.is-repeat .wm-draw,.intro.is-repeat .wm-layer,.intro.is-repeat .wm-sheen,
+.intro.is-repeat .wm-atmosphere,
+.intro.is-reduced .wm-origin,.intro.is-reduced .wm-origin-halo,.intro.is-reduced .wm-guides,
+.intro.is-reduced .wm-draw,.intro.is-reduced .wm-layer,.intro.is-reduced .wm-sheen,
+.intro.is-reduced .wm-atmosphere{display:none}
+.intro.is-repeat .wm-solid,.intro.is-repeat .wm-bar,.intro.is-repeat .wm-name,.intro.is-repeat .wm-tag,
+.intro.is-reduced .wm-solid,.intro.is-reduced .wm-bar,.intro.is-reduced .wm-name,.intro.is-reduced .wm-tag{
+  opacity:1;transform:none;animation:none
+}
+.intro.is-repeat .wm-mark-wrap,.intro.is-reduced .wm-mark-wrap{animation:none;transform:none}
+
+/* Mobile & portrait refinement */
 @media(max-aspect-ratio:1/1){
-  .intro-title{top:15%;font-size:min(17.2vw,13.2svh)}
-  .turntable{top:42%;width:min(38svh,54vw)}
-  .record-sky:before,.record-sky:after{width:110vw;left:-54vw}
-  .record-sky:after{left:auto;right:-57vw}
-  @keyframes cue-name{
-    0%,7%{transform:translateY(53svh) scale(.53);opacity:0}
-    29%,67%{transform:translateY(46svh) scale(.88);opacity:1}
-    96%,100%{transform:none;opacity:1}
-  }
+  .wm-mark-wrap{width:clamp(146px,44vw,196px)}
+  .wm-plane-wrap{width:155vw;height:38svh;bottom:-8svh}
+  .wm-cloud{width:76vw}
+  .wm-cloud-l{left:-26%;bottom:2%}
+  .wm-cloud-r{right:-26%;bottom:4%}
+  .wm-labels{margin-top:20px;gap:8px}
+  .wm-name{font-size:10px;letter-spacing:.28em}
+  .wm-tag{font-size:9px;letter-spacing:.22em}
+  .intro-skip{bottom:max(24px,env(safe-area-inset-bottom,18px));padding:10px 20px}
+}
+/* Compact landscape phones */
+@media(orientation:landscape) and (max-height:520px){
+  .wm-stage{padding-bottom:10svh}
+  .wm-mark-wrap{width:clamp(132px,24vw,168px)}
+  .wm-labels{margin-top:14px;gap:6px}
+  .intro-skip{bottom:max(12px,env(safe-area-inset-bottom,10px));padding:6px 14px;font-size:10px}
 }
 
 :root{
