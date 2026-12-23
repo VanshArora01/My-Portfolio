@@ -20,9 +20,9 @@ const cosmos=(()=>{
     previous=-1
     if(typeof schedule==='function')schedule()
   }
-  let w,h,previous=-1
+  let w,h,previous=-1,lastOpacity=-1
   function size(){
-    const scale=Math.min(1,1440/innerWidth,1080/innerHeight)
+    const scale=Math.min(1,1152/innerWidth,720/innerHeight)
     canvas.width=w=Math.round(innerWidth*scale)
     canvas.height=h=Math.round(innerHeight*scale)
     previous=-1
@@ -54,7 +54,7 @@ const cosmos=(()=>{
     if(previous===t && !camera.fly)return
     previous=t
     const blend=ease((t-.15)/.79)
-    canvas.style.opacity=blend
+    if(blend!==lastOpacity){lastOpacity=blend;canvas.style.opacity=blend}
     if(!blend)return
     const i=Math.floor(t)
     const u=w*(.5+.47*Math.sin(t*1.55)),v=h*(.43+.34*Math.sin(t*2.7))
@@ -108,11 +108,14 @@ const cosmos=(()=>{
     pen.lineWidth=1.2
     pen.strokeStyle=tone(.18+.65*glow)
     pen.stroke()
-    pen.setLineDash([1,10])
-    pen.lineWidth=3
-    pen.strokeStyle='rgba(237,255,175,'+(.17+.52*glow)+')'
-    pen.stroke()
-    pen.setLineDash([])
+    // Skip heavy dashed stroke rasterization during high-speed multi-stop jumps.
+    if(camera.fly<.25){
+      pen.setLineDash([1,10])
+      pen.lineWidth=3
+      pen.strokeStyle='rgba(237,255,175,'+(.17+.52*glow)+')'
+      pen.stroke()
+      pen.setLineDash([])
+    }
     // Navigation buoys sit between landmarks, marking each bend.
     for(let n=start+16;n<end;n+=32){
       const [x,y]=atlas.project(atlas.track[n],camera,w,h)

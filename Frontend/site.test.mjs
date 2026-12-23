@@ -86,7 +86,8 @@ test('Opening experience assets, monogram geometry, and state machine contract h
   assert.match(svg,/id="va-glyph-bar"/)
   assert.match(html,/class="intro"/)
   assert.match(html,/class="intro-skip"/)
-  assert.match(html,/id="wm-portal-shape"/)
+  assert.match(html,/id="wm-portal-rim"/)
+  assert.match(html,/class="wm-sky-layer"/)
   const intro=read('site/intro.js')
   for(const state of ['BOOT','INTRO','WAITING_FOR_ASSETS','TRANSITION_TO_HERO','INTERACTIVE','SKIPPED','FALLBACK']){
     assert.ok(intro.includes(state),'missing state '+state)

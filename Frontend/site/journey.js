@@ -30,7 +30,7 @@ $$('.map-grid button').forEach((button,i)=>{
 let stride=route.firstChild.getBoundingClientRect().height
 const stepHeight=()=>stride
 const limit=n=>Math.max(0,Math.min(n,lastStop))
-let active=-1, position=0, target=0, frame=0, priorTime=0, jump=null
+let active=-1, position=0, target=0, frame=0, priorTime=0, jump=null, jumpGuardUntil=0
 function select(i){
   active=i
   if(i===0)$('.cursor').style.opacity=0
@@ -67,10 +67,18 @@ function paint(t,fly=0){
     set(stage,'clouds',1-ease((camera.distance-.48)/.49))
   }
   const index=Math.round(camera.distance)
-  if(active!==index)select(index)
+  if(active!==index && (!jump || index===jump.to))select(index)
   cosmos(t,camera)
   guideFlight(t)
+  const flying=fly>.18
   landmarks.forEach((el,i)=>{
+    if(flying && jump && i!==jump.from && i!==jump.to && Math.abs(i-camera.distance)>1.05){
+      if(el.style.visibility!=='hidden'){
+        el.style.visibility='hidden'
+        el.style.transform='translate3d(175%,0,0)'
+      }
+      return
+    }
     const [x,y]=atlas.project(atlas.points[i],camera,innerWidth,innerHeight)
     const radial=Math.hypot(x/innerWidth,y/innerHeight)
     if(radial>.54+camera.scale*.57){
@@ -106,7 +114,8 @@ function tick(now){
   }else if(jump){
     const t=clamp((now-jump.time)/jump.duration)
     if(t<1){
-      position=jump.from+(jump.to-jump.from)*ease(t)
+      const origin=jump.fromPos??jump.from
+      position=origin+(jump.to-origin)*ease(t)
       paint(position,jump.altitude*Math.sin(t*Math.PI)**2)
       schedule()
       return
@@ -126,8 +135,12 @@ function go(n,record=true,instant=false){
   const distance=Math.abs(position-n)
   if(record && location.hash!=='#'+stops[n][0])history.pushState(null,'','#'+stops[n][0])
   jump=(!instant && distance>.01 && !reduceMotion.matches)?
-    {from:position,to:n,time:performance.now(),duration:660+Math.sqrt(distance)*210,altitude:clamp((distance-1)/3)}:null
+    {from:Math.round(position),to:n,fromPos:position,time:performance.now(),duration:560+Math.sqrt(distance)*165,altitude:clamp((distance-1)/4)*.68}:null
   target=n
+  if(jump){
+    jumpGuardUntil=performance.now()+220
+    if(active!==n)select(n)
+  }
   if(instant){position=n;paint(n)}
   window.scrollTo({top:n*stepHeight(),behavior:'instant'})
   schedule()
@@ -141,9 +154,13 @@ function readHash(){
 }
 history.scrollRestoration='manual'
 // Native scroll is the source of truth. A paused gesture holds its exact position.
+window.addEventListener('wheel',()=>{jumpGuardUntil=0},{passive:true})
 window.addEventListener('scroll',()=>{
   const value=limit(scrollY/stepHeight())
-  if(jump && Math.abs(jump.to-value)>.01)jump=null
+  if(jump){
+    if(performance.now()<jumpGuardUntil)return
+    if(Math.abs(jump.to-value)>.02)jump=null
+  }
   target=Math.abs(value-Math.round(value))<.002?Math.round(value):value
   schedule()
 },{passive:true})

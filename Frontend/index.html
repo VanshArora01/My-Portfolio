@@ -50,36 +50,11 @@
     </defs>
   </svg>
   <div class="intro" aria-label="Opening animation" hidden>
-    <!-- Sky veil matching the live hero sky exactly; opens through the A-counter portal in Act IV -->
+    <!-- GPU-composited sky veil matching the live hero sky; opens via polygon(evenodd) A-counter portal -->
     <div class="wm-veil" aria-hidden="true">
-      <svg class="wm-mask-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="wm-sky-grad" x1="0.16" y1="0" x2="0.84" y2="1">
-            <stop offset="0%" stop-color="#396e9e"/>
-            <stop offset="43%" stop-color="#237dbb"/>
-            <stop offset="82%" stop-color="#77aed9"/>
-            <stop offset="100%" stop-color="#b9edbd"/>
-          </linearGradient>
-          <radialGradient id="wm-sky-shadow" cx="0.93" cy="0.02" r="0.72">
-            <stop offset="0%" stop-color="#035888" stop-opacity="0.62"/>
-            <stop offset="100%" stop-color="#035888" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="wm-sky-haze" cx="0.04" cy="0.68" r="0.72">
-            <stop offset="0%" stop-color="#bad5e7" stop-opacity="0.52"/>
-            <stop offset="100%" stop-color="#bad5e7" stop-opacity="0"/>
-          </radialGradient>
-          <mask id="wm-portal-mask">
-            <rect width="100" height="100" fill="#fff"/>
-            <path id="wm-portal-shape" d="M 0 -3.2 L 2.8 2.4 L -2.8 2.4 Z" transform="translate(50 48) scale(0)" fill="#000"/>
-          </mask>
-        </defs>
-        <g mask="url(#wm-portal-mask)">
-          <rect width="100" height="100" fill="url(#wm-sky-grad)"/>
-          <rect width="100" height="100" fill="url(#wm-sky-shadow)"/>
-          <rect width="100" height="100" fill="url(#wm-sky-haze)"/>
-        </g>
-        <!-- Crisp architectural hairline framing the expanding portal window -->
-        <path id="wm-portal-rim" d="M 0 -3.2 L 2.8 2.4 L -2.8 2.4 Z" transform="translate(50 48) scale(0)" fill="none" stroke="#ffffff" stroke-width="1.25" stroke-opacity="0" vector-effect="non-scaling-stroke"/>
+      <div class="wm-sky-layer"></div>
+      <svg class="wm-rim-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon id="wm-portal-rim" points="50,48 50,48 50,48" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0" vector-effect="non-scaling-stroke"/>
       </svg>
     </div>
 

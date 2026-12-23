@@ -111,15 +111,16 @@ const guideFlight=(()=>{
     const mobileTurn=narrow.matches ? .079*ease((p-.48)/.12)*(1-ease((p-.79)/.15)) : 0
     const tailLength=.29-.165*ease(p/.28)*(1-ease((p-1)/.25))-mobileTurn
     const from=p<startLoop?p-tailLength:startLoop-.29*(1-ease((p-startLoop)/.14))
-    const count=p>=startLoop||p<.3?span:34
+    const count=p>=startLoop?48:p<.3?32:22
     let path=''
     for(let j=0;j<=count;j++){
       const [x,y]=point(mix(from,p,j/count))
       path+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)
     }
     trail.setAttribute('d',path)
-    trail.style.opacity=mix(.39+.38*bank+.48*(1-ease(p/.32)),.88,finish)
-    trail.style.strokeWidth=mix(1.65,Math.max(1.5,3*landingScale),finish)+'px'
+    trail.style.opacity=mix(.39+.38*bank+.48*(1-ease(p/.32)),.88,finish).toFixed(2)
+    const sw=mix(1.65,Math.max(1.5,3*landingScale),finish).toFixed(2)+'px'
+    if(trail.style.strokeWidth!==sw)trail.style.strokeWidth=sw
   }
   layout()
   window.addEventListener('resize',layout)

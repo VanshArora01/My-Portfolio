@@ -177,13 +177,13 @@
   }
 
   function resetPortal(opener) {
-    const portal = opener?.querySelector('#wm-portal-shape')
+    const sky = opener?.querySelector('.wm-sky-layer')
     const rim = opener?.querySelector('#wm-portal-rim')
     const markStage = opener?.querySelector('.wm-stage')
     const markWrap = opener?.querySelector('.wm-mark-wrap')
-    if (portal) portal.setAttribute('transform', 'translate(50 48) scale(0)')
+    if (sky) sky.style.clipPath = ''
     if (rim) {
-      rim.setAttribute('transform', 'translate(50 48) scale(0)')
+      rim.setAttribute('points', '50,48 50,48 50,48')
       rim.setAttribute('stroke-opacity', '0')
     }
     if (markStage) markStage.style.transform = ''
@@ -193,53 +193,62 @@
     }
   }
 
-  // Smoothly expand the monogram's triangular A-counter portal until it reveals
-  // the entire live hero viewport with zero flash or camera jump.
+  // Smoothly expand a GPU-friendly polygon(evenodd) triangular portal directly
+  // from the monogram's A counter — zero full-screen SVG <mask> re-rasterization.
   function animatePortal(opener, duration, onComplete) {
     const token = runId
-    const portal = opener.querySelector('#wm-portal-shape')
+    const sky = opener.querySelector('.wm-sky-layer')
     const rim = opener.querySelector('#wm-portal-rim')
     const markWrap = opener.querySelector('.wm-mark-wrap')
-    if (!portal) {
+    if (!sky) {
       onComplete()
       return
     }
+    const w = Math.max(1, innerWidth)
+    const h = Math.max(1, innerHeight)
     const start = performance.now()
-    const isNarrow = innerWidth < innerHeight
-    const peak = isNarrow ? CONFIG.portalPeakScale * 1.24 : CONFIG.portalPeakScale
+    const isNarrow = w < h
     const fromRepeat = currentMode === 'repeat'
     const baseRx = fromRepeat ? 0 : 8
     const baseRy = fromRepeat ? 0 : -5
     const baseScale = fromRepeat ? 1 : 1.02
 
-    // Compute the exact SVG viewBox coordinate of the A-counter center on any viewport
-    // so the triangular portal always emerges from dead-center inside the monogram's A.
-    const vbSize = Math.max(innerWidth, innerHeight)
-    const ox = (vbSize - innerWidth) / 2
-    const oy = (vbSize - innerHeight) / 2
-    let startCx = 50
-    let startCy = isNarrow ? 45 : 44
+    // Compute exact screen-space center of the A counter so the triangle always
+    // opens from inside the monogram on any viewport aspect ratio.
+    let startX = w * 0.5
+    let startY = h * (isNarrow ? 0.45 : 0.44)
     if (markWrap) {
       const r = markWrap.getBoundingClientRect()
-      const aScreenX = r.left + r.width * (136 / 220)
-      const aScreenY = r.top + r.height * (56 / 120)
-      startCx = ((aScreenX + ox) / vbSize) * 100
-      startCy = ((aScreenY + oy) / vbSize) * 100
+      startX = r.left + r.width * (136 / 220)
+      startY = r.top + r.height * (56 / 120)
     }
-    const endCx = 50
-    const endCy = ((innerHeight * 0.48 + oy) / vbSize) * 100
+    const endX = w * 0.5
+    const endY = h * 0.48
+    // Half-size large enough that the inscribed circle exceeds the farthest corner.
+    const maxRadius = Math.hypot(w, h) * 1.18
+
+    // Normalized equilateral-ish triangle vertices around (0, 0)
+    const baseTri = [[0, -1.16], [1.04, 0.86], [-1.04, 0.86]]
 
     const applyFrame = p => {
       const e = easeInOutQuart(p)
-      const s = e * peak
-      const cx = startCx + (endCx - startCx) * e
-      const cy = startCy + (endCy - startCy) * e
-      const rot = (1 - easeOutCubic(p)) * -4
-      const xf = `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)})`
-      portal.setAttribute('transform', xf)
+      const radius = e * maxRadius
+      const cx = startX + (endX - startX) * e
+      const cy = startY + (endY - startY) * e
+      const rad = ((1 - easeOutCubic(p)) * -4) * (Math.PI / 180)
+      const cos = Math.cos(rad)
+      const sin = Math.sin(rad)
+
+      const ptsPct = baseTri.map(([tx, ty]) => {
+        const px = cx + (tx * cos - ty * sin) * radius
+        const py = cy + (tx * sin + ty * cos) * radius
+        return [(px / w) * 100, (py / h) * 100]
+      })
+
+      sky.style.clipPath = `polygon(evenodd, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, ${ptsPct[0][0].toFixed(2)}% ${ptsPct[0][1].toFixed(2)}%, ${ptsPct[1][0].toFixed(2)}% ${ptsPct[1][1].toFixed(2)}%, ${ptsPct[2][0].toFixed(2)}% ${ptsPct[2][1].toFixed(2)}%, ${ptsPct[0][0].toFixed(2)}% ${ptsPct[0][1].toFixed(2)}%)`
+
       if (rim) {
-        rim.setAttribute('transform', xf)
-        // Delicate luminous hairline visible as the architectural portal opens, dissolving cleanly.
+        rim.setAttribute('points', ptsPct.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' '))
         const rimOp = p < 0.14 ? (p / 0.14) * 0.72 : Math.max(0, 0.72 * (1 - (p - 0.14) / 0.56))
         rim.setAttribute('stroke-opacity', rimOp.toFixed(3))
       }
@@ -247,7 +256,6 @@
         const push = baseScale + easeInOutQuart(p) * 2.15
         const rx = baseRx * (1 - e)
         const ry = baseRy * (1 - e)
-        // Dissolve cleanly as the lens passes through the monogram's A counter.
         const op = Math.max(0, 1 - Math.pow(p, 1.12) * 2.15)
         markWrap.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(${(e * CONFIG.portalShiftX * 90).toFixed(1)}%, ${(e * CONFIG.portalShiftY * 90).toFixed(1)}%, 0) scale(${push.toFixed(3)})`
         markWrap.style.opacity = op.toFixed(3)
