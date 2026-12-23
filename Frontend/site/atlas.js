@@ -1,7 +1,7 @@
 // Landmarks in viewport units. The route, small map and camera share this spline.
 const atlas=(()=>{
   const points=[[0,0],[.025,1.01],[1.57,1.63],
-    [2.28,3.69],[.13,4.45],[1.54,4.78],[2.08,6.04],[3.55,5.58]]
+    [2.28,3.69],[.13,4.45],[1.54,4.78],[3.55,5.58]]
   const end=points.length-1
   function at(t){
     const i=Math.min(end-1,Math.floor(t)), u=t-i
@@ -14,15 +14,16 @@ const atlas=(()=>{
     })
   }
   const track=Array.from({length:end*32+1},(_,j)=>at(j/32))
-  const depths=[.06,.32,.22,.36,.29,.43,.26]
-  function view(t,fly=0){
+  const depths=[.06,.32,.22,.36,.29,.43]
+  function view(t,fly=0,continuous=false){
     const i=Math.min(end-1,Math.floor(t))
-    // The first few inches reveal objects before the camera begins to travel.
+    // During manual scrolling, linger briefly at each landmark before travelling.
+    // During programmatic cinematic travel, sample the spline continuously without per-stop stutter.
     const start=i===0 ? .09 : .075
-    const u=ease((t-i-start)/(.925-start))
+    const u=continuous ? (t-i) : ease((t-i-start)/(.925-start))
     const [x,y]=at(i+u)
     const arc=Math.sin(Math.PI*u)**2
-    const scale=(1-arc*depths[i])*(1-.6*fly)
+    const scale=(1-arc*depths[i])*(1-.24*fly)
     const roll=(points[i+1][0]-points[i][0])*arc*.048
     return {x,y,arc,scale,roll,distance:i+u,fly}
   }

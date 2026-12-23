@@ -40,11 +40,11 @@ test('Nine projects and two interactive featured exhibits are present',()=>{
     for(const url of [p.demo,p.source].filter(Boolean))assert.equal(new URL(url).protocol,'https:')
   }
 })
-test('Camera route passes through all eight destinations',()=>{
+test('Camera route passes through all seven destinations',()=>{
   const journey=read('site/journey.js')
   const stops=runInNewContext(journey.slice(journey.indexOf('const stops='),journey.indexOf('const lastStop'))+';stops')
   const {points,at,view,project}=runInNewContext(read('site/atlas.js')+';atlas',{ease:t=>{const x=Math.max(0,Math.min(1,t));return x*x*(3-2*x)}})
-  assert.equal(stops.length,8)
+  assert.equal(stops.length,7)
   assert.equal(stops[5][0],'nexus')
   assert.deepEqual(Array.from(stops.slice(0,4),s=>s[0]),['home','about','work','response'])
   assert.doesNotMatch(html,/class="profile-nav"/)
@@ -72,7 +72,7 @@ test('Server supports the restored links and keeps backend files private',async 
   const [output]=await once(proc.stdout,'data')
   const url=output.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0]
   const get=path=>fetch(url+path,{redirect:'manual'})
-  for(const [path,target] of Object.entries({work:'work',about:'about',archive:'archive',contact:'contact',terminal:'work',resume:'resume',lab:'nexus',nexus:'nexus',tools:'tools'})){
+  for(const [path,target] of Object.entries({work:'work',about:'about',archive:'archive',contact:'contact',terminal:'work',resume:'resume',lab:'nexus',nexus:'nexus',tools:'archive'})){
     assert.equal((await get('/'+path)).headers.get('location'),'/#'+target)
   }
   assert.equal((await get('/site/portrait.js')).status,200)

@@ -10,7 +10,7 @@ const files = ['index.html', 'public/Vansh_Arora_Resume.pdf',
   ...readdirSync(join(root, 'site')).filter(name => /\.(js|css|svg|png|woff2|txt)$/.test(name)).map(name => 'site/' + name)]
 const contentTypes = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.pdf': 'application/pdf', '.svg': 'image/svg+xml', '.png':'image/png', '.woff2':'font/woff2', '.txt':'text/plain' }
-const aliases = { work: '#work', about: '#about', resume: '#resume', terminal: '#work', projects: '#work', archive: '#archive', lab: '#nexus', nexus: '#nexus', tools: '#tools', contact: '#contact' }
+const aliases = { work: '#work', about: '#about', resume: '#resume', terminal: '#work', projects: '#work', archive: '#archive', lab: '#nexus', nexus: '#nexus', tools: '#archive', contact: '#contact' }
 
 function read(file) {
   return readFileSync(join(root, file))

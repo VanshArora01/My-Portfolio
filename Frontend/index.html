@@ -20,7 +20,6 @@
   <script defer src="./site/projects.js"></script>
   <script defer src="./site/portfolio.js"></script>
   <script defer src="./site/atlas.js"></script>
-  <script defer src="./site/toolbox.js"></script>
   <script defer src="./site/sky.js"></script>
   <script defer src="./site/profile.js"></script>
   <script defer src="./site/nexus.js"></script>
@@ -31,7 +30,6 @@
   <link rel="stylesheet" href="./site/orbit.css">
   <link rel="stylesheet" href="./site/profile.css">
   <link rel="stylesheet" href="./site/atlas.css">
-  <link rel="stylesheet" href="./site/toolbox.css">
   <link rel="stylesheet" href="./site/nexus.css">
   <link rel="stylesheet" href="./site/cover.css">
 </head>
@@ -50,95 +48,83 @@
     </defs>
   </svg>
   <div class="intro" aria-label="Opening animation" hidden>
-    <!-- GPU-composited sky veil matching the live hero sky; opens via polygon(evenodd) A-counter portal -->
+    <!-- Precision 6-blade architectural shutter & sky backdrop -->
     <div class="wm-veil" aria-hidden="true">
       <div class="wm-sky-layer"></div>
-      <svg class="wm-rim-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <polygon id="wm-portal-rim" points="50,48 50,48 50,48" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0" vector-effect="non-scaling-stroke"/>
-      </svg>
-    </div>
-
-    <!-- Act III atmospheric backdrop: real hero cloud silhouettes & curved journey arc -->
-    <div class="wm-atmosphere" aria-hidden="true">
-      <img class="wm-cloud wm-cloud-l" src="./site/cumulus.png" alt="">
-      <img class="wm-cloud wm-cloud-r" src="./site/cumulus.png" alt="">
-      <svg class="wm-flight-echo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-        <path class="wm-arc-path" d="M -40 390 C 260 410 420 120 660 220 S 980 280 1240 130" pathLength="100"/>
-      </svg>
-      <!-- Subtle 8x8 chessboard horizon drafting plane (nod to About's chess story) -->
-      <div class="wm-plane-wrap">
-        <div class="wm-plane"></div>
+      <div class="shutter-grid">
+        <div class="shutter-blade" data-blade="1"></div>
+        <div class="shutter-blade" data-blade="2"></div>
+        <div class="shutter-blade" data-blade="3"></div>
+        <div class="shutter-blade" data-blade="4"></div>
+        <div class="shutter-blade" data-blade="5"></div>
+        <div class="shutter-blade" data-blade="6"></div>
       </div>
+      <div class="shutter-seam"></div>
+      <svg class="wm-rim-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polygon id="wm-portal-rim" points="50,50 50,50 50,50" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0"/>
+      </svg>
     </div>
 
-    <!-- Optical center stage: Acts I -> II -> III -->
+    <!-- Minimal cockpit telemetry HUD -->
+    <div class="shutter-hud" aria-hidden="true">
+      <span class="hud-corner hud-tl"><i class="hud-dot"></i>VA // 26</span>
+      <span class="hud-corner hud-tr">CODE NEXUS</span>
+      <span class="hud-corner hud-bl">CLEAR FOR TAKEOFF</span>
+      <span class="hud-corner hud-br" id="shutter-pct">00%</span>
+    </div>
+
+    <!-- Single restrained takeoff trajectory arc -->
+    <svg class="ct-flight-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="ct-trajectory" d="M 600 350 C 560 356 495 344 438 308 C 365 262 308 188 228 118" pathLength="100"/>
+    </svg>
+
+    <!-- Optical center stage: Ignition -> VA Monogram -> Paper Fold -> Takeoff -> Shutter Release -->
     <div class="wm-stage" aria-hidden="true">
       <div class="wm-mark-wrap">
-        <!-- Layered depth plates emerging during Act III (From Blueprint to Reality) -->
-        <div class="wm-depth-group">
-          <svg class="wm-layer wm-layer-back" viewBox="0 0 220 120">
-            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#e2ff59" fill-opacity="0.30"/>
-            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#e2ff59" fill-opacity="0.30"/>
-          </svg>
-          <svg class="wm-layer wm-layer-mid" viewBox="0 0 220 120">
-            <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#78efcf" fill-opacity="0.46"/>
-            <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#78efcf" fill-opacity="0.46"/>
-          </svg>
-        </div>
+        <!-- Phase 1: Ignition spark & dual precision reticle rings -->
+        <span class="ct-ring ct-ring-outer"></span>
+        <span class="ct-ring"></span>
+        <span class="ct-origin"></span>
 
-        <!-- Primary drafting canvas & custom shared-geometry VA monogram -->
-        <svg class="wm-mark" viewBox="0 0 220 120">
+        <!-- Phase 2-4: Exact shared-geometry VA monogram -->
+        <svg class="ct-mark" viewBox="0 0 220 120">
           <defs>
-            <clipPath id="wm-va-clip">
-              <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z"/>
-              <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z"/>
-            </clipPath>
+            <linearGradient id="ct-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#e2ff59" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
           </defs>
-
-          <!-- Act I & II: Faint architectural construction guides (dissolve when identity settles) -->
-          <g class="wm-guides" fill="none" stroke="#ffffff">
-            <!-- Horizontal drafting axis extending from optical center -->
-            <line class="wm-axis wm-axis-l" x1="110" y1="61" x2="18" y2="61" pathLength="100"/>
-            <line class="wm-axis wm-axis-r" x1="110" y1="61" x2="202" y2="61" pathLength="100"/>
-            <!-- Cap height & baseline rails -->
-            <line class="wm-rail wm-rail-top" x1="28" y1="26" x2="192" y2="26" pathLength="100"/>
-            <line class="wm-rail wm-rail-bot" x1="28" y1="96" x2="192" y2="96" pathLength="100"/>
-            <!-- Shared 1:2 slope tangent rays -->
-            <line class="wm-slope wm-slope-a" x1="81" y1="108" x2="132" y2="6" pathLength="100"/>
-            <line class="wm-slope wm-slope-b" x1="93" y1="108" x2="144" y2="6" pathLength="100"/>
-            <!-- Corner registration ticks -->
-            <path class="wm-tick" d="M36 18h-8v8M184 18h8v8M36 104h-8v-8M184 104h8v-8"/>
-          </g>
-
-          <!-- Act I: Luminous first-thought origin point at exact optical center (110, 61) -->
-          <circle class="wm-origin-halo" cx="110" cy="61" r="12" fill="#e2ff59" fill-opacity="0.28"/>
-          <circle class="wm-origin" cx="110" cy="61" r="3.2" fill="#e2ff59"/>
-
-          <!-- Act II: Hand-crafted single-line vector trace constructing V & A -->
-          <path class="wm-draw wm-draw-v" d="M49 26 L84 96 L119 26" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" pathLength="100"/>
-          <path class="wm-draw wm-draw-bridge" d="M119 26 L136 26" fill="none" stroke="#e2ff59" stroke-width="1.35" stroke-linecap="round" pathLength="100"/>
-          <path class="wm-draw wm-draw-a" d="M136 26 L101 96 M136 26 L171 96" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter" pathLength="100"/>
-
-          <!-- Crisp solid architectural VA monogram (exact 1:2 shared slope) -->
-          <g class="wm-solid">
+          <g class="ct-glyph-v">
             <path d="M43.5 26H54.5L84 85 113.5 26H124.5L89.5 96H78.5Z" fill="#ffffff"/>
+          </g>
+          <g class="ct-glyph-a">
             <path d="M95.5 96 130.5 26H141.5L176.5 96H165.5L136 37 106.5 96Z" fill="#ffffff"/>
           </g>
-
-          <!-- Upper-left sunlight sheen sweeping cleanly across the completed monogram in Act III -->
-          <g clip-path="url(#wm-va-clip)">
-            <rect class="wm-sheen" x="-52" y="10" width="42" height="104" fill="#e2ff59" fill-opacity="0.38"/>
+          <g class="ct-glyph-bar">
+            <path d="M123.5 68H148.5L152.5 76H119.5Z" fill="#e2ff59"/>
           </g>
+          <rect class="ct-sheen" x="-80" y="20" width="55" height="84" fill="url(#ct-sheen-grad)" transform="skewX(-22)"/>
+        </svg>
 
-          <!-- Signature lime aperture bar locking A's counter -->
-          <path class="wm-bar" d="M123.5 68H148.5L152.5 76H119.5Z" fill="#e2ff59"/>
+        <!-- Phase 4-5: Exact portfolio paper-plane geometry emerging from the fold -->
+        <svg class="ct-plane-svg" viewBox="-60 -35 120 70" overflow="visible">
+          <g class="ct-plane-group">
+            <g transform="translate(-29 -30) scale(0.72)">
+              <path d="M0 11 111 0 42 59 29 30Z" fill="#ffffff" stroke="#faffff" stroke-width="1.2" stroke-linejoin="round"/>
+              <path d="M0 11 111 0 29 30Z" fill="#d8f7ff"/>
+              <path d="M29 30 111 0 37 38 17 54Z" fill="#2a658e"/>
+              <path d="M17 54 42 59 37 38Z" fill="#e2ff59"/>
+              <path d="M29 30 111 0 37 38" fill="none" stroke="#fff" stroke-width="1.25"/>
+            </g>
+          </g>
         </svg>
       </div>
 
-      <!-- Restrained editorial identity labels (max 1 primary + 1 supporting) -->
+      <!-- Editorial identity & role reveal -->
       <div class="wm-labels">
         <span class="wm-name">VANSH ARORA</span>
-        <span class="wm-tag">VA — 26</span>
+        <span class="wm-sub">FULL-STACK · FOUNDER</span>
       </div>
 
       <!-- Minimal real-readiness hairline (visible only if holding in WAITING_FOR_ASSETS) -->
@@ -156,7 +142,7 @@
   </header>
   <nav aria-label="Portfolio">
     <b id="selection"></b>
-    <a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#archive">Index</a><a href="#nexus">Nexus</a><a href="#tools">Toolbox</a><a href="#contact">Contact</a>
+    <a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#archive">Index</a><a href="#nexus">Nexus</a><a href="#contact">Contact</a>
   </nav>
   <div class="flight" aria-hidden="true"><span id="percent">0%</span><div><b id="progress"></b></div><span>VA — 26</span></div>
   <div id="route" aria-hidden="true"></div>
@@ -310,24 +296,6 @@
             <a href="https://thecodenexus.qzz.io/" target="_blank" rel="noopener noreferrer">Visit Code Nexus <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></a>
             <button data-open="message">Discuss a project <svg class="icon" aria-hidden="true"><use href="#ne"/></svg></button>
           </div>
-        </div>
-      </div>
-    </section>
-    <section id="tools" class="scene" aria-label="Toolbox">
-      <div class="tool-room">
-        <div class="shelf-label">
-          <h2>Toolbox<span>.</span></h2>
-          <span class="mono">Drag to browse &nbsp; ↔</span>
-        </div>
-        <div class="collection" role="group" aria-label="Browse twelve technology records with the arrow keys or drag"></div>
-        <div class="record-details">
-          <button class="tool-prev" aria-label="Previous technology">←</button>
-          <div class="track-info" aria-live="polite" aria-atomic="true">
-            <div class="track-meta mono"><span class="tool-number"></span><strong id="tech-name"></strong><span class="discipline"></span></div>
-            <p class="used"></p>
-            <button class="tool-link"></button>
-          </div>
-          <button class="tool-next" aria-label="Next technology">→</button>
         </div>
       </div>
     </section>

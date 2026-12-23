@@ -7,7 +7,6 @@ const stops=[
   ['response','Response HQ','02 / 02   From one dispatcher to every screen.'],
   ['archive','Project index','Nine builds, all in one place.'],
   ['nexus','Code Nexus','Currently building Code Nexus.'],
-  ['tools','Toolbox','Flip through the records to explore my stack.'],
   ['contact','Contact','Got something in mind?']
 ]
 const lastStop=stops.length-1
@@ -30,8 +29,21 @@ $$('.map-grid button').forEach((button,i)=>{
 let stride=route.firstChild.getBoundingClientRect().height
 const stepHeight=()=>stride
 const limit=n=>Math.max(0,Math.min(n,lastStop))
-let active=-1, position=0, target=0, frame=0, priorTime=0, jump=null, jumpGuardUntil=0
-function select(i){
+let active=-1, position=0, target=0, frame=0, priorTime=0, jump=null, ignoreScroll=false
+const sineInOut=t=>0.5-0.5*Math.cos(Math.PI*clamp(t))
+const cubicInOut=t=>{const x=clamp(t);return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+const navEase=t=>0.55*sineInOut(t)+0.45*cubicInOut(t)
+function updateNavIndicator(i){
+  const current=nav.find(a=>a.hash==='#'+(i>=firstFeature&&i<=lastFeature?'work':stops[i][0]))
+  if(!current)return
+  for(const link of nav){
+    if(link===current) link.setAttribute('aria-current','location')
+    else link.removeAttribute('aria-current')
+  }
+  $('#selection').style.transform=`translateX(${current.offsetLeft}px)`
+  $('#selection').style.width=current.offsetWidth+'px'
+}
+function select(i, travelling=false){
   active=i
   if(i===0)$('.cursor').style.opacity=0
   rail.inert=i<firstFeature||i>lastFeature
@@ -42,24 +54,18 @@ function select(i){
       else b.removeAttribute('aria-current')
     })
   }
-  const current=nav.find(a=>a.hash==='#'+(i>=firstFeature&&i<=lastFeature?'work':stops[i][0]))
-  for(const link of nav){
-    if(link===current) link.setAttribute('aria-current','location')
-    else link.removeAttribute('aria-current')
-  }
-  $('#selection').style.transform=`translateX(${current.offsetLeft}px)`
-  $('#selection').style.width=current.offsetWidth+'px'
+  if(!jump)updateNavIndicator(i)
   $('#comment').textContent=stops[i][2]
   $$('.map-grid button').forEach((b,n)=>b.classList.toggle('here',n===i))
-  for(const el of scenes)el.inert=el!==sceneAt(i)
-  enterExhibit(stops[i][0])
-  nexusSculpture(stops[i][0]==='nexus')
+  for(const el of scenes)el.inert=travelling || el!==sceneAt(i)
+  if(!travelling)enterExhibit(stops[i][0])
+  nexusSculpture(!travelling && stops[i][0]==='nexus')
   pins.forEach((pin,n)=>pin.classList.toggle('current',n===i))
 }
 const landmarks=stops.map((_,i)=>sceneAt(i))
-function paint(t,fly=0){
+function paint(t,fly=0,continuous=false){
   set($('.flight'),'airborne',ease(t/.45))
-  const camera=atlas.view(t,fly)
+  const camera=atlas.view(t,fly,continuous)
   set(document.documentElement,'handoff',ease((t-.2)/.15)*(1-ease((t-.67)/.23)))
   if(t<1.25){
     // Keep both scenes visible through the handoff, even if scrolling stops midway.
@@ -67,18 +73,10 @@ function paint(t,fly=0){
     set(stage,'clouds',1-ease((camera.distance-.48)/.49))
   }
   const index=Math.round(camera.distance)
-  if(active!==index && (!jump || index===jump.to))select(index)
+  if(active!==index && !jump)select(index,false)
   cosmos(t,camera)
   guideFlight(t)
-  const flying=fly>.18
   landmarks.forEach((el,i)=>{
-    if(flying && jump && i!==jump.from && i!==jump.to && Math.abs(i-camera.distance)>1.05){
-      if(el.style.visibility!=='hidden'){
-        el.style.visibility='hidden'
-        el.style.transform='translate3d(175%,0,0)'
-      }
-      return
-    }
     const [x,y]=atlas.project(atlas.points[i],camera,innerWidth,innerHeight)
     const radial=Math.hypot(x/innerWidth,y/innerHeight)
     if(radial>.54+camera.scale*.57){
@@ -105,62 +103,87 @@ function paint(t,fly=0){
   $('#progress').style.transform='scaleX('+fraction+')'
   $('#percent').textContent=Math.round(100*fraction)+'%'
 }
+let ignoreScrollTimer=0
+function syncScroll(pos){
+  ignoreScroll=true
+  clearTimeout(ignoreScrollTimer)
+  window.scrollTo({top:pos*stepHeight(),behavior:'instant'})
+  ignoreScrollTimer=setTimeout(()=>{ignoreScroll=false},80)
+}
 function tick(now){
   frame=0
-  const dt=Math.min(36,now-priorTime)
+  const dt=priorTime?Math.min(36,now-priorTime):16
   priorTime=now
   if(reduceMotion.matches){
     jump=null;position=Math.round(target)
-  }else if(jump){
+    paint(position)
+    return
+  }
+  if(jump){
     const t=clamp((now-jump.time)/jump.duration)
     if(t<1){
-      const origin=jump.fromPos??jump.from
-      position=origin+(jump.to-origin)*ease(t)
-      paint(position,jump.altitude*Math.sin(t*Math.PI)**2)
+      position=jump.fromPos+(jump.to-jump.fromPos)*navEase(t)
+      paint(position,jump.altitude*Math.sin(t*Math.PI)**2,true)
       schedule()
       return
     }
-    position=jump.to;jump=null
-  }else{
-    position+=(target-position)*(1-Math.exp(-dt/94))
-    if(Math.abs(position-target)<.0003)position=target
+    const dest=jump.to
+    position=dest;target=dest;jump=null
+    syncScroll(dest)
+    select(dest,false)
+    paint(position,0,false)
+    return
   }
-  paint(position)
-  if(!reduceMotion.matches && target!==position)schedule()
+  position+=(target-position)*(1-Math.exp(-dt/94))
+  if(Math.abs(position-target)<.0003)position=target
+  paint(position,0,false)
+  if(target!==position)schedule()
 }
 function schedule(){if(!frame)frame=requestAnimationFrame(tick)}
 function go(n,record=true,instant=false){
   n=limit(n)
   if($('dialog[open]')) $('dialog[open]').close()
   const distance=Math.abs(position-n)
+  if(!instant && distance<.005 && (!jump || jump.to===n))return
   if(record && location.hash!=='#'+stops[n][0])history.pushState(null,'','#'+stops[n][0])
+  const norm=distance/lastStop
+  const duration=small.matches ? (850+1250*norm) : (950+1650*norm)
   jump=(!instant && distance>.01 && !reduceMotion.matches)?
-    {from:Math.round(position),to:n,fromPos:position,time:performance.now(),duration:560+Math.sqrt(distance)*165,altitude:clamp((distance-1)/4)*.68}:null
+    {from:Math.round(position),to:n,fromPos:position,time:performance.now(),duration,altitude:clamp((distance-1)/5)*.24}:null
   target=n
   if(jump){
-    jumpGuardUntil=performance.now()+220
-    if(active!==n)select(n)
+    updateNavIndicator(n)
+    select(n,true)
   }
-  if(instant){position=n;paint(n)}
-  window.scrollTo({top:n*stepHeight(),behavior:'instant'})
+  if(instant){
+    position=n
+    syncScroll(n)
+    select(n,false)
+    paint(n,0,false)
+  }
   schedule()
 }
 function readHash(){
   const routeName=location.hash==='#lab'?'nexus':location.hash.slice(1)
   if(routeName==='awards'||routeName==='freelance')return 1
-  if(routeName==='khudkojano'||routeName==='eco')return stops.findIndex(([id])=>id==='archive')
+  if(routeName==='khudkojano'||routeName==='eco'||routeName==='tools'||routeName==='engine'||routeName==='playground')return stops.findIndex(([id])=>id==='archive')
   const n=stops.findIndex(([id])=>id===(routeName==='origin'?'about':routeName))
   return n<0?0:n
 }
 history.scrollRestoration='manual'
-// Native scroll is the source of truth. A paused gesture holds its exact position.
-window.addEventListener('wheel',()=>{jumpGuardUntil=0},{passive:true})
+// Native scroll is the source of truth. Manual wheel/touch interrupts programmatic flight cleanly.
+function interruptFlight(){
+  if(!jump)return
+  jump=null
+  target=position
+  syncScroll(position)
+  select(Math.round(position),false)
+}
+window.addEventListener('wheel',interruptFlight,{passive:true})
+window.addEventListener('touchstart',e=>{if(!e.target.closest('nav,button,a,dialog'))interruptFlight()},{passive:true})
 window.addEventListener('scroll',()=>{
+  if(ignoreScroll||jump)return
   const value=limit(scrollY/stepHeight())
-  if(jump){
-    if(performance.now()<jumpGuardUntil)return
-    if(Math.abs(jump.to-value)>.02)jump=null
-  }
   target=Math.abs(value-Math.round(value))<.002?Math.round(value):value
   schedule()
 },{passive:true})
