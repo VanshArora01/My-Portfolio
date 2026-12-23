@@ -5,57 +5,70 @@ import { runInNewContext } from 'node:vm'
 import { once } from 'node:events'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-
-const read = filename => readFileSync(new URL(filename, import.meta.url),'utf8')
-const html = read('./index.html')
-
-test('All local scripts, style sheets, downloads and anchors resolve', () => {
-  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
-  assert.equal(ids.length,new Set(ids).size)
-  for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
-    if (ref.startsWith('#')) assert.ok(ids.includes(ref.slice(1)),ref)
-    if (ref.startsWith('./')) assert.ok(read(ref).length>50,ref)
+const read = file => readFileSync(new URL(file, import.meta.url),'utf8')
+const data=read('site/projects.js').split('function setupExhibits')[0]
+const {projects,markup}=runInNewContext(data+';({projects,markup:exhibitsMarkup()})')
+const html=read('index.html')
+test('All assets and navigation targets resolve',()=>{
+  const ids=new Set([...((html+markup).matchAll(/\sid="([^"]+)"/g))].map(m=>m[1]))
+  for(const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)){
+    if(ref.startsWith('./'))assert.ok(read(ref).length>50,ref)
+    if(ref.startsWith('#'))assert.ok(ids.has(ref.slice(1)),ref)
   }
-  for(const [,id] of html.matchAll(/data-open="(\w+)"/g)) assert.ok(html.includes('<dialog id="'+id+'"'))
+  const scripts=[...html.matchAll(/<script.*?src="\.\/(.*?)"/g)].map(m=>m[1])
+  assert.doesNotThrow(()=>new Function(scripts.map(read).join('\n;\n')))
+  assert.match(html,/id="portrait"/)
 })
-test('Packed model has valid vertices, normals and triangle indices',()=>{
+test('The restored 3D portrait has valid mesh data',()=>{
   const [vertices,faces]=runInNewContext(read('site/mesh.js')+';bust')
-  const v=Buffer.from(vertices,'base64'), f=Buffer.from(faces,'base64')
+  const v=Buffer.from(vertices,'base64'),f=Buffer.from(faces,'base64')
   assert.equal(v.length%14,0)
   assert.equal(f.length%6,0)
   assert.ok(f.length/6>10000)
-  for(let i=0;i<f.length;i+=2) assert.ok(f.readUInt16LE(i)<v.length/14)
+  for(let i=0;i<f.length;i+=2)assert.ok(f.readUInt16LE(i)<v.length/14)
 })
-test('Every stop has a unique project, artwork and non-placeholder links',()=>{
-  const data=read('site/projects.js').split('let current =')[0]
-  const rows=runInNewContext(data+'; projects.map((p,i)=>({...p,visual:computer(p,i)}))')
-  assert.equal(rows.length,9)
-  assert.equal(new Set(rows.map(p=>p.name)).size,9)
-  for (const p of rows){
+test('Nine projects and four interactive featured exhibits are present',()=>{
+  assert.equal(projects.length,9)
+  assert.equal(new Set(projects.map(p=>p.name)).size,9)
+  assert.equal(markup.match(/class="model"/g).length,4)
+  assert.doesNotMatch(markup,/undefined|NaN/)
+  for(const p of projects){
     assert.ok(p.story.length>75 && p.intro && p.tech)
-    assert.ok(!p.visual.includes('undefined'))
-    for (const url of [p.demo,p.source].filter(Boolean)) assert.equal(new URL(url).protocol,'https:')
+    for(const url of [p.demo,p.source].filter(Boolean))assert.equal(new URL(url).protocol,'https:')
   }
 })
-test('Assistant can give useful project and skill answers without a connection',()=>{
-  const projects=read('site/projects.js').split('let current =')[0]
-  const answers=read('site/portfolio.js').split('const answers=')[1].split('const log=')[0]
-  const reply=runInNewContext(projects+';const answers='+answers+';localReply',{settings:{email:'local@example.com'}})
-  for(const q of ['Best projects?', 'Tech stack?', 'Hackathon wins?', 'DevOS', 'Where did he study?']) assert.ok(reply(q)?.length>40)
-  assert.match(reply('Contact'),/local@example.com/)
-  assert.equal(reply('What is the weather?'),undefined)
+test('Camera route passes through all twelve destinations',()=>{
+  const journey=read('site/journey.js')
+  const stops=runInNewContext(journey.slice(journey.indexOf('const stops='),journey.indexOf('const lastStop'))+';stops')
+  const {points,at,view,project}=runInNewContext(read('site/atlas.js')+';atlas',{ease:t=>{const x=Math.max(0,Math.min(1,t));return x*x*(3-2*x)}})
+  assert.equal(stops.length,12)
+  assert.equal(stops[9][0],'nexus')
+  assert.equal(points.length,stops.length)
+  points.forEach((p,i)=>{
+    assert.ok(at(i).every((v,j)=>Math.abs(v-p[j])<1e-6))
+    assert.ok(project(p,view(i),390,844).every(x=>Math.abs(x)<1e-6))
+    assert.ok((html+markup).includes('id="'+stops[i][0]+'"'))
+  })
 })
-test('Server supports legacy links and never serves backend files',async t=>{
+test('Motion starts on and remembers explicit preference',()=>{
+  for(const state of [null,'off','on']){
+    const button={setAttribute(){},querySelector(){return {}}}
+    const document={documentElement:{dataset:{}},querySelector(){return button}}
+    runInNewContext(read('site/settings.js'),{document,localStorage:{getItem(){return state}},window:{dispatchEvent(){}},Event})
+    assert.equal(document.documentElement.dataset.motion,state==='off'?'off':'on')
+    button.onclick()
+    assert.equal(document.documentElement.dataset.motion,state==='off'?'on':'off')
+  }
+})
+test('Server supports the restored links and keeps backend files private',async t=>{
   const proc=spawn(process.execPath,['site.mjs','dev','--port','0'],{cwd:fileURLToPath(new URL('.',import.meta.url)),windowsHide:true})
   t.after(()=>proc.kill())
   const [output]=await once(proc.stdout,'data')
   const url=output.toString().match(/http:\/\/127\.0\.0\.1:\d+/)[0]
   const get=path=>fetch(url+path,{redirect:'manual'})
-  for (const [path,target] of Object.entries({work:'work',about:'about',contact:'contact',terminal:'assistant',resume:'resume'})){
-    const response=await get('/'+path)
-    assert.equal(response.headers.get('location'),'/#'+target)
+  for(const [path,target] of Object.entries({work:'work',about:'about',archive:'archive',contact:'contact',terminal:'work',resume:'resume',lab:'nexus',nexus:'nexus',tools:'tools'})){
+    assert.equal((await get('/'+path)).headers.get('location'),'/#'+target)
   }
-  assert.equal((await get('/Backend/index.js')).status,404)
   assert.equal((await get('/site/portrait.js')).status,200)
-  assert.equal((await get('/Vansh_Arora_Resume.pdf')).headers.get('content-type'),'application/pdf')
+  assert.equal((await get('/Backend/index.js')).status,404)
 })

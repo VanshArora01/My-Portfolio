@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 600 660" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="steel" x1=".08" y1=".12" x2=".86" y2=".93">
+      <stop stop-color="#ffffff"/><stop offset=".16" stop-color="#affeec"/><stop offset=".3" stop-color="#4089a3"/><stop offset=".42" stop-color="#173850"/><stop offset=".64" stop-color="#0d1623"/><stop offset=".82" stop-color="#152936"/><stop offset="1" stop-color="#60aebf"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2=".87" y2="1">
+      <stop stop-color="#fff"/><stop offset=".3" stop-color="#bdffef"/><stop offset=".55" stop-color="#60b5d5"/><stop offset=".79" stop-color="#194351"/><stop offset="1" stop-color="#c9fff8"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".1" y1="0" x2=".95" y2=".8">
+      <stop stop-color="#a4dfef"/><stop offset=".31" stop-color="#ffffff"/><stop offset=".68" stop-color="#aef7e3"/><stop offset="1" stop-color="#1a3551"/>
+    </linearGradient>
+    <linearGradient id="lathe">
+      <stop stop-color="#dafff8"/><stop offset=".035" stop-color="#539eac"/><stop offset=".12" stop-color="#19364e"/><stop offset=".27" stop-color="#437ca4"/><stop offset=".33" stop-color="#92dcec"/><stop offset=".36" stop-color="#f4ffff"/><stop offset=".42" stop-color="#70bbbf"/><stop offset=".54" stop-color="#263d5d"/><stop offset=".76" stop-color="#090909"/><stop offset=".91" stop-color="#152936"/><stop offset=".98" stop-color="#71bfd2"/><stop offset="1" stop-color="#f4ffff"/>
+    </linearGradient>
+    <radialGradient id="eye"><stop stop-color="#e2ff59" stop-opacity=".88"/><stop offset="1" stop-color="#77ff73" stop-opacity="0"/></radialGradient>
+    <linearGradient id="jaw" x1=".1" y1="0" x2=".84" y2="1">
+      <stop stop-color="#447599"/><stop offset=".52" stop-color="#132342"/><stop offset=".87" stop-color="#090909"/><stop offset="1" stop-color="#69bdd9"/>
+    </linearGradient>
+  </defs>
+  <!-- Swept mane and neck, cut into overlapping polished facets. -->
+  <path d="M382 99Q264 20 129 136L201 125Q104 153 55 242L122 213Q53 268 34 372L111 321Q62 404 67 485L122 444 102 530 422 530Q316 419 363 306L407 205Z" fill="#112131" stroke="url(#edge)" stroke-width="5"/>
+  <path d="M354 87Q225 48 137 132L253 113 135 188Q228 123 354 87Z" fill="url(#ice)"/>
+  <path d="M271 114Q129 145 56 241L162 188 109 266Q179 174 271 114Z" fill="url(#steel)" stroke="#90f5db" stroke-width="2"/>
+  <path d="M177 186Q77 247 35 369L127 280 101 380Q132 264 177 186Z" fill="url(#steel)"/>
+  <path d="M146 273Q79 377 68 483L138 404 124 493Q179 372 146 273Z" fill="url(#ice)"/>
+  <path d="M114 516Q147 419 156 309Q166 141 313 94L390 111 360 306Q302 401 422 516Z" fill="url(#steel)" stroke="#4d9fbb" stroke-width="3"/>
+  <path d="M130 507Q200 359 183 280L257 155 259 278Q265 376 130 507Z" fill="#0f1a2a"/>
+  <path d="M161 460Q221 345 205 287L256 196Q205 275 251 313Q245 375 161 460Z" fill="url(#ice)"/>
+  <path d="M222 500Q341 403 284 252L363 286Q293 414 409 515Z" fill="url(#jaw)"/>
+  <path d="M276 490Q323 461 318 409Q329 463 382 507Z" fill="#347298"/>
+  <!-- Tall ears and a ridged brow. -->
+  <path d="M345 132L385 38 414 99 393 167Z" fill="url(#jaw)" stroke="#d4faff" stroke-width="4"/>
+  <path d="M292 132Q240 99 259 18L337 99 359 138Z" fill="url(#ice)" stroke="#c9fff8" stroke-width="3"/>
+  <path d="M301 119L266 40 327 105Z" fill="#152a45"/>
+  <path d="M239 170L316 95Q353 83 413 111L461 173 449 192 535 282 555 298 566 345 535 387 492 389 472 367 466 343 382 301 331 319 272 284 243 229Z" fill="url(#jaw)" stroke="url(#edge)" stroke-width="5"/>
+  <path d="M248 159L329 89 396 106 426 141 351 161 288 225 220 260Z" fill="url(#steel)"/>
+  <path d="M173 290Q189 114 327 87L249 167 218 248Z" fill="url(#ice)" stroke="#e0ffff" stroke-width="2"/>
+  <path d="M331 103L393 112 448 169 375 144 297 179Z" fill="url(#ice)"/>
+  <path d="M348 165L408 145 465 178 423 184 384 220 322 206Z" fill="#182634"/>
+  <path d="M301 168L382 137 460 175 396 161 357 187Z" fill="url(#edge)"/>
+  <path d="M312 176L360 198 337 208 347 243 397 281 333 319 268 281 246 234Z" fill="url(#steel)"/>
+  <path d="M265 228L319 186 295 232 343 291 307 276Z" fill="#91ddeb" opacity=".56"/>
+  <path d="M360 239L409 195 431 200 524 290 471 275 411 242 392 274Z" fill="url(#steel)"/>
+  <path d="M446 185L542 285 516 275 423 204Z" fill="url(#edge)"/>
+  <path d="M391 290L480 312 505 332 468 330Z" fill="#57a3aa"/>
+  <path d="M478 311L536 281 556 304 565 344 530 366 491 350Z" fill="url(#steel)"/>
+  <path d="M516 312L538 297 546 314 543 334 527 329Z" fill="#091221" stroke="#69b7d9" stroke-width="3"/>
+  <path d="M479 348L503 360 545 359 528 369 494 370Z" fill="#0b1320"/>
+  <path d="M484 369L536 380 529 388 495 386Z" fill="#6adcd2"/>
+  <ellipse cx="391" cy="188" rx="44" ry="25" fill="url(#eye)" opacity=".8"/>
+  <path d="M358 174L418 190 392 199 378 193Z" fill="#faffcf" stroke="#dfff44" stroke-width="3"/>
+  <path d="M352 171L405 183 432 185" stroke="#16283c" stroke-width="5"/>
+  <path d="M315 315L359 306Q305 408 415 512" stroke="url(#edge)" stroke-width="4"/>
+  <!-- Turned base with reflected horizontal edges. -->
+  <path d="M130 490Q242 515 409 490L437 517 429 535H103L94 517Z" fill="url(#lathe)" stroke="#c9f8f0" stroke-width="3"/>
+  <path d="M95 517Q260 544 437 517" stroke="#e3fcff" stroke-width="4"/>
+  <path d="M124 526Q260 549 409 526L428 559Q472 567 474 596L491 606V629Q272 670 52 629V606L68 596Q72 570 106 559Z" fill="url(#lathe)" stroke="#b4faff" stroke-width="4"/>
+  <path d="M111 539Q251 562 420 539M106 559Q268 583 428 559M69 591Q262 623 473 591M52 608Q274 638 490 608" stroke="#0e1824" stroke-width="8"/>
+  <path d="M106 563Q270 588 429 563M69 596Q270 627 473 596M52 612Q270 643 490 612" stroke="url(#edge)" stroke-width="3"/>
+</svg>

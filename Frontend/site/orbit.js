@@ -1,5 +1,5 @@
 // All artwork lives in the DOM. Individual joints and facial features can move independently.
-document.querySelector('#orbit').innerHTML = `
+document.querySelector('#badge-art').innerHTML = `
 <svg viewBox="0 0 680 650" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
     <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
@@ -21,7 +21,7 @@ document.querySelector('#orbit').innerHTML = `
       <path fill="#171717" d="M-67 16c4-29 24-77 43-82 15-4 25 7 26 26L-2 6c0 9 9 20 7 31C1 63-49 62-64 43q-7-9-3-27Z"/>
       <path d="M-37-44q10 0 22 8m-31 8q11 0 25 7m-33 10q10 0 25 8m-31 10q13 0 24 7m-25 12q10 1 20 6" fill="none" stroke="#eaebe3" stroke-width="4"/>
       <path d="m22-62-13 5m18 10-15 5m19 10-15 6" fill="none" stroke-width="4.5"/>
-      <path d="M6 2 33-14 51 0 35 21 10 14Z" fill="#ff5c22" stroke-width="5"/>
+      <path d="M6 2 33-14 51 0 35 21 10 14Z" fill="#edc17c" stroke-width="5"/>
     </g>
   </defs>
   <circle cx="342" cy="319" r="260" fill="var(--orange)"/>
@@ -47,14 +47,14 @@ document.querySelector('#orbit').innerHTML = `
       <rect x="399" y="297" width="94" height="206" rx="26" fill="#191919"/>
       <rect x="445" y="306" width="55" height="181" rx="18" fill="#d4d2cb"/>
       <rect x="451" y="319" width="36" height="132" rx="12" fill="url(#hatch)" stroke-width="4"/>
-      <path d="M464 453h38v19h-38z" fill="#ff5c22"/>
+      <path d="M464 453h38v19h-38z" fill="#edc17c"/>
     </g>
     <!-- Far leg and boot -->
     <path d="M365 413 259 382q-23-8-41 4l-79 49 33 64 72-24 69 34q58 15 65-44Z"/>
     <path d="M168 477q67-18 82-27l84 37-7 23-85-34-70 23Z" fill="#171717"/>
     <g transform="translate(136 455) rotate(-27) scale(.92)">
       <use href="#boot"/>
-      <path d="M48-18q16 24 6 66l23 3q14-41-3-70Z" fill="#ff5c22"/>
+      <path d="M48-18q16 24 6 66l23 3q14-41-3-70Z" fill="#edc17c"/>
       <path d="M70-15q17 28 5 62" fill="none" stroke-width="4"/>
     </g>
     <path d="M220 400q24 0 32 32m-19-22-8 22" fill="none" stroke-width="4.5"/>
@@ -66,7 +66,7 @@ document.querySelector('#orbit').innerHTML = `
     <path d="M247 325q-56 29-71 2l-6-32 37-20 17 21 48-17Z"/>
     <path d="M290 338 377 361 364 414l-91-25Z" fill="#deddd5" stroke-width="5"/>
     <path d="m311 358 41 11-3 9-41-10Z" fill="#161616" stroke-width="3"/>
-    <circle cx="339" cy="391" r="4" stroke="none" fill="#ff5c22"/>
+    <circle cx="339" cy="391" r="4" stroke="none" fill="#edc17c"/>
     <circle cx="325" cy="387" r="4" stroke="none" fill="#141414"/>
     <!-- Near leg -->
     <path d="M429 475c-5 44-52 76-105 72l-69-6q-32-13-22-56l20-31 84 4 30-12"/>
@@ -75,7 +75,7 @@ document.querySelector('#orbit').innerHTML = `
     <path d="M351 472q-15 24 3 47m-25-34q4 15 16 20m-85 24q43-7 58-3" fill="none" stroke-width="4.5"/>
     <g transform="translate(222 541) rotate(-29)">
       <use href="#boot"/>
-      <path d="M41-18Q62 1 49 59l27-1q11-54-10-75Z" fill="#ff5c22"/>
+      <path d="M41-18Q62 1 49 59l27-1q11-54-10-75Z" fill="#edc17c"/>
       <path d="M65-22q23 27 12 77l15 1q12-49-10-81Z"/>
       <path d="M76-13q14 18 9 54" fill="none" stroke-width="3.6"/>
     </g>
@@ -86,7 +86,7 @@ document.querySelector('#orbit').innerHTML = `
     <path d="m480 357 12 10q-6 10-4 29m-12-20q10 2 13 11m33-33q18 2 25 19" fill="none" stroke-width="5"/>
     <g transform="rotate(37 453 372)">
       <rect x="431" y="353" width="44" height="36" rx="6" fill="#141414" stroke-width="5"/>
-      <path d="M439 362h26v5h-26z" fill="#ff5c22" stroke="none"/>
+      <path d="M439 362h26v5h-26z" fill="#edc17c" stroke="none"/>
       <path d="M440 378h12m6 0h5" stroke="#fffdf6" stroke-width="4"/>
     </g>
     <g class="peace">
@@ -95,7 +95,7 @@ document.querySelector('#orbit').innerHTML = `
       <path d="M591 254c-9-3-15 6-13 12l4 14c4 12 18 9 18-3"/>
       <path d="M578 266q-3-6-12 5-5 7 3 17l5 7q9 9 19-7" fill="#fffdf6" stroke-width="5"/>
       <path d="M533 285q7 13 23 14 27 7 47-15-2 17-27 37l-39-19Z" fill="url(#dots)" stroke="none"/>
-      <path d="M525 288q27 24 68 32l-9 26q-46-8-72-35Z" fill="#ff5c22"/>
+      <path d="M525 288q27 24 68 32l-9 26q-46-8-72-35Z" fill="#edc17c"/>
       <path d="M511 312q30 25 73 34l-6 16q-47-6-75-36Z"/>
       <path d="m534 310 7 5m9 5 7 3" stroke-width="4"/>
     </g>
@@ -104,14 +104,14 @@ document.querySelector('#orbit').innerHTML = `
     <path d="M255 314q78 35 158 8" fill="none" stroke-width="5" stroke="#f5f4ed"/>
     <g class="helmet">
       <g transform="translate(356 182) rotate(-12)">
-        <path d="m110-79 44-45" stroke-width="9"/><circle cx="157" cy="-126" r="12" fill="#ff5c22"/>
+        <path d="m110-79 44-45" stroke-width="9"/><circle cx="157" cy="-126" r="12" fill="#edc17c"/>
         <path d="M-146 18C-150-81-79-142 7-142c87 0 149 58 149 148 0 82-55 131-141 135-86 4-157-34-161-123Z" stroke-width="8"/>
         <path d="M34-136q108 20 117 125l-9 64q-25 85-144 83l-57-8 10-10C66 121 144 4 82-94q-17-27-48-42Z" fill="#d2d2c9" stroke="none"/>
         <path d="M65-119q83 40 80 136-6 113-145 117l-34-4q153-18 145-161-3-45-46-88Z" fill="url(#dots)" stroke="none"/>
         <path d="M-109-78q39-49 112-48m14 2q9 0 19 4m21 8q27 11 40 39M35 124q36-4 57-23" stroke-width="3" fill="none"/>
-        <path d="M-39-120q55-7 91 12L40-77l-95-6Z" fill="#ff5c22" stroke-width="5"/>
+        <path d="M-39-120q55-7 91 12L40-77l-95-6Z" fill="#edc17c" stroke-width="5"/>
         <path d="m-25-107 50 6" fill="none" stroke-width="4.5"/>
-        <path d="M-148-22q-23 6-16 55 7 34 29 29l12-8-11-77Z" fill="#ff5c22" stroke-width="6"/>
+        <path d="M-148-22q-23 6-16 55 7 34 29 29l12-8-11-77Z" fill="#edc17c" stroke-width="6"/>
         <path d="M-147-13c10-58 68-83 136-81 76 3 114 45 114 107S50 120-29 115c-78-4-131-34-118-128Z" stroke-width="7"/>
         <path d="M-137-13c9-49 58-73 125-71 65 2 104 39 104 94 0 59-52 99-120 95-72-4-122-33-109-118Z" fill="#151515" stroke-width="5"/>
         <path d="M-127-17q20-57 105-57c38 0 76 13 93 49Q50-42 21-39c-50 5-82 37-156 39Z" fill="#30302f" stroke="none"/>
@@ -128,7 +128,7 @@ document.querySelector('#orbit').innerHTML = `
         <g transform="rotate(1 123 13)">
           <rect x="97" y="-40" width="67" height="113" rx="29" fill="#151515"/>
           <rect x="111" y="-41" width="57" height="112" rx="26" fill="#fffdf6"/>
-          <rect x="128" y="-31" width="45" height="89" rx="22" fill="#ff5c22" stroke-width="6"/>
+          <rect x="128" y="-31" width="45" height="89" rx="22" fill="#edc17c" stroke-width="6"/>
           <path d="M150-10v45m9-34v23m-18-24v23" fill="none" stroke-width="4"/>
         </g>
         <path d="M83 83 71 95m23-7-9 10m17-5-6 7" stroke-width="4"/>
@@ -144,7 +144,7 @@ document.querySelector('#orbit').innerHTML = `
       <g transform="translate(218 334) skewX(21)" fill="none" stroke="#fffdf6" stroke-width="8">
         <path d="m-22-13-17 13 17 13M6-21-6 21m28-34L39 0 22 13"/>
       </g>
-      <path d="M157 380h20" stroke="#ff5c22" stroke-width="6"/>
+      <path d="M157 380h20" stroke="#edc17c" stroke-width="6"/>
       <path d="M345 412h11m-26 0h4" stroke-width="4"/>
     </g>
   </g>

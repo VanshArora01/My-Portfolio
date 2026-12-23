@@ -1,0 +1,87 @@
+/* The same lens and spline are used at all screen sizes. */
+#world .gesture{margin-top:3px}
+#world .profile .bio{transform:translateY(calc(3svh * var(--travel)))}
+#map{background:#191f23;color:#f0faff;border:1px solid #d3f84552;box-shadow:0 30px 90px #0009;width:min(92vw,920px)}
+#map .dismiss{border-color:#caeeff70}
+#map h2{font:700 clamp(26px,3.2vw,48px)/1 var(--sans);letter-spacing:-.06em}
+#map p{margin-top:1.4em;font:500 14px/1.4 var(--sans);color:#e2f2ff}
+.map-wrap{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
+.chart{background:radial-gradient(ellipse closest-side,#168d9342,transparent),radial-gradient(#abefff45 .7px,transparent 1px) 0 0/17px 17px;isolation:isolate}
+.chart svg{width:100%;overflow:visible;color:#7fc8f0}
+.chart circle{fill:#161e23;stroke:#9cf5e6;transition:fill .2s}
+.chart text{fill:#e3f8ff;font:600 14px monospace}
+.chart g{cursor:pointer}
+.chart :is(.current,.preview,g:hover) circle{fill:var(--ice);stroke:none;filter:drop-shadow(0 0 7px #e2ff5991)}
+.chart :is(.current,.preview,g:hover) text{fill:#1f1c17}
+#map .map-grid{grid-template-columns:1fr 1fr;margin:0;gap:0 12px}
+#map .map-grid button{border-color:#cee9ff35;font:600 clamp(13px,1.36vw,17px) var(--sans);padding:1em .45em;letter-spacing:-.035em}
+#map .map-grid small{font-size:.8em}
+#map .map-grid button:not(.here):hover{color:var(--ice);background:#9bedff1c}
+@media(max-width:780px){
+ .map-wrap{grid-template-columns:36% 1fr;gap:4%}
+ #map .map-grid{grid-template-columns:1fr}
+ #map .map-grid button{padding:.72em .35em}
+ #map .map-grid button span{display:none}
+ #map .dialog-head{margin-bottom:14px}
+}
+@media(max-width:500px){
+ .chart{align-self:start;position:sticky;top:20%}
+ .map-wrap{grid-template-columns:34% 1fr}
+ .chart text{font-size:23px}
+ .chart circle{r:27px}
+ #map .map-grid button{font-size:14px;min-height:40px}
+}
+@media(orientation:portrait){
+ #world .gesture{display:flex;margin-top:0}
+ #world .gesture>span{display:block}
+}
+@media(hover:hover){
+}
+@media(max-width:580px){
+}
+
+/* Project-specific motion driven by distance to the camera. */
+.field{width:125%;position:absolute;pointer-events:none;overflow:visible;opacity:.22;stroke-width:1.1;color:var(--accent);mask-image:radial-gradient(closest-side,#000 66%,transparent);transition:opacity .55s}
+.model:hover .field{opacity:.39}
+#work .field{transform:perspective(1100px) rotateX(40deg) rotateZ(calc(-17deg + var(--travel)*36deg))}
+#work .lid{transform-origin:bottom;transform:rotateX(calc((1 - var(--rise))*-80deg))}
+#work .restored .field,#response .transmit .field{stroke-dasharray:6 9;animation:signal 2s linear infinite;opacity:.5}
+@keyframes signal{to{stroke-dashoffset:-120}}
+#world #khudkojano{--accent:#a4ffeb;--ink:#1b1713}
+#khudkojano .field{width:123%;opacity:.28;rotate:calc(var(--travel)*64deg)}
+#khudkojano .object:before,#khudkojano .object:after{border-color:#66ffd563}
+#khudkojano .tarot{outline-color:#7cefd2;box-shadow:0 .54em #4caba9,0 .85em #18697f,0 3em 7em #12232ab3}
+#khudkojano .tarot:first-child{background:radial-gradient(at top,#185976,#0e2232)}
+#khudkojano .tarot[data-layer="1"]{rotate:calc(-26deg * var(--travel));translate:calc(-38% * var(--travel)) 0}
+#khudkojano .tarot[data-layer="2"]{rotate:calc(26deg * var(--travel));translate:calc(38% * var(--travel)) 0}
+#response .field{width:146%;opacity:.35;scale:1 calc(1.15 - var(--travel)*.95)}
+#response .waves,#response .waves i{border-color:#98eeff88}
+#response .radio{rotate:calc(-28deg * var(--travel))}
+#eco .field{rotate:calc(var(--travel)*-43deg)}
+#eco .satellite{rotate:calc(-24deg + var(--travel)*115deg)}
+#eco .earth{scale:calc(1 + var(--travel)*.28)}
+#world .model .prompt{z-index:7}
+#world .model .field{max-height:155%}
+#project .pipeline{margin:1.4em 0 0;border:1px solid #edffff21;background:#0d0d0c;border-radius:14px;overflow:hidden}
+#project .pipeline ol{list-style:none;display:flex;position:relative;margin:0;padding:0;border-bottom:1px solid #edffff21}
+#project .pipeline li{flex:1;padding:0}
+.pipeline button{display:block;width:100%;font-size:clamp(12px,3.35vw,15px);font-weight:650;text-align:left;padding:1em .85em;color:#ceecff}
+.pipeline small{display:block;font:500 11px/1.8 monospace}
+.pipeline button[aria-pressed=true],.pipeline button:hover{color:var(--case);background:color-mix(in srgb,var(--case) 6%,transparent)}
+.pipeline ol:after{content:"";position:absolute;bottom:0;width:33.333%;height:2px;left:0;translate:calc(var(--phase)*100%) 0;transition:translate .45s var(--ease);background:var(--case);box-shadow:0 -2px 12px var(--case)}
+#project .pipeline p{font-size:15px;padding:1.1em;margin:0;min-height:5.3em}
+@media(max-aspect-ratio:1/1){
+ #world .model .field{width:113%;max-height:124%}
+ #world .model .object{max-height:calc(100% - 24px);translate:0 -10px}
+ #world .model .prompt{bottom:0}
+}
+@media(max-height:640px) and (orientation:portrait){
+ #world .model,#world #khudkojano .model{font-size:min(.63vw,.303svh)}
+ #world .actions{margin-top:.5em}
+ #world .inspect{padding:.7em 1.15em}
+ #world .caption p{line-height:1.27}
+ #world .poster{padding:1svh 0}
+ #world #khudkojano .object{height:calc(100% - 64px);translate:0 -30px}
+ #world #khudkojano .reading{bottom:34px;font-size:12px}
+ #world .model .prompt{font-size:12px;padding:.5em 1em}
+}

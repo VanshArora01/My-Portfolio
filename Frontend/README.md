@@ -1,35 +1,37 @@
-# Vansh Arora’s interactive portfolio
+# Vansh Arora’s portfolio
 
-Open `index.html` directly for a quick preview. For the full experience use Node.js 22 or newer and run the following commands from the Frontend folder. No package installation is required for the new frontend.
+Open `index.html` directly or run `npm.cmd run dev` in this folder with Node.js 22 or newer and open [localhost on port 5173](http://localhost:5173). No package installation is required.
 
-```powershell
-npm.cmd run dev
-```
+## Explore
 
-Open [localhost on port 5173](http://localhost:5173). If your system requests reduced motion the site begins in that mode. Select **Play motion** in the ribbon to enable the full sequence. The setting is saved for this origin.
-
-## Finding your way around
-
-- Drag or tap the avatar. With the portrait focused, use the left and right arrow keys to rotate it.
-- Scroll through the notebook or use its action button. The phone layout follows one page at a time.
-- Open the station doors, then choose a stop, drag the project panel or use its arrow controls. The full list is available through **All projects**.
-- Press any toolbox key to read how it relates to a build. The V.A.I. key opens the assistant.
-- Arcade includes Snake and Neural Hack. Use the onscreen buttons, arrow keys or WASD. Closing the dialog ends the game.
+- The short opening animation can be skipped by tapping, scrolling or pressing a key. Direct links go straight to their destination. Drag the portrait to turn it. Hover over the avatar, tap it or press Enter while it has focus to see the knight behind it.
+- Scroll, swipe sideways, use the arrow keys or choose a destination from Map. The paper plane follows scroll progress and lands at Contact. Motion starts on and follows the visitor’s saved preference.
+- In About, open the developer pass, separate the checkout layers and flip the medal to see each hackathon win.
+- Use the four symbols to move between featured projects. The session restore, cards, radio and globe are local demonstrations. Open a case study to see the implementation and external links.
+- Index lists all nine builds with filters. In Nexus, drag the sculpture to rotate it or select a service to change its form. Drag the records in Toolbox or use the arrow buttons. Select the centre record for its case study.
 
 ## Editing
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Main content, navigation, hand-lettered signature, forms and dialog structure |
-| `site/style.css` | Scene layout, mobile breakpoints, motion and type |
-| `site/projects.js` | Nine projects, detail views, external links and artwork |
-| `site/portrait.js` | Interactive mesh rendering, camera angles and lighting |
-| `site/portfolio.js` | Scroll controls, toolbox, common answers, chat and message form |
-| `site/arcade.js` | Both games and their controls |
-| `site/settings.js` | Public endpoints, Web3Forms public access key and motion settings |
+| `index.html` | Wordmark, navigation, biography, contact and dialogs |
+| `site/portrait.js` | Avatar lighting, WebGL and software rendering |
+| `site/hero-knight.js`, `site/knight.svg` | Portrait cutout and knight artwork |
+| `site/nexus.js`, `site/nexus.css` | Code Nexus service picker and sculpture |
+| `site/flight.js` | Paper plane path and landing curve |
+| `site/intro.js`, `site/cover.css` | Opening animation and layered wordmark |
+| `site/atlas.js`, `site/atlas.css` | Route geometry, map and project motion |
+| `site/toolbox.js`, `site/toolbox.css` | Vinyl artwork, dragging and project links |
+| `site/profile.js`, `site/profile.css` | Medal artwork and biography layout |
+| `site/sky.js`, `site/orbit.css` | Blue sky, motion accents and shared styling |
+| `site/journey.js` | Camera path, navigation, scrolling and pass controls |
+| `site/projects.js` | Project information, four demonstrations and case studies |
+| `site/portfolio.js` | Clock, common dialogs and contact form |
+| `site/settings.js` | Public contact settings and motion preference |
+| `site/style.css`, `site/journey.css`, `site/exhibits.css` | Base styles, physical objects, project layouts and dialogs |
 | `public/Vansh_Arora_Resume.pdf` | Résumé for preview and download |
 
-The optimized geometry in `site/mesh.js` is ready to use. To regenerate it from the existing Avaturn file, run `node prepare-model.mjs`. The converter expects that model’s node names and geometry layout. WebGL handles rendering when available. A software triangle renderer supports devices without WebGL.
+The optimized avatar mesh in `site/mesh.js` is ready to use. Run `node prepare-model.mjs` to regenerate it from the existing Avaturn file. The converter expects that model’s node names and geometry.
 
 ## Validate and build
 
@@ -40,12 +42,8 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-Lint runs syntax checks on the active browser scripts. The tests validate local assets, anchors, geometry, project data, local answers and server routing. The build writes the static site to `dist`. The preview command uses port 4173 by default. Use `npm.cmd run preview -- --port 5173` when the development server is stopped and the backend allows localhost on port 5173.
+Lint checks browser script syntax. Tests cover links, assets, geometry, project data, camera states, the medal, software rendering, motion preferences and routing. Serve the complete `dist` directory. Preview defaults to port 4173. The site includes redirects for older links and uses Google Fonts with system fallbacks.
 
-Serve the complete `dist` directory. It includes redirects for the previous work, about, contact, terminal and résumé routes. For a custom backend, set the process environment variable `VITE_BACKEND_URL` before starting the server or building. The folder uses Google's Caveat and DM Sans with system fallbacks.
+The contact form posts to Web3Forms after the visitor presses Send. If delivery cannot be confirmed, the message stays in the form and a direct email link is shown.
 
-## Integrations
-
-Known questions are answered locally. Other questions use the previously configured Groq proxy. Only put `GROQ_API_KEY` on the server. The contact form posts to Web3Forms after the visitor presses Send. If delivery cannot be confirmed, the message stays in the form and an email link is shown.
-
-The original React UI remains under `src`. To inspect it separately with the original dependencies installed, run `npm.cmd run classic:dev` and open `classic.html`. The active build excludes that version.
+The original React frontend remains under `src`. With its dependencies installed, run `npm.cmd run classic:dev` to inspect it separately.

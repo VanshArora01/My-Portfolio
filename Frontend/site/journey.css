@@ -1,22 +1,13 @@
-html{scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:none}
-#route>div{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
+html{scroll-behavior:auto;overscroll-behavior-y:none}
+#route>div{pointer-events:none}
 #world{position:fixed;inset:0;overflow:clip;isolation:isolate}
 #world .scene{position:absolute;inset:0;min-height:0;height:100%;overflow:hidden;visibility:hidden;touch-action:pan-y pinch-zoom;--travel:0}
 #world #home:not([style]){visibility:visible}
 .scene[inert]{pointer-events:none}
 .scene[inert] *{animation-play-state:paused!important}
-#world .desk{height:100%;min-height:0}
-#world .bench{height:100%;min-height:0;padding:var(--bar) 0 calc(var(--dock) + 15px)}
 #world .goodbye{padding:0}
-#world .study i{display:block;margin-top:4px;font:700 14px var(--hand);color:#1938b7}
 .study,.ask{transition:scale .35s,rotate .35s}
 .study:hover,.ask:hover{rotate:-4deg;scale:1.07}
-#world .stage{translate:calc(var(--travel) * 12%) 0;scale:calc(1 - var(--travel) * .28)}
-.turn{z-index:6}
-.cable{position:absolute;top:-8%;width:42%;right:11%;height:47%;fill:none;rotate:-9deg}
-.postmark{position:absolute;right:14%;width:min(37vw,590px);top:9%;transform:translate3d(calc(var(--travel) * -100%),calc(var(--travel) * 90%),0) rotate(calc(-9deg + var(--travel) * 35deg));pointer-events:none}
-.postmark svg{overflow:visible}
-.postmark svg>path{animation:stream 2s linear infinite}
 @keyframes stream{to{stroke-dashoffset:-68}}
 #archive{background:#eee9da;color:#141520;display:grid;place-items:center;padding:var(--bar) 0 var(--dock)}
 .library{width:min(87vw,1550px);display:grid;grid-template-columns:40% 60%;align-items:center}
@@ -26,8 +17,8 @@ html{scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:non
 .filters button{padding:.55em 1em;border-radius:3em;font-size:clamp(13px,1vw,18px);border:1px solid;font-weight:700}
 .filters button[aria-pressed=true],.filters button:hover{background:#151520;color:#fffcf1}
 .index-art{position:relative;width:min(20vw,31svh,380px);margin:6svh auto 0 12%;aspect-ratio:1/1.15;transform:rotate(calc(-5deg - 60deg * var(--travel)));perspective:650px}
-.print{position:absolute;inset:0;border:2px solid #101020;box-shadow:0 .2em .38em #14101a44;background:#f8c722;rotate:-9deg}
-.print:nth-child(2){rotate:17deg;background:#283eea}
+.print{position:absolute;inset:0;border:2px solid #101020;box-shadow:0 .2em .38em #14101a44;background:#96ffe7;rotate:-9deg}
+.print:nth-child(2){rotate:17deg;background:#135182}
 .print:nth-child(3){rotate:6deg;background:#fffdf6}
 .sample{rotate:0deg;display:flex;flex-direction:column;justify-content:space-between;padding:9% 7% 7%;font-size:min(2.5vw,3.8svh,46px);transition:background-color .25s,transform .4s var(--ease);background-image:var(--noise);background-blend-mode:soft-light}
 .sample svg{height:55%}
@@ -46,35 +37,30 @@ html{scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:non
 .map-grid button{display:flex;align-items:center;gap:10px;border-top:1px solid #999;padding:1em .25em;font-weight:800;text-align:left;letter-spacing:-.03em}
 .map-grid button span{margin-left:auto}
 .map-grid small{font:600 12px monospace;opacity:.63}
-.map-grid button:hover,.map-grid .here{color:#1038db;background:#ffdc4d}
+.map-grid button:hover,.map-grid .here{color:#132328;background:#e2ff59}
 #map p{font:700 21px var(--hand)}
 #pass{width:min(96vw,560px);height:min(96dvh,850px);max-height:96dvh;background:none;border:none;box-shadow:none;overflow:visible;perspective:1300px}
 #pass .dismiss{position:absolute;right:4%;top:2%;background:var(--paper);z-index:2}
 #pass p{position:absolute;bottom:3%;color:white;left:0;right:0;font:700 23px var(--hand);text-align:center}
 .pass-holder{position:absolute;left:50%;top:53%;width:min(72vw,44dvh,355px);aspect-ratio: .714;translate:-50% -50%;transform-origin:50% -46%;transform:rotate(var(--swing,0deg));transition:transform .9s cubic-bezier(.24,1.78,.5,1);transform-style:preserve-3d}
 .pass-holder.held{transition:none}
-.pass-holder:before{position:absolute;left:43%;bottom:100%;content:'';width:14%;height:78%;background:repeating-linear-gradient(45deg,#e4b933 0 14px,#171613 14px 28px);border-inline:4px solid #ffe074;box-sizing:border-box}
+.pass-holder:before{position:absolute;left:43%;bottom:100%;content:'';width:14%;height:78%;background:repeating-linear-gradient(45deg,#e2ff59 0 14px,#171613 14px 28px);border-inline:4px solid #ddf7ff;box-sizing:border-box}
 .pass-holder:after{position:absolute;content:'';background:linear-gradient(105deg,#555,#ddd,#666,#ccc);border-radius:10%;left:38%;top:-6%;width:24%;height:10%;box-shadow:0 3px 6px #0006;pointer-events:none;transform:translateZ(6px)}
 .credential{position:absolute;inset:0;display:block;width:100%;touch-action:none;cursor:grab;transform-style:preserve-3d;transition:transform .75s var(--ease);font-size:min(3.6vw,2.2dvh,18px)}
 .credential[aria-pressed=true]{transform:rotateY(180deg)}
 .pass-face{position:absolute;inset:0;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:11% 8% 7%;background:var(--paper);border-radius:1.25em;text-align:left;border:3px solid;box-shadow:inset 0 0 .5em #0004,0 .4em #a3a297}
 .pass-type{display:flex;align-items:center;justify-content:space-between;font:bold .87em monospace;letter-spacing:.06em}
-.pass-type small{background:#133de1;color:white;padding:.3em}
+.pass-type small{background:#193048;color:white;padding:.3em}
 #badge-art{height:47%;background:var(--yellow);border-radius:.4em}
 #badge-art svg{width:100%;height:100%}
 .pass-face b{font-size:2.63em;font-weight:900;letter-spacing:-.075em;line-height:1}
-.pass-role,.back small{font:700 .94em monospace;color:#1d32d2}
+.pass-role,.back small{font:700 .94em monospace;color:#155e80}
 .barcode{height:10%;background:repeating-linear-gradient(90deg,#121216 0 3px,transparent 3px 5px,#121216 5px 7px,transparent 7px 10px,#121216 10px 17px,transparent 17px 20px)}
-.back{background:#153ee5;color:white;transform:rotateY(180deg)}
+.back{background:#183748;color:white;transform:rotateY(180deg)}
 .back small{color:var(--yellow)}
 
 @media(max-width:960px){
- .cable{left:45%;top:17%}
- .bench{gap:4vh}
- .tool-heading h2{font-size:min(11vw,9vh);margin:2vh 0}
- .readout{min-height:8em}
  .goodbye{gap:5vh}
- .postmark{width:28vw;top:7%;right:5%}
  .library{width:91vw;grid-template-columns:42% 58%}
  .filters button{padding:.5em .75em}
  .entries button{gap:.7em}
@@ -97,52 +83,30 @@ html{scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:non
  .goodbye h2{font-size:min(15vw,10vh)}
  .goodbye .ticket{font-size:23px}
  .contact-list{gap:24px}
- .cable{display:none}
- .postmark{width:36vw;top:7%}
- .tool-heading p{font-size:19px}
- .desk{--book:min(175vw,109svh)}
 }
 @media(max-width:740px){
  nav{font-size:clamp(12px,3.77vw,18px)}
  nav a{padding-inline:1.05vw}
  .meter{max-width:none}
- .study i{font-size:12px}
+
 }
 @media(max-height:690px) and (orientation:portrait){
- .desk{--book:min(173vw,97svh)}
  .role,.links{bottom:21%}
  .go{flex-direction:row;width:max-content}
- .bench{gap:2vh}
- .tool-heading h2{margin:.8vh 0}
- .keyboard button{min-height:7.5vh}
- .readout{font-size:13px;min-height:7.3em}
  .goodbye h2{margin-top:8px}
- .postmark{display:none}
 }
 @media(orientation:landscape) and (max-width:960px),(max-height:650px) and (orientation:landscape){
- .bench,.goodbye{flex-direction:row;text-align:left;gap:4%}
+ .goodbye{flex-direction:row;text-align:left;gap:4%}
  .goodbye .open{justify-content:start}
  .contact-list{gap:20px}
  .goodbye h2{font-size:min(8.5vw,14vh)}
  .contact-list .ticket{font-size:20px}
  .address,.social{font-size:15px}
- .tool-heading{max-width:34%;text-align:left}
- .tool-heading h2{font-size:min(7vw,11vh)}
- .console{width:60%;padding:1.4%}
- .readout{min-height:7.45em;font-size:clamp(11px,2.6vh,14px);margin-bottom:2%;padding:.65em}
- .keyboard button{min-height:min(6vw,10vh);font-size:1.5vw}
- .keyboard{gap:8px}
- .keyboard small{display:none}
- .cable{top:-12%}
- .postmark{display:none}
- .desk{--book:min(80vw,97vh)}
 }
 @media(orientation:landscape) and (max-height:540px){
  :root{--bar:32px;--dock:54px}
  nav{bottom:6px;padding:3px;font-size:15px}
  nav a{padding-block:7px}
- .desk{--book:90vh}
- .turn{padding:6px 15px;font-size:14px}
  .study{top:7%;left:4%;padding:5px 10px}
  #world .study i,.go,.doodle{display:none}
  .gesture{top:9%;font-size:16px}
@@ -153,10 +117,6 @@ html{scroll-snap-type:y mandatory;scroll-behavior:auto;overscroll-behavior-y:non
  .entries b{font-size:4.5vh}
  .filters button{padding:.4em .5em}
  .catalogue h2{font-size:7vh}
- .console{width:56%;padding:1%}
- .keyboard button{min-height:8vh}
- .readout{min-height:6.5em}
  .contact-list{gap:14px}
  .ticket{padding:9px 16px}
 }
-
