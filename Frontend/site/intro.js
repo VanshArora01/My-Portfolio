@@ -1,4 +1,4 @@
-// CLEARED FOR TAKEOFF — Slow & Smooth Shutter-Drawer + 100% Count + Paper Airplane Takeoff.
+// CLEARED FOR TAKEOFF — Slow & Smooth Shutter-Drawer + 100% Count.
 //
 // Explicit state machine:
 //   BOOT -> INTRO -> WAITING_FOR_ASSETS -> TRANSITION_TO_HERO -> INTERACTIVE
@@ -6,20 +6,17 @@
 //
 // Timeline (first visit):
 //   0.00 - 1.65s  Smooth 0% -> 100% counter & progress track (waiting on assets if needed)
-//   1.48 - 2.45s  Paper airplane enters & takes off along trajectory arc
-//   2.45 - 3.68s  Center-split 6-blade shutter-drawer parts slowly into live homepage
+//   1.65 - 2.85s  Center-split 6-blade shutter-drawer parts slowly into live homepage
 ;(() => {
   const CONFIG = {
     full: {
       countDurationMs: 1650,
-      takeoffAtMs: 1650,
       portalAtMs: 2450,
       portalDurationMs: 1230,
       exitCleanupPadMs: 60
     },
     repeat: {
       countDurationMs: 800,
-      takeoffAtMs: 800,
       holdMs: 1450,
       portalDurationMs: 1230,
       exitCleanupPadMs: 60
@@ -28,7 +25,7 @@
       holdMs: 600,
       fadeDurationMs: 320
     },
-    skipFadeMs: 400,
+    skipFadeMs: 260,
     stageClickGraceMs: 120,
     assetTimeoutMs: 7000,
     hardCeilingMs: 10000,
@@ -341,7 +338,7 @@
       startCounter(token, CONFIG.repeat.countDurationMs)
       later(token, () => {
         if (active && !waiting) opener.classList.add('is-takeoff')
-      }, CONFIG.repeat.takeoffAtMs)
+      }, CONFIG.repeat.portalAtMs)
       later(token, () => {
         if (assetsReady) enterHero(opener, false, false)
         else {
@@ -357,7 +354,7 @@
     startCounter(token, CONFIG.full.countDurationMs)
     later(token, () => {
       if (active && !waiting) opener.classList.add('is-takeoff')
-    }, CONFIG.full.takeoffAtMs)
+    }, CONFIG.full.portalAtMs)
     later(token, () => {
       if (!active || state === 'SKIPPED') return
       if (assetsReady) {
