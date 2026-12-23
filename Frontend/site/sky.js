@@ -3,7 +3,23 @@ const cosmos=(()=>{
   const canvas=$('#sky'),pen=canvas.getContext('2d')
   const cloud=new Image()
   cloud.src='./site/cumulus.png'
-  cloud.onload=()=>{previous=-1;if(typeof schedule==='function')schedule()}
+  // Feather the sprite once, before the travelling canvas scales it.
+  const softCloud=document.createElement('canvas')
+  cloud.onload=()=>{
+    softCloud.width=cloud.naturalWidth
+    softCloud.height=cloud.naturalHeight
+    const ctx=softCloud.getContext('2d')
+    ctx.drawImage(cloud,0,0)
+    ctx.globalCompositeOperation='destination-in'
+    ctx.scale(softCloud.width,softCloud.height)
+    const fade=ctx.createRadialGradient(.5,.5,.35,.5,.5,.5)
+    fade.addColorStop(0,'black')
+    fade.addColorStop(1,'transparent')
+    ctx.fillStyle=fade
+    ctx.fillRect(0,0,1,1)
+    previous=-1
+    if(typeof schedule==='function')schedule()
+  }
   let w,h,previous=-1
   function size(){
     const scale=Math.min(1,1440/innerWidth,1080/innerHeight)
@@ -57,10 +73,10 @@ const cosmos=(()=>{
     if(cloud.naturalWidth){
       const span=Math.min(w*.64,h*1.06)
       const crossing=reduceMotion.matches?0:pulse
-      const homeward=ease((t-10)/.96)
+      const homeward=ease((t-(atlas.points.length-2))/.96)
       pen.globalAlpha=.17+.38*crossing+.25*homeward
-      pen.drawImage(cloud,-span*(.86-.19*crossing),h*(.14+.21*Math.sin(.88*t)),span,span*.48)
-      pen.drawImage(cloud,w-span*(.19+.21*crossing+.12*homeward),h*(.68+.13*Math.sin(1.35*t)),span,span*.48)
+      pen.drawImage(softCloud,-span*(.86-.19*crossing),h*(.14+.21*Math.sin(.88*t)),span,span*.48)
+      pen.drawImage(softCloud,w-span*(.19+.21*crossing+.12*homeward),h*(.68+.13*Math.sin(1.35*t)),span,span*.48)
       pen.globalAlpha=1
     }
     if(pulse>.001&&!reduceMotion.matches){

@@ -17,7 +17,8 @@ test('All assets and navigation targets resolve',()=>{
   }
   const scripts=[...html.matchAll(/<script.*?src="\.\/(.*?)"/g)].map(m=>m[1])
   assert.doesNotThrow(()=>new Function(scripts.map(read).join('\n;\n')))
-  assert.match(html,/id="portrait"/)
+  assert.match(html,/class="rider" src="\.\/site\/vansh\.png"/)
+  assert.doesNotMatch(html,/hero-knight|portrait-window|class="secret"/)
 })
 test('The restored 3D portrait has valid mesh data',()=>{
   const [vertices,faces]=runInNewContext(read('site/mesh.js')+';bust')
@@ -27,22 +28,27 @@ test('The restored 3D portrait has valid mesh data',()=>{
   assert.ok(f.length/6>10000)
   for(let i=0;i<f.length;i+=2)assert.ok(f.readUInt16LE(i)<v.length/14)
 })
-test('Nine projects and four interactive featured exhibits are present',()=>{
+test('Nine projects and two interactive featured exhibits are present',()=>{
   assert.equal(projects.length,9)
   assert.equal(new Set(projects.map(p=>p.name)).size,9)
-  assert.equal(markup.match(/class="model"/g).length,4)
+  assert.equal(markup.match(/class="model"/g).length,2)
+  assert.deepEqual([...markup.matchAll(/data-project="(\d+)"/g)].map(m=>Number(m[1])),[0,2])
+  assert.doesNotMatch(markup,/khudkojano|ecoexchange/i)
   assert.doesNotMatch(markup,/undefined|NaN/)
   for(const p of projects){
     assert.ok(p.story.length>75 && p.intro && p.tech)
     for(const url of [p.demo,p.source].filter(Boolean))assert.equal(new URL(url).protocol,'https:')
   }
 })
-test('Camera route passes through all twelve destinations',()=>{
+test('Camera route passes through all eight destinations',()=>{
   const journey=read('site/journey.js')
   const stops=runInNewContext(journey.slice(journey.indexOf('const stops='),journey.indexOf('const lastStop'))+';stops')
   const {points,at,view,project}=runInNewContext(read('site/atlas.js')+';atlas',{ease:t=>{const x=Math.max(0,Math.min(1,t));return x*x*(3-2*x)}})
-  assert.equal(stops.length,12)
-  assert.equal(stops[9][0],'nexus')
+  assert.equal(stops.length,8)
+  assert.equal(stops[5][0],'nexus')
+  assert.deepEqual(Array.from(stops.slice(0,4),s=>s[0]),['home','about','work','response'])
+  assert.doesNotMatch(html,/class="profile-nav"/)
+  assert.deepEqual([...markup.matchAll(/data-destination="([^"]+)"/g)].map(m=>m[1]),['work','response'])
   assert.equal(points.length,stops.length)
   points.forEach((p,i)=>{
     assert.ok(at(i).every((v,j)=>Math.abs(v-p[j])<1e-6))

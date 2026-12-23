@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&amp;family=Caveat:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'">
   <script src="./site/intro.js"></script>
   <script defer src="./site/settings.js"></script>
-  <link rel="preload" as="image" href="./site/rider.png">
+  <link rel="preload" as="image" href="./site/vansh.png">
   <link rel="preload" as="image" href="./site/cumulus.png">
   <script defer src="./site/orbit.js"></script>
   <script defer src="./site/projects.js"></script>
@@ -23,7 +23,6 @@
   <script defer src="./site/toolbox.js"></script>
   <script defer src="./site/sky.js"></script>
   <script defer src="./site/profile.js"></script>
-  <script defer src="./site/hero-knight.js"></script>
   <script defer src="./site/nexus.js"></script>
   <script defer src="./site/flight.js"></script>
   <script defer src="./site/journey.js"></script>
@@ -51,8 +50,32 @@
     </defs>
   </svg>
   <button class="intro" aria-label="Skip intro" hidden>
-    <span class="press"><svg viewBox="0 0 90 48" aria-hidden="true"><use href="#va"/></svg></span>
-    <span class="intro-title">Vansh Arora</span>
+    <span class="record-sky" aria-hidden="true">
+      <span class="turntable">
+        <span class="sound left-beats"></span><span class="sound right-beats"></span>
+        <span class="vinyl">
+          <svg viewBox="0 0 240 240">
+            <defs><path id="song-name" d="M120 120m-91 0a91 91 0 1 1 182 0a91 91 0 1 1 -182 0"/></defs>
+            <text><textPath href="#song-name" textLength="570">VANSH ARORA ✦ LUDHIANA ✦ VANSH ARORA ✦ LUDHIANA ✦ </textPath></text>
+            <circle cx="120" cy="120" r="54" fill="#e2ff59"/>
+            <circle cx="120" cy="120" r="49" stroke="#1d2022" stroke-width="1" fill="none"/>
+            <use href="#va" x="94" y="83" width="52" height="28"/>
+            <circle cx="120" cy="120" r="5" fill="#0f354e" stroke="#fff"/>
+            <text x="120" y="142" text-anchor="middle">SIDE A</text>
+          </svg>
+        </span>
+        <svg class="tone-arm" viewBox="0 0 110 205">
+          <defs><linearGradient id="chrome"><stop stop-color="#637e99"/><stop offset=".32" stop-color="#fff"/><stop offset="1" stop-color="#89a7c4"/></linearGradient></defs>
+          <circle cx="80" cy="30" r="26" fill="#162d3f" stroke="url(#chrome)" stroke-width="4"/>
+          <path d="M80 30V125L35 166" stroke="#15232f" stroke-width="12" fill="none"/>
+          <path d="M80 30V125L35 166" stroke="url(#chrome)" stroke-width="8" fill="none"/>
+          <circle cx="80" cy="30" r="12" fill="url(#chrome)"/>
+          <g transform="rotate(48 32 169)"><rect x="21" y="146" width="22" height="47" rx="5" fill="#172531"/><rect x="24" y="161" width="16" height="25" rx="3" fill="#e2ff59"/></g>
+        </svg>
+      </span>
+      <span class="intro-skip">Skip intro ↗</span>
+    </span>
+    <span class="intro-title" aria-hidden="true"><span>Vansh</span> <em>Arora<svg viewBox="0 0 310 30"><path d="M1 26Q130 -3 295 7Q309 9 301 13Q149 5 1 29Z" fill="currentColor"/></svg></em></span>
   </button>
   <header class="ribbon">
     <a class="identity" href="#home" aria-label="Vansh Arora"><svg viewBox="0 0 90 48"><use href="#va"/></svg>Vansh Arora</a>
@@ -73,176 +96,112 @@
       <div class="stage">
         <svg class="symbols" aria-hidden="true">
           <defs>
-            <symbol id="puff" viewBox="0 0 82 51">
-              <path d="M19 42C1 44 2 23 17 23Q18 12 29 15C34 -2 57 3 56 19Q69 15 69 26C84 27 78 47 63 42Q57 50 43 44Q29 51 19 42Z" stroke="#182128" stroke-width="3.6" fill="white" stroke-linejoin="round"/>
-              <path d="M14 32Q12 29 17 28M37 14Q41 8 48 13" fill="none" stroke="#172128" stroke-width="2.3" stroke-linecap="round"/>
+            <radialGradient id="silk" cx=".26" cy=".19" r=".83">
+              <stop stop-color="#fff" stop-opacity=".44"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".87" stop-color="#213550" stop-opacity=".25"/><stop offset="1" stop-color="#193950" stop-opacity=".6"/>
+            </radialGradient>
+            <path id="canopy" d="M70 2C22 2 2 30 2 65Q2 97 53 145H87Q138 97 138 65C138 30 118 2 70 2Z"/>
+            <symbol id="balloon" viewBox="0 0 140 185">
+              <path d="M52 143 61 168M88 143 79 168M63 143 66 168M77 143 74 168" fill="none" stroke="#263e53" stroke-width="2"/>
+              <use href="#canopy" fill="currentColor"/>
+              <path fill="#fffbef" d="M70 2C9 2 -4 78 57 145H64C34 74 36 2 70 2S106 74 76 145H83C144 78 131 2 70 2M70 2C58 2 58 90 68 145H72C82 90 82 2 70 2"/>
+              <use href="#canopy" fill="url(#silk)"/>
+              <path d="M51 142H89L85 150H55Z" fill="#283845"/>
+              <path d="M57 165H83L80 181H60Z" fill="#96512e"/>
+              <path d="M56 165H84M58 170H82M59 175H81" stroke="#ffbc67" stroke-width="3"/>
             </symbol>
-            <symbol id="wing" viewBox="0 0 130 146">
-              <g stroke="#172128" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M118 132C79 146 25 129 45 111C-1 89 1 44 39 69C11 10 55 -7 65 22Q80 72 120 91Z" stroke-width="4.4" fill="white"/>
-                <path d="M45 111Q61 117 81 116M39 69Q49 87 76 96M18 44C-6 46 7 78 10 79M75 18Q82 46 92 53" stroke-width="3" fill="none"/>
-              </g>
-            </symbol>
+            <symbol id="twinkle" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0"/></symbol>
           </defs>
         </svg>
-        <img class="drifter west" src="./site/cumulus.png" alt="">
-        <img class="drifter east" src="./site/cumulus.png" alt="">
-        <div class="loft">
-          <h1 aria-label="Vansh Arora — Full-stack developer">
-            <svg aria-hidden="true" viewBox="0 0 460 198" fill="currentColor" fill-rule="evenodd">
-            <g transform="translate(18 0)">
-              <path transform="translate(0)" d="M2 96V2H37V16H18V42H34V56H18V96Z"/>
-              <path transform="translate(39)" d="M2 2H18V77Q18 84 24 84T30 77V2H46V76Q46 97 24 97T2 76Z"/>
-              <path transform="translate(88)" d="M2 2H18V82H37V96H2Z"/>
-              <path transform="translate(126)" d="M2 2H18V82H37V96H2Z"/>
-              
-              <path transform="translate(184)" d="M44 32H29V20Q29 14 23 14T17 21C17 39 45 46 45 71Q45 97 23 97Q1 97 1 76V63H17V77Q17 84 23 84Q29 84 29 76C29 57 1 51 1 24Q1 1 23 1Q44 1 44 22Z"/>
-              <path transform="translate(232)" d="M0 2H44V16H30V96H14V16H0Z"/>
-              <path transform="translate(277)" d="M0 96L12 2H36L48 96H32L30 77H17L15 96ZM18 64H29L24 17Z"/>
-              <path transform="translate(326)" d="M46 38H30V21Q30 14 24 14T18 21V77Q18 84 24 84T30 77V58H46V75Q46 97 24 97T2 75V23Q2 1 24 1T46 23Z"/>
-              <path transform="translate(375)" d="M2 2H18V42L32 2H48L32 45L48 96H31L21 61L18 70V96H2Z"/>
-            </g>
-            <g transform="translate(28 100)">
-              <path transform="translate(0)" d="M2 2H24Q46 2 46 24V74Q46 96 24 96H2ZM18 16V82H23Q30 82 30 75V23Q30 16 23 16Z"/>
-              <path transform="translate(49)" d="M2 2H38V16H18V41H35V55H18V82H38V96H2Z"/>
-              <path transform="translate(90)" d="M0 2H17L24 77L31 2H47L35 96H12Z"/>
-              <path transform="translate(138)" d="M2 2H38V16H18V41H35V55H18V82H38V96H2Z"/>
-              <path transform="translate(179)" d="M2 2H18V82H37V96H2Z"/>
-              <path transform="translate(217)" d="M2 23Q2 1 24 1T46 23V75Q46 97 24 97T2 75ZM18 21V77Q18 84 24 84T30 77V21Q30 14 24 14T18 21Z"/>
-              <path transform="translate(266)" d="M2 2H24Q45 2 45 23V42Q45 63 24 63H18V96H2ZM18 16V49H23Q29 49 29 42V23Q29 16 23 16Z"/>
-              <path transform="translate(314)" d="M2 2H38V16H18V41H35V55H18V82H38V96H2Z"/>
-              <path transform="translate(355)" d="M2 2H24Q45 2 45 23V36Q45 47 36 50Q45 53 45 66V85L46 96H30L29 84V66Q29 58 22 58H18V96H2ZM18 16V44H23Q29 44 29 37V23Q29 16 23 16Z"/>
-            </g>
-            </svg>
-          </h1>
-          <svg class="puff small-left" aria-hidden="true"><use href="#puff"/></svg>
-          <svg class="puff small-right" aria-hidden="true"><use href="#puff"/></svg>
-          <div class="float-group">
-            <img class="seat" src="./site/cumulus.png" alt="">
-            <i class="seat-shadow"></i>
-            <svg class="feather near" aria-hidden="true"><use href="#wing"/></svg>
-            <svg class="feather far" aria-hidden="true"><use href="#wing"/></svg>
-            <button type="button" class="portrait-window" aria-label="Find the chess knight behind Vansh" aria-pressed="false" aria-describedby="portrait-help">
-              <span class="sr" id="portrait-help">Hover or tap to reveal part of the hidden knight. Use Enter to move between details and Escape to close.</span>
-              <img class="rider" src="./site/rider.png" width="900" height="840" draggable="false" alt="">
-              <span class="secret" aria-hidden="true"><i></i></span>
-            </button>
-            <img class="cushion" src="./site/cumulus.png" alt="">
-          </div>
+        <div class="sky-bank" aria-hidden="true">
+          <img class="drifter west" src="./site/cumulus.png" alt="">
+          <img class="drifter east" src="./site/cumulus.png" alt="">
+          <img class="drifter distant" src="./site/cumulus.png" alt="">
+          <img class="drifter high" src="./site/cumulus.png" alt="">
         </div>
-        <a class="takeoff" href="#work">Explore work <span><svg class="icon"><use href="#ne"/></svg></span></a>
-        <div class="quick-stats">
-          <a href="#awards" class="win-card">
-            <span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H24V11C24 25 8 25 8 11ZM8 8H3Q3 17 10 17M24 8H29Q29 17 22 17M16 22V27M10 28H22"/><path d="M16 9V15M14 10L16 9"/></svg></span>
-            <strong>2 hackathon<br>wins</strong><svg class="icon"><use href="#ne"/></svg>
-          </a>
-          <a class="build-card" href="#archive">
-            <strong>Project index</strong><svg class="icon"><use href="#ne"/></svg>
-            <span class="mini-marks" aria-hidden="true"><i>&gt;_</i><i>☼</i><i>ϟ</i></span><b>09 <small>builds</small></b>
-          </a>
+        <h1 aria-label="Vansh Arora"><span>Vansh</span> <em>Arora<svg viewBox="0 0 310 30" aria-hidden="true"><path d="M1 26Q130 -3 295 7Q309 9 301 13Q149 5 1 29Z" fill="currentColor"/></svg></em></h1>
+        <div class="float-group">
+          <img class="seat" src="./site/cumulus.png" alt="">
+          <i class="seat-shadow"></i>
+          <img class="rider" src="./site/vansh.png" width="760" height="881" alt="Vansh working on his laptop on a cloud" draggable="false">
         </div>
-        <a href="#nexus" class="founder-card" aria-label="Explore Code Nexus, my studio">
-          <svg class="bird" aria-hidden="true" viewBox="0 0 92 70" stroke="#182128" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M34 49L30 64M47 47L51 65M25 65L37 65M47 65H57" fill="none"/>
-            <path d="M53 28L78 28L65 35L83 39L56 42" fill="white"/>
-            <path d="M53 22C39 16 42 1 26 5C5 7 12 47 33 52Q56 58 65 32Z" fill="#fff"/>
-            <path d="M37 25Q24 39 43 43Q55 43 59 35Q49 36 44 28" fill="#cae2f1"/>
-            <path d="M14 14L3 18L14 21Z" fill="#e5ff58"/><circle cx="23" cy="15" r="2" fill="#182128"/><path d="M32 4L34 1M34 5L40 4"/>
+        <div class="breeze" aria-hidden="true">
+          <svg class="spark s1"><use href="#twinkle"/></svg><svg class="spark s2"><use href="#twinkle"/></svg>
+          <svg class="spark s3"><use href="#twinkle"/></svg><svg class="spark s4"><use href="#twinkle"/></svg>
+          <svg class="gulls" viewBox="0 0 150 80" fill="none" stroke="white" stroke-linecap="round" stroke-width="3">
+            <path d="M6 35Q20 31 30 43Q34 27 51 23M77 10Q90 8 99 18Q105 7 118 6M92 59Q101 57 109 65Q113 54 124 52"/>
           </svg>
-          <span class="status-line">Currently building <b>Active</b></span>
-          <strong>Code Nexus</strong>
-          <span class="studio-card">
-            <svg viewBox="0 0 90 48"><use href="#va"/></svg><small>Founder</small>
-            <span>Vansh Arora</span><svg class="icon"><use href="#ne"/></svg>
-          </span>
+        </div>
+        <button data-open="awards" class="sky-link win-card" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#balloon"/></svg>
+          <span>2 hackathon wins <svg class="icon"><use href="#ne"/></svg></span>
+        </button>
+        <a href="#nexus" class="sky-link founder-card" aria-label="Founder of Code Nexus">
+          <svg class="airship" viewBox="0 0 290 144" aria-hidden="true">
+            <defs>
+              <linearGradient id="blimp-body" x2="0" y2="1">
+                <stop stop-color="#fff"/><stop offset=".27" stop-color="#fffef4"/><stop offset=".66" stop-color="#c4e4ee"/><stop offset="1" stop-color="#5b829d"/>
+              </linearGradient>
+              <linearGradient id="blimp-fin" x2=".3" y2="1"><stop stop-color="#faff98"/><stop offset=".5" stop-color="#d6fb43"/><stop offset="1" stop-color="#7ca220"/></linearGradient>
+            </defs>
+            <g fill="url(#blimp-fin)" stroke="#658d685c" stroke-width="1.5">
+              <path d="M192 43 232 5Q238 1 259 4L248 58Z"/><path d="M196 91 239 124H262L246 78Z"/>
+            </g>
+            <path d="M86 104 104 133H151L173 107Z" fill="#17364a"/>
+            <path d="M89 113H158L150 123H98Z" fill="#8ce4e6"/>
+            <path d="M114 113V125M132 113V125" stroke="#17364a" stroke-width="4"/>
+            <path d="M266 62H282" stroke="#193445" stroke-width="6"/>
+            <ellipse class="propeller" cx="282" cy="62" rx="3" ry="24" fill="#f0f9ff"/>
+            <path d="M273 63C228 20 153 9 91 12C-21 17-22 110 90 117Q198 124 273 63Z" fill="url(#blimp-body)"/>
+            <path d="M6 66Q65 30 271 63Q41 46 6 66" fill="#fff" opacity=".9"/>
+            <path d="M6 67Q75 85 270 64C178 104 31 102 6 67" fill="#276580" opacity=".27"/>
+            <path d="M45 22Q5 53 47 108Q16 100 7 73T45 22" fill="url(#blimp-fin)"/>
+            <path d="M193 66 242 50 275 60 246 70Z" fill="url(#blimp-fin)"/>
+            <g fill="#1c4056"><path d="M86 50 62 64 86 78V70L75 64 86 58ZM122 50 146 64 122 78V70L133 64 122 58ZM107 44H115L100 84H92Z"/></g>
+          </svg>
+          <span>Code Nexus <svg class="icon"><use href="#ne"/></svg></span>
         </a>
+        <div class="hero-links">
+          <a class="takeoff" href="#work">Explore work <span><svg class="icon"><use href="#ne"/></svg></span></a>
+          <a href="#archive" class="build-card">All 9 projects <svg class="icon"><use href="#ne"/></svg></a>
+        </div>
         <a href="#about" class="next-cloud" aria-label="Scroll to About"><svg class="icon"><use href="#down"/></svg></a>
       </div>
     </section>
-    <section class="scene profile" id="about" aria-label="About Vansh">
-      <div class="profile-shell">
-        <div class="profile-nav" role="group" aria-label="About me">
-          <button data-stop="1" aria-current="step">About me</button>
-          <button data-stop="2">Freelance</button>
-          <button data-stop="3">Wins</button>
+    <section class="scene" id="about" aria-labelledby="story-title">
+      <div class="story-layout">
+        <article class="story">
+          <div class="byline"><span>About me</span><i></i>Ludhiana, India</div>
+          <h2 id="story-title">A few moves<br><em>ahead.</em></h2>
+          <p>There’s a moment in chess when you spot one move that does two jobs. I get the same feeling when a client walks me through their day and I see a way to give part of it back.</p>
+          <p>That’s what drives the web apps and AI tools I build at <a href="#nexus">Code Nexus</a>, my studio in Ludhiana. For <button data-project="1">KhudKoJano</button>, a single payment now gets a personalised report written, emailed and backed up.</p>
+          <button class="signature" data-open="pass" aria-haspopup="dialog" aria-label="Open Vansh Arora’s developer pass">
+            <span>Vansh Arora</span>
+            <span>Computer Science · PCTE ’27<br>Chess Club Vice President</span>
+            <svg class="icon" aria-hidden="true"><use href="#ne"/></svg>
+          </button>
+        </article>
+        <div class="chess-stage">
+          <div class="board-scene">
+            <img class="board-cloud" src="./site/cumulus.png" alt="">
+            <svg class="shine-one" aria-hidden="true"><use href="#twinkle"/></svg>
+            <svg class="shine-two" aria-hidden="true"><use href="#twinkle"/></svg>
+            <button class="play-fork" aria-label="Play the knight fork" aria-pressed="false">
+              <svg class="chessboard" viewBox="0 0 640 490" aria-hidden="true"></svg>
+              <span class="move-label">Play the fork <span aria-hidden="true">↗</span></span>
+            </button>
+            <button class="winner-seal" data-open="awards" aria-haspopup="dialog" aria-label="View both hackathon wins">
+              <svg viewBox="0 0 128 128" aria-hidden="true">
+                <defs><path id="seal-circle" d="M64 64m-45 0a45 45 0 1 1 90 0a45 45 0 1 1 -90 0"/></defs>
+                <circle cx="64" cy="64" r="59" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="64" cy="64" r="39" fill="none" stroke="currentColor"/>
+                <text><textPath href="#seal-circle" textLength="281">HACKATHON WINNER ✦ HACKATHON WINNER ✦ </textPath></text>
+                <text x="63" y="79" text-anchor="middle">2×</text>
+              </svg>
+            </button>
+          </div>
+          <div class="sr" role="status" id="move-status"></div>
         </div>
-        <div class="bio">
-          <article class="bio-part">
-            <div class="mono"><i></i> Ludhiana, Punjab &nbsp; / &nbsp; India</div>
-            <h2>I’m <em>Vansh.</em></h2>
-            <p>I’m a full-stack developer and founder of <a href="#nexus">Code Nexus</a>. My favourite client brief starts with “We still do this by hand.” That’s where I start building.</p>
-            <p>I study Computer Science at PCTE (B.Tech ’27), serve as chess club vice president and have won two hackathons with my teammates. Now I’m learning video editing to tell the stories behind my builds.</p>
-            <button class="bio-link" data-stop="2">What I build for clients <span>↗</span></button>
-          </article>
-        </div>
-        <button class="foil" data-open="pass" aria-label="Open my developer pass">
-          <span class="id-card" aria-hidden="true">
-            <span class="clasp"></span>
-            <span class="id-top"><svg viewBox="0 0 90 48"><use href="#va"/></svg> PCTE &nbsp; / &nbsp; ’27</span>
-            <svg class="knight" viewBox="0 0 240 210" fill="none">
-              <path d="M25 115 91 48 85 17 110 27 131 11 138 28Q196 40 211 138L179 116 192 162 166 148 174 177H69Q70 151 107 123L123 88 91 108 64 112 48 133Z" fill="currentColor"/>
-              <path d="M45 113 62 99M91 74 111 64 95 81Z M131 45Q172 49 186 100L152 76 161 102 145 91 116 141" stroke="#e2ff59" stroke-width="5"/>
-              <path d="M60 190H182" stroke="currentColor" stroke-width="14"/>
-            </svg>
-            <b>Vansh Arora</b><span class="id-line">COMPUTER SCIENCE &amp; ENGINEERING</span>
-            <span class="id-bars"></span>
-          </span>
-          <span class="art-tip">Open pass ↗</span>
-        </button>
-      </div>
-    </section>
-    <section class="scene profile" id="freelance" aria-label="Freelance work">
-      <div class="profile-shell">
-        <div class="profile-nav" role="group" aria-label="About me">
-          <button data-stop="1">About me</button>
-          <button data-stop="2" aria-current="step">Freelance</button>
-          <button data-stop="3">Wins</button>
-        </div>
-        <div class="bio">
-          <article class="bio-part">
-            <div class="mono"><i></i> Freelance &nbsp; / &nbsp; Web + applied AI</div>
-            <h2>Client <em>work.</em></h2>
-            <p>What happens after someone pays ₹99? For KhudKoJano, I built everything behind that click. My backend verifies the payment, generates a personalized report and emails the PDF.</p>
-            <p>The owner gets a backup without assembling a single report by hand. My favourite part of freelancing is watching a task a client used to repeat disappear from their day.</p>
-            <button class="bio-link" data-project="1">Inside KhudKoJano <span>↗</span></button>
-          </article>
-        </div>
-        <button class="layers" aria-pressed="false" aria-label="Separate the checkout layers">
-          <span class="sheet" aria-hidden="true"><b>03 / Delivery</b><strong>Report.pdf</strong><i>✉</i></span>
-          <span class="sheet" aria-hidden="true"><b>02 / Razorpay</b><strong>Verified</strong><i>✓</i></span>
-          <span class="sheet" aria-hidden="true"><b>01 / Checkout</b><strong>KhudKoJano</strong><i>↗</i></span>
-          <span class="art-tip">Separate layers ↗</span>
-        </button>
-      </div>
-    </section>
-    <section class="scene profile" id="awards" aria-label="Hackathon wins">
-      <div class="profile-shell">
-        <div class="profile-nav" role="group" aria-label="About me">
-          <button data-stop="1">About me</button>
-          <button data-stop="2">Freelance</button>
-          <button data-stop="3" aria-current="step">Wins</button>
-        </div>
-        <div class="bio">
-          <article class="bio-part">
-            <div class="mono"><i></i> Hackathons &nbsp; / &nbsp; Team projects</div>
-            <h2>Two <em>wins.</em></h2>
-            <ol class="results">
-              <li><time>2025</time><div><strong>Disaster Management Portal</strong><span>First place · Desh Bhagat University</span><p>One dispatcher, every connected screen. We used Socket.IO to deliver emergency alerts without a page refresh.</p></div></li>
-              <li><time>2024</time><div><strong>Civic Report System</strong><span>First place · PCTE</span><p>My first hackathon win came from a question close to home. How do you make it easier to report a problem on your own street?</p></div></li>
-            </ol>
-            <a class="bio-link" href="#work">Explore the projects <span>↗</span></a>
-          </article>
-        </div>
-        <button class="medallion" aria-label="Flip to the 2024 win" aria-pressed="false">
-          <span class="axis" aria-hidden="true">
-            <span class="coin">
-              <span class="rim"></span>
-              <span class="die obverse"></span>
-              <span class="die reverse"></span>
-            </span>
-          </span>
-          <span class="flip-hint">↻ &nbsp; Flip medal · 2025</span>
-        </button>
       </div>
     </section>
     <div id="exhibits"></div>
@@ -336,6 +295,11 @@
   <dialog id="map" aria-labelledby="map-title">
     <div class="dialog-head"><h2 id="map-title">Pick a scene</h2><button class="dismiss" aria-label="Close map"><svg class="icon"><use href="#close"/></svg></button></div>
     <div class="map-wrap"><div class="chart" aria-hidden="true"></div><div class="map-grid"></div></div><p>Scroll, swipe sideways, or use ← and → to move.</p>
+  </dialog>
+  <dialog id="awards" aria-labelledby="awards-title">
+    <div class="dialog-head"><h2 id="awards-title">Hackathon wins</h2><button class="dismiss" aria-label="Close wins"><svg class="icon"><use href="#close"/></svg></button></div>
+    <article><small>2025 · First place · Desh Bhagat University</small><h3>Disaster Management Portal</h3><p>Our team used Socket.IO to send one emergency alert to every connected screen, without a page refresh.</p></article>
+    <article><small>2024 · First place · PCTE</small><h3>Civic Report System</h3><p>Our starting point was a question close to home. How could neighbours report a problem on their own street?</p></article>
   </dialog>
   <dialog id="pass" aria-label="Developer pass">
     <button class="round dismiss" aria-label="Close pass"><svg class="icon"><use href="#close"/></svg></button>

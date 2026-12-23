@@ -10,7 +10,7 @@ const guideFlight=(()=>{
   const rad=Math.PI/180
   const narrow=matchMedia('(max-aspect-ratio: 1/1)')
   let legs=[],landing=[],landingScale=1,landingAngle=0,size=1,w,h
-  let startLoop
+  let startLoop, departure, takeoff
   // At each stop the plane comes to rest in open space around the scene.
   // Tangents are shared by incoming and outgoing curves, even on reversal.
   function layout(){
@@ -22,15 +22,25 @@ const guideFlight=(()=>{
     landing=loop.map(p=>[m.a*p.x+m.c*p.y+m.e,m.b*p.x+m.d*p.y+m.f])
     const phone=narrow.matches
     const points=phone?[
-      [.13,.72,-32],[.89,.28,-65],[.12,.27,55],[.88,.24,-48],
-      [.10,.22,-64],[.89,.18,52],[.88,.46,102],[.12,.27,-65],
+      [.115,.274,-41],[.91,.105,7],
+      [.10,.22,-64],[.88,.46,102],
       [.90,.13,-40],[.08,.41,68],[.93,.31,-62]
     ]:[
-      [.32,.84,-40],[.90,.25,45],[.08,.76,-79],[.91,.24,75],
-      [.94,.74,140],[.057,.19,-60],[.93,.24,68],[.94,.78,144],
+      [.146,.222,-39],[.945,.17,36],
+      [.94,.74,140],[.93,.24,68],
       [.047,.81,-90],[.923,.22,73],[.936,.76,145]
     ]
     const stops=points.map(([u,v,a])=>[u*w,v*h,a*rad])
+    // The tip rests at the end of a curl. Its tail joins the first flight curve.
+    const [sx,sy]=stops[0]
+    const length=phone ? sx*1.8 : sx*1.09
+    const initial=document.createElementNS('http://www.w3.org/2000/svg','path')
+    initial.setAttribute('d','M0 91C86 138 203 73 139 48C96 33 124 148 238 31')
+    const total=initial.getTotalLength()
+    departure=Array.from({length:81},(_,n)=>{
+      const q=initial.getPointAtLength(total*n/80)
+      return [sx+(q.x-238)*length/238,sy+(q.y-31)*length/238]
+    })
     const a=landing[0],b=landing[1]
     stops.push([a[0],a[1],Math.atan2(b[1]-a[1],b[0]-a[0])])
     startLoop=stops.length-2+.59
@@ -47,29 +57,48 @@ const guideFlight=(()=>{
       }
       return [start,handle(start,1),handle(end,-1),end]
     })
+    // Leave along the outside of the portrait, then bank through the gap
+    // between the outgoing cloud and the incoming chessboard.
+    takeoff=(phone ? [
+      [[.115,.274],[.14,.251],[.04,.227],[.038,.347]],
+      [[.038,.347],[.036,.467],[.045,.58],[.24,.58]],
+      [[.24,.58],[.435,.58],[.616,.38],[.758,.23]],
+      [[.758,.23],[.886,.095],[.86,.099],[.91,.105]]
+    ] : [
+      [[.146,.222],[.2,.15],[.293,.223],[.318,.335]],
+      [[.318,.335],[.343,.447],[.3,.573],[.445,.573]],
+      [[.445,.573],[.59,.573],[.709,.318],[.814,.221]],
+      [[.814,.221],[.875,.165],[.905,.12],[.945,.17]]
+    ]).map(segment=>segment.map(([x,y])=>[x*w,y*h]))
     size=Math.min(79,Math.max(38,Math.min(w,h)*.093))/111
   }
   function point(t){
+    if(t<0){
+      const n=clamp(1+t/.29)*80
+      const i=Math.min(79,Math.floor(n))
+      return lerp(departure[i],departure[i+1],n-i)
+    }
     if(t>=startLoop){
       const u=clamp((t-startLoop)/(legs.length-startLoop))*span
       const i=Math.min(span-1,Math.floor(u))
       return lerp(landing[i],landing[i+1],u-i)
     }
     const i=Math.max(0,Math.floor(t))
-    const [a,b,c,d]=legs[i]
-    const u=clamp((t-i)/(i===legs.length-1 ? .59 : 1))
+    const segment=Math.min(3,Math.floor(t*4))
+    const [a,b,c,d]=i===0?takeoff[segment]:legs[i]
+    const u=i===0?t*4-segment:clamp((t-i)/(i===legs.length-1 ? .59 : 1))
     const v=1-u
     return [0,1].map(j=>v*v*v*a[j]+3*v*v*u*b[j]+3*v*u*u*c[j]+u*u*u*d[j])
   }
   function paint(t){
     if(!legs.length)return
     const end=legs.length,rest=reduceMotion.matches
-    const shown=rest?Number(t===end):ease(t/.10)
+    const shown=rest?Number(t===end||t===0):1
     overlay.style.opacity=shown
     if(!shown)return
     const i=Math.min(end-1,Math.floor(t)),u=t-i
     // The landing begins while Contact moves into view and ends as the camera settles.
-    const p=i+(i===end-1?ease(u/.95):mix(u,ease(u),.52))
+    const p=i===0?mix(u,ease(u),.84):i+(i===end-1?ease(u/.95):mix(u,ease(u),.52))
     const here=point(p),before=point(Math.max(0,p-.001)),after=point(Math.min(end,p+.001))
     const finish=ease((p-startLoop)/(end-startLoop))
     const heading=Math.atan2(after[1]-before[1],after[0]-before[0])
@@ -79,15 +108,17 @@ const guideFlight=(()=>{
     const bank=Math.sin(u*Math.PI)**2
     const scale=mix(size*(.82+.36*bank),landingScale,finish)
     plane.setAttribute('transform','translate('+here.join(' ')+') rotate('+(angle/rad)+') scale('+scale+' '+scale*(1-.23*bank*(1-finish))+')')
-    const from=p<startLoop?Math.max(0,p-.29):startLoop-.29*(1-ease((p-startLoop)/.14))
-    const count=p>=startLoop?span:34
+    const mobileTurn=narrow.matches ? .079*ease((p-.48)/.12)*(1-ease((p-.79)/.15)) : 0
+    const tailLength=.29-.165*ease(p/.28)*(1-ease((p-1)/.25))-mobileTurn
+    const from=p<startLoop?p-tailLength:startLoop-.29*(1-ease((p-startLoop)/.14))
+    const count=p>=startLoop||p<.3?span:34
     let path=''
     for(let j=0;j<=count;j++){
       const [x,y]=point(mix(from,p,j/count))
       path+=(j?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)
     }
     trail.setAttribute('d',path)
-    trail.style.opacity=mix(.39+.38*bank,.88,finish)
+    trail.style.opacity=mix(.39+.38*bank+.48*(1-ease(p/.32)),.88,finish)
     trail.style.strokeWidth=mix(1.65,Math.max(1.5,3*landingScale),finish)+'px'
   }
   layout()

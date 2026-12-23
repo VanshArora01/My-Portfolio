@@ -2,13 +2,9 @@
 const enterExhibit=setupExhibits()
 const stops=[
   ['home','Vansh Arora','Somewhere between a bug and a breakthrough.'],
-  ['about','About me','Full-stack developer, founder and two-time hackathon winner.'],
-  ['freelance','Freelance work','Web development and AI for clients.'],
-  ['awards','Hackathon wins','Two hackathons. Two wins.'],
-  ['work','DevOS','01 / 04   Pick up where you left off.'],
-  ['khudkojano','KhudKoJano','02 / 04   A reading in the cards.'],
-  ['response','Response HQ','03 / 04   From one dispatcher to every screen.'],
-  ['eco','EcoExchange AI','04 / 04   A different view of industry.'],
+  ['about','About me','One knight, two threats.'],
+  ['work','DevOS','01 / 02   Pick up where you left off.'],
+  ['response','Response HQ','02 / 02   From one dispatcher to every screen.'],
   ['archive','Project index','Nine builds, all in one place.'],
   ['nexus','Code Nexus','Currently building Code Nexus.'],
   ['tools','Toolbox','Flip through the records to explore my stack.'],
@@ -16,12 +12,13 @@ const stops=[
 ]
 const lastStop=stops.length-1
 const route=$('#route'), scenes=$$('.scene'), stage=$('.stage')
-const chapter=i=>i===2||i===3?'about':stops[i][0]
 const sceneAt=i=>document.getElementById(stops[i][0])
 const nav=$$('nav a'),rail=$('.pager'),markers=$$('.track-line button')
 $('.chart').innerHTML=atlas.map()
 const pins=$$('.chart g')
-const colours=['#e2ff59','#a4ffeb','#d9f3ff','#c1ff85']
+const colours=features.map(f=>projects[f.project].color)
+const firstFeature=stops.findIndex(([id])=>id===features[0].id)
+const lastFeature=firstFeature+features.length-1
 $('.prev-build').onclick=()=>go(active-1)
 $('.next-build').onclick=()=>go(active+1)
 route.innerHTML='<div></div>'.repeat(lastStop)
@@ -37,15 +34,15 @@ let active=-1, position=0, target=0, frame=0, priorTime=0, jump=null
 function select(i){
   active=i
   if(i===0)$('.cursor').style.opacity=0
-  rail.inert=i<4||i>7
+  rail.inert=i<firstFeature||i>lastFeature
   if(!rail.inert){
-    set(rail,'accent',colours[i-4])
+    set(rail,'accent',colours[i-firstFeature])
     markers.forEach((b,n)=>{
-      if(n===i-4)b.setAttribute('aria-current','step')
+      if(n===i-firstFeature)b.setAttribute('aria-current','step')
       else b.removeAttribute('aria-current')
     })
   }
-  const current=nav.find(a=>a.hash==='#'+(i>=4&&i<8?'work':chapter(i)))
+  const current=nav.find(a=>a.hash==='#'+(i>=firstFeature&&i<=lastFeature?'work':stops[i][0]))
   for(const link of nav){
     if(link===current) link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
@@ -61,12 +58,13 @@ function select(i){
 }
 const landmarks=stops.map((_,i)=>sceneAt(i))
 function paint(t,fly=0){
-  heroKnight(t)
   set($('.flight'),'airborne',ease(t/.45))
   const camera=atlas.view(t,fly)
+  set(document.documentElement,'handoff',ease((t-.2)/.15)*(1-ease((t-.67)/.23)))
   if(t<1.25){
-    const depart=reduceMotion.matches?0:ease(t/.57)
-    set(stage,'depart',depart)
+    // Keep both scenes visible through the handoff, even if scrolling stops midway.
+    set(stage,'name-opacity',1-ease((camera.distance-.025)/.15))
+    set(stage,'clouds',1-ease((camera.distance-.48)/.49))
   }
   const index=Math.round(camera.distance)
   if(active!==index)select(index)
@@ -90,11 +88,11 @@ function paint(t,fly=0){
     set(el,'travel',travel)
     set(el,'rise',1-Math.abs(travel))
   })
-  const amount=ease((t-3.55)/.4)*ease((7.45-t)/.4)*(1-fly)
+  const amount=ease((t-firstFeature+.45)/.4)*ease((lastFeature+.45-t)/.4)*(1-fly)
   rail.style.opacity=amount
   rail.style.visibility=amount===0?'hidden':'visible'
   rail.style.translate='-50% '+(1-amount)*50+'px'
-  set(rail,'progress',clamp((t-4)/3))
+  set(rail,'progress',clamp((t-firstFeature)/(lastFeature-firstFeature)))
   const fraction=t/lastStop
   $('#progress').style.transform='scaleX('+fraction+')'
   $('#percent').textContent=Math.round(100*fraction)+'%'
@@ -136,6 +134,8 @@ function go(n,record=true,instant=false){
 }
 function readHash(){
   const routeName=location.hash==='#lab'?'nexus':location.hash.slice(1)
+  if(routeName==='awards'||routeName==='freelance')return 1
+  if(routeName==='khudkojano'||routeName==='eco')return stops.findIndex(([id])=>id==='archive')
   const n=stops.findIndex(([id])=>id===(routeName==='origin'?'about':routeName))
   return n<0?0:n
 }
@@ -147,7 +147,11 @@ window.addEventListener('scroll',()=>{
   target=Math.abs(value-Math.round(value))<.002?Math.round(value):value
   schedule()
 },{passive:true})
-window.addEventListener('hashchange',()=>go(readHash(),false))
+function followLocation(instant=false){
+  go(readHash(),false,instant)
+  if(location.hash==='#awards')openDialog('awards')
+}
+window.addEventListener('hashchange',()=>followLocation())
 window.addEventListener('motionchange',schedule)
 window.addEventListener('resize',()=>{
   const size=route.firstChild.getBoundingClientRect().height
@@ -160,9 +164,9 @@ window.addEventListener('resize',()=>{
 document.fonts.ready.then(()=>select(active))
 document.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.defaultPrevented)return
-  const item=e.target.closest('a[href^="#"],[data-stop]')
+  const item=e.target.closest('a[href^="#"],[data-stop],[data-destination]')
   if(!item)return
-  const i=item.dataset.stop!==undefined?+item.dataset.stop:stops.findIndex(([id])=>item.hash==='#'+id)
+  const i=item.dataset.stop!==undefined?+item.dataset.stop:stops.findIndex(([id])=>id===(item.dataset.destination || item.hash.slice(1)))
   if(i<0)return
   e.preventDefault()
   go(i)
@@ -177,7 +181,7 @@ document.addEventListener('keydown',e=>{
 })
 let swipe
 document.addEventListener('touchstart',e=>{
-  swipe=e.touches.length===1&&!e.target.closest('dialog,.portrait-window,#eco .model,.collection,#knot')?e.touches[0]:null
+  swipe=e.touches.length===1&&!e.target.closest('dialog,.collection,#knot')?e.touches[0]:null
 },{passive:true})
 document.addEventListener('touchend',e=>{
   if(!swipe)return
@@ -186,7 +190,7 @@ document.addEventListener('touchend',e=>{
   swipe=null
 },{passive:true})
 document.addEventListener('touchcancel',()=>{swipe=null})
-go(readHash(),false,true)
+followLocation(true)
 
 const cursor=$('.cursor')
 window.addEventListener('pointermove',e=>{
@@ -198,12 +202,7 @@ window.addEventListener('pointermove',e=>{
   cursor.style.translate=`${e.clientX}px ${e.clientY}px`
   if(active===0){
     set(stage,'mx',x*14+'px');set(stage,'my',y*9+'px')
-  }else if(active>=1 && active<=3){
-    const medal=sceneAt(active).querySelector('.medallion,.layers,.foil')
-    set(medal,'spin',x*18+'deg')
-    set(medal,'tilt',-y*22+'deg')
-    set(medal,'shine',(x+.5)*100+'%')
-  }else if(active>=4 && active<=7){
+  }else if(active>=firstFeature && active<=lastFeature){
     const obj=sceneAt(active).querySelector('.object')
     set(obj,'tilt',x*12+'deg');set(obj,'pitch',y*-10+'deg')
   }
