@@ -6,7 +6,7 @@
 //
 // Timeline (first visit):
 //   0.00 - 1.65s  Smooth 0% -> 100% counter & progress track (waiting on assets if needed)
-//   1.65 - 2.85s  Center-split 6-blade shutter-drawer parts slowly into live homepage
+//   2.45 - 3.68s  Center-split 6-blade shutter-drawer parts slowly into live homepage
 ;(() => {
   const CONFIG = {
     full: {
@@ -25,7 +25,7 @@
       holdMs: 600,
       fadeDurationMs: 320
     },
-    skipFadeMs: 260,
+    skipFadeMs: 400,
     stageClickGraceMs: 120,
     assetTimeoutMs: 7000,
     hardCeilingMs: 10000,
@@ -170,7 +170,6 @@
       if (waiting && active) {
         const opener = document.querySelector('.intro')
         if (opener) {
-          opener.classList.add('is-takeoff')
           enterHero(opener, currentMode === 'reduced', assetsFailed && failed === CONFIG.criticalImages.length)
         }
       }
@@ -233,7 +232,7 @@
     const opener = document.querySelector('.intro')
     if (opener) {
       opener.hidden = true
-      opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-takeoff', 'is-exit', 'is-skip', 'is-fallback')
+      opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-exit', 'is-skip', 'is-fallback')
       opener.onclick = null
       const skipBtn = opener.querySelector('.intro-skip')
       if (skipBtn) skipBtn.onclick = null
@@ -268,6 +267,7 @@
     if (useFallback) opener.classList.add('is-fallback')
     opener.classList.add('is-exit')
     setState(useFallback ? 'FALLBACK' : 'TRANSITION_TO_HERO')
+    root.dataset.introPhase = 'reveal'
 
     if (isReduced || useFallback) {
       later(token, () => finish(useFallback ? 'FALLBACK' : 'INTERACTIVE'), CONFIG.reduced.fadeDurationMs)
@@ -295,7 +295,7 @@
     lastPctEl = opener.querySelector('#shutter-pct')
     updateReadinessUI(mode === 'reduced' ? 1 : 0)
 
-    opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-takeoff', 'is-exit', 'is-skip', 'is-fallback')
+    opener.classList.remove('is-waiting', 'is-reduced', 'is-repeat', 'is-exit', 'is-skip', 'is-fallback')
     opener.hidden = false
     void opener.offsetWidth
 
@@ -337,9 +337,6 @@
       opener.classList.add('is-repeat')
       startCounter(token, CONFIG.repeat.countDurationMs)
       later(token, () => {
-        if (active && !waiting) opener.classList.add('is-takeoff')
-      }, CONFIG.repeat.portalAtMs)
-      later(token, () => {
         if (assetsReady) enterHero(opener, false, false)
         else {
           waiting = true
@@ -352,9 +349,6 @@
     }
 
     startCounter(token, CONFIG.full.countDurationMs)
-    later(token, () => {
-      if (active && !waiting) opener.classList.add('is-takeoff')
-    }, CONFIG.full.portalAtMs)
     later(token, () => {
       if (!active || state === 'SKIPPED') return
       if (assetsReady) {
